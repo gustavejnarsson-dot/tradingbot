@@ -1,10 +1,12 @@
 {
   "started": "2026-12-04T13:44:12+00:00",
   "starting_capital_sek": 100000.0,
-  "cash_sek": 21367.4506,
+  "cash_sek": 30.493,
   "last_fee_accrual": "2026-12-04",
-  "fees_paid_sek": 228.6921,
+  "fees_paid_sek": 243.4935,
   "borrow_fees_sek": 1.6369,
+  "peak_equity_sek": 100068.3,
+  "recent_exits": {},
   "positions": {
     "KOG.OL": {
       "qty": 48,
@@ -14,10 +16,11 @@
       "market": "NO",
       "entry_time": "2026-12-04T13:44:01+00:00",
       "peak": 391.0,
-      "trough": 390.79998779296875,
+      "trough": 388.5,
       "reason": "Stark upptrend (+0.97), positivt momentum (+0.79)",
       "entry_fee_sek": 62.53459240173433,
-      "last_price": 391.0
+      "last_price": 388.5,
+      "stop_price": 345.636734
     },
     "AZN.ST": {
       "qty": 10,
@@ -26,11 +29,12 @@
       "currency": "SEK",
       "market": "SE",
       "entry_time": "2026-12-04T13:44:01+00:00",
-      "peak": 1967.5,
+      "peak": 1977.5,
       "trough": 1965.5,
       "reason": "Stark upptrend (+0.93), positivt momentum (+0.81)",
       "entry_fee_sek": 13.568730975000001,
-      "last_price": 1967.5
+      "last_price": 1977.5,
+      "stop_price": 1800.159397
     },
     "KNEBV.HE": {
       "qty": 28,
@@ -39,11 +43,12 @@
       "currency": "EUR",
       "market": "FI",
       "entry_time": "2026-12-04T13:44:01+00:00",
-      "peak": 61.52000045776367,
+      "peak": 61.880001068115234,
       "trough": 61.5,
       "reason": "Stark upptrend (+0.90), positivt momentum (+0.83)",
       "entry_fee_sek": 61.6975431564166,
-      "last_price": 61.5
+      "last_price": 61.880001068115234,
+      "stop_price": 57.186557
     },
     "ASSA-B.ST": {
       "qty": 48,
@@ -52,11 +57,12 @@
       "currency": "SEK",
       "market": "SE",
       "entry_time": "2026-12-04T13:44:01+00:00",
-      "peak": 411.8999938964844,
+      "peak": 413.1000061035156,
       "trough": 411.0,
       "reason": "Stark upptrend (+0.90), positivt momentum (+0.76)",
       "entry_fee_sek": 13.61912616,
-      "last_price": 411.8999938964844
+      "last_price": 413.1000061035156,
+      "stop_price": 382.984636
     },
     "NESTE.HE": {
       "qty": -73,
@@ -66,10 +72,11 @@
       "market": "FI",
       "entry_time": "2026-12-04T13:44:01+00:00",
       "peak": 24.309999465942383,
-      "trough": 24.290000915527344,
+      "trough": 24.139999389648438,
       "reason": "Nedtrend (-0.95), negativt momentum (-0.65)",
       "entry_fee_sek": 63.49902018020638,
-      "last_price": 24.290000915527344
+      "last_price": 24.139999389648438,
+      "stop_price": 27.689124
     },
     "TELIA.ST": {
       "qty": 388,
@@ -78,11 +85,42 @@
       "currency": "SEK",
       "market": "SE",
       "entry_time": "2026-12-04T13:44:01+00:00",
-      "peak": 51.439998626708984,
+      "peak": 51.47999954223633,
       "trough": 51.41999816894531,
       "reason": "Stark upptrend (+0.82), positivt momentum (+0.65)",
       "entry_fee_sek": 13.773044990744934,
-      "last_price": 51.439998626708984
+      "last_price": 51.47999954223633,
+      "stop_price": 47.725575
+    },
+    "GETI-B.ST": {
+      "qty": 70,
+      "entry_price": 285.74280610656734,
+      "entry_fx": 1.0,
+      "currency": "SEK",
+      "market": "SE",
+      "entry_time": "2026-12-04T15:49:17+00:00",
+      "peak": 285.6000061035156,
+      "trough": 285.6000061035156,
+      "reason": "Stark upptrend (+0.83), svagt makro (-0.29), positivt momentum (+0.76)",
+      "entry_fee_sek": 13.801377534947205,
+      "last_price": 285.6000061035156,
+      "entry_atr_pct": 0.01445,
+      "stop_price": 267.16238
+    },
+    "EMBRAC-B.ST": {
+      "qty": 13,
+      "entry_price": 101.55075,
+      "entry_fx": 1.0,
+      "currency": "SEK",
+      "market": "SE",
+      "entry_time": "2026-12-04T15:49:17+00:00",
+      "peak": 101.5,
+      "trough": 101.5,
+      "reason": "Stark upptrend (+0.81), svagt makro (-0.29), positivt momentum (+0.56)",
+      "entry_fee_sek": 1.0,
+      "last_price": 101.5,
+      "entry_atr_pct": 0.034436,
+      "stop_price": 85.814243
     }
   }
 }
