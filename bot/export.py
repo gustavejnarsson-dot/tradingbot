@@ -230,7 +230,7 @@ def build(now: datetime | None = None, data_dir: Path = DATA_DIR,
         if key == "total" or started_in_period:
             base_eq = start_cap  # the bot began inside this period: measure from starting capital
         bench = {}
-        if base_i is not None:
+        if base_i is not None and base_i < len(pts) - 1:  # need two points to measure a change
             for b in bench_names:
                 v0, v1 = pts[base_i][5].get(b), pts[-1][5].get(b)
                 bench[b] = _r(_pct(v1, v0), 3)
@@ -288,6 +288,7 @@ def build(now: datetime | None = None, data_dir: Path = DATA_DIR,
             "value_sek": _r(_num(p.get("value_sek"))),
             "pnl_sek": _r(_num(p.get("pnl_sek"))),
             "pnl_pct": _r(_num(p.get("pnl_pct")), 3),
+            "fee_sek": _r(_num(p.get("fee_sek"))),
             "weight_pct": _r(_num(p.get("weight_pct")), 2),
             "entry_time": p.get("entry_time"),
             "reason": p.get("reason") or "",

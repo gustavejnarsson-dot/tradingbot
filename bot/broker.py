@@ -265,7 +265,9 @@ class Portfolio:
             rate = self.fx_of(pos["currency"], fx, pos.get("entry_fx"))
             value = pos["qty"] * px * rate
             entry_val = abs(pos["qty"]) * pos["entry_price"] * pos["entry_fx"]
-            pnl = pos["qty"] * (px * rate - pos["entry_price"] * pos["entry_fx"]) - pos.get("entry_fee_sek", 0.0)
+            # market P&L only (price + FX move); the entry fee is reported separately so the
+            # percentage matches the visible price change
+            pnl = pos["qty"] * (px * rate - pos["entry_price"] * pos["entry_fx"])
             if value >= 0:
                 long_sek += value
             else:
@@ -276,6 +278,7 @@ class Portfolio:
                 "qty": pos["qty"], "entry_price": round(pos["entry_price"], 4),
                 "last_price": round(px, 4), "currency": pos["currency"],
                 "value_sek": round(value, 2), "pnl_sek": round(pnl, 2),
+                "fee_sek": round(pos.get("entry_fee_sek", 0.0), 2),
                 "pnl_pct": round(pnl / entry_val * 100, 2) if entry_val else 0.0,
                 "weight_pct": round(abs(value) / equity * 100, 2) if equity > 0 else 0.0,
                 "entry_time": pos.get("entry_time"), "reason": pos.get("reason", "")})

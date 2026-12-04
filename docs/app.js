@@ -426,7 +426,8 @@
           p.type === "lev_etf" ? h("span", { class: "pill lev" }, "Hävstång") : null),
         h("div", { class: "inst-meta" },
           h("span", { class: "pill " + (p.side === "short" ? "short" : "long"), style: "margin-right:6px" }, sideLabel(p.side)),
-          `${p.ticker} · ${nfq.format(Math.abs(p.qty))} st · ${when(p.entry_time)}`),
+          `${p.ticker} · ${nfq.format(Math.abs(p.qty))} st · ${when(p.entry_time)}` +
+            (isNum(p.fee_sek) ? ` · avgift ${nf0.format(p.fee_sek)} kr` : "")),
         p.reason ? h("div", { class: "reason" }, p.reason) : null),
       h("td", { class: "c-px num r" }, h("div", null, price(p.last_price, p.currency)),
         h("div", { class: "inst-meta" }, "in ", price(p.entry_price, ""))),
