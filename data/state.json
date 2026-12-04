@@ -1,0 +1,88 @@
+{
+  "started": "2026-12-04T13:44:12+00:00",
+  "starting_capital_sek": 100000.0,
+  "cash_sek": 21367.4506,
+  "last_fee_accrual": "2026-12-04",
+  "fees_paid_sek": 228.6921,
+  "borrow_fees_sek": 1.6369,
+  "positions": {
+    "KOG.OL": {
+      "qty": 48,
+      "entry_price": 390.9953877868652,
+      "entry_fx": 1.0445200204849243,
+      "currency": "NOK",
+      "market": "NO",
+      "entry_time": "2026-12-04T13:44:01+00:00",
+      "peak": 390.79998779296875,
+      "trough": 390.79998779296875,
+      "reason": "Stark upptrend (+0.97), positivt momentum (+0.79)",
+      "entry_fee_sek": 62.53459240173433,
+      "last_price": 390.79998779296875
+    },
+    "AZN.ST": {
+      "qty": 10,
+      "entry_price": 1966.48275,
+      "entry_fx": 1.0,
+      "currency": "SEK",
+      "market": "SE",
+      "entry_time": "2026-12-04T13:44:01+00:00",
+      "peak": 1965.5,
+      "trough": 1965.5,
+      "reason": "Stark upptrend (+0.93), positivt momentum (+0.81)",
+      "entry_fee_sek": 13.568730975000001,
+      "last_price": 1965.5
+    },
+    "KNEBV.HE": {
+      "qty": 28,
+      "entry_price": 61.55076045799255,
+      "entry_fx": 11.222399711608887,
+      "currency": "EUR",
+      "market": "FI",
+      "entry_time": "2026-12-04T13:44:01+00:00",
+      "peak": 61.52000045776367,
+      "trough": 61.52000045776367,
+      "reason": "Stark upptrend (+0.90), positivt momentum (+0.83)",
+      "entry_fee_sek": 61.6975431564166,
+      "last_price": 61.52000045776367
+    },
+    "ASSA-B.ST": {
+      "qty": 48,
+      "entry_price": 411.2055,
+      "entry_fx": 1.0,
+      "currency": "SEK",
+      "market": "SE",
+      "entry_time": "2026-12-04T13:44:01+00:00",
+      "peak": 411.0,
+      "trough": 411.0,
+      "reason": "Stark upptrend (+0.90), positivt momentum (+0.76)",
+      "entry_fee_sek": 13.61912616,
+      "last_price": 411.0
+    },
+    "NESTE.HE": {
+      "qty": -73,
+      "entry_price": 24.297844466209412,
+      "entry_fx": 11.222399711608887,
+      "currency": "EUR",
+      "market": "FI",
+      "entry_time": "2026-12-04T13:44:01+00:00",
+      "peak": 24.309999465942383,
+      "trough": 24.309999465942383,
+      "reason": "Nedtrend (-0.95), negativt momentum (-0.65)",
+      "entry_fee_sek": 63.49902018020638,
+      "last_price": 24.309999465942383
+    },
+    "TELIA.ST": {
+      "qty": 388,
+      "entry_price": 51.44570816802978,
+      "entry_fx": 1.0,
+      "currency": "SEK",
+      "market": "SE",
+      "entry_time": "2026-12-04T13:44:01+00:00",
+      "peak": 51.41999816894531,
+      "trough": 51.41999816894531,
+      "reason": "Stark upptrend (+0.82), positivt momentum (+0.65)",
+      "entry_fee_sek": 13.773044990744934,
+      "last_price": 51.41999816894531
+    }
+  }
+}
