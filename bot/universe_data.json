@@ -1,0 +1,4923 @@
+{
+ "generated": "2026-12-04T16:38:34+00:00",
+ "generator": "scripts/build_universe.py",
+ "filters": {
+  "min_bars_1y": 230,
+  "min_median_turnover_sek": 5000000.0,
+  "caps_per_region": {
+   "USA": 200,
+   "Europa": 150,
+   "Norden": 140
+  },
+  "fx_used": {
+   "SEK": 1.0,
+   "USD": 10.3641,
+   "EUR": 11.2313,
+   "NOK": 1.0454,
+   "DKK": 1.5006,
+   "CHF": 12.1727
+  }
+ },
+ "instruments": [
+  {
+   "ticker": "INVE-B.ST",
+   "name": "Investor",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Financials",
+   "industry": "Financial Services",
+   "turnover_msek": 1037.5,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "VOLV-B.ST",
+   "name": "Volvo",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 965.7,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "SAAB-B.ST",
+   "name": "Saab",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 855.8,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "ATCO-A.ST",
+   "name": "Atlas Copco",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 810.1,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "ERIC-B.ST",
+   "name": "Ericsson",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Communication Services",
+   "industry": "Telecommunications",
+   "turnover_msek": 762.1,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "SAND.ST",
+   "name": "Sandvik",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 705.7,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "SWED-A.ST",
+   "name": "Swedbank",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Financials",
+   "industry": "Banks",
+   "turnover_msek": 634.3,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "BOL.ST",
+   "name": "Boliden",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Materials",
+   "industry": "Basic Resources",
+   "turnover_msek": 629.2,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "SHB-A.ST",
+   "name": "Handelsbanken",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Financials",
+   "industry": "Banks",
+   "turnover_msek": 620.5,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "ASSA-B.ST",
+   "name": "Assa Abloy",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Industrials",
+   "industry": "Construction and Materials",
+   "turnover_msek": 572.6,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "AZN.ST",
+   "name": "AstraZeneca",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Health Care",
+   "industry": null,
+   "turnover_msek": 565.8,
+   "source": "OMX_Stockholm_30"
+  },
+  {
+   "ticker": "EQT.ST",
+   "name": "EQT",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Financials",
+   "industry": "Financial Services",
+   "turnover_msek": 461.8,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "SEB-A.ST",
+   "name": "SEB",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Financials",
+   "industry": "Banks",
+   "turnover_msek": 459.1,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "ABB.ST",
+   "name": "ABB",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Industrials",
+   "industry": null,
+   "turnover_msek": 408.8,
+   "source": "OMX_Stockholm_30"
+  },
+  {
+   "ticker": "EVO.ST",
+   "name": "Evolution",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Consumer Discretionary",
+   "industry": "Travel and Leisure",
+   "turnover_msek": 391.8,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "HEXA-B.ST",
+   "name": "Hexagon",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Information Technology",
+   "industry": "Technology",
+   "turnover_msek": 372.9,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "EPI-A.ST",
+   "name": "Epiroc",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 372.1,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "NDA-SE.ST",
+   "name": "Nordea",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Financials",
+   "industry": null,
+   "turnover_msek": 357.8,
+   "source": "OMX_Stockholm_30"
+  },
+  {
+   "ticker": "ESSITY-B.ST",
+   "name": "Essity",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Consumer Staples",
+   "industry": "Personal Care, Drug and Grocery Stores",
+   "turnover_msek": 343.7,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "HM-B.ST",
+   "name": "H&M",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Consumer Discretionary",
+   "industry": "Retail",
+   "turnover_msek": 316.7,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "ALFA.ST",
+   "name": "Alfa Laval",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 288.3,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "SKF-B.ST",
+   "name": "SKF",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Materials",
+   "industry": "Basic Resources",
+   "turnover_msek": 275.8,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "TELIA.ST",
+   "name": "Telia",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Communication Services",
+   "industry": "Telecommunications",
+   "turnover_msek": 266.3,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "TEL2-B.ST",
+   "name": "Tele2",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Communication Services",
+   "industry": "Telecommunications",
+   "turnover_msek": 257.1,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "NIBE-B.ST",
+   "name": "NIBE",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Industrials",
+   "industry": "Construction and Materials",
+   "turnover_msek": 252.8,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "SSAB-B.ST",
+   "name": "SSAB",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Materials",
+   "industry": "Basic Resources",
+   "turnover_msek": 230.3,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "SKA-B.ST",
+   "name": "Skanska",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Industrials",
+   "industry": "Construction and Materials",
+   "turnover_msek": 185.2,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "SCA-B.ST",
+   "name": "SCA",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Materials",
+   "industry": "Basic Resources",
+   "turnover_msek": 182.4,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "INDU-C.ST",
+   "name": "Industrivärden",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Financials",
+   "industry": "Financial Services",
+   "turnover_msek": 181.5,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "CAST.ST",
+   "name": "Castellum",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Real Estate",
+   "industry": "Real Estate",
+   "turnover_msek": 166.8,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "SECU-B.ST",
+   "name": "Securitas",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 151.1,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "SOBI.ST",
+   "name": "Swedish Orphan Biovitrum",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Health Care",
+   "industry": "Healthcare",
+   "turnover_msek": 151.1,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "TREL-B.ST",
+   "name": "Trelleborg",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 121.8,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "ADDT-B.ST",
+   "name": "Addtech",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 118.9,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "LIFCO-B.ST",
+   "name": "Lifco",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 117.3,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "AAK.ST",
+   "name": "AAK",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Consumer Staples",
+   "industry": "Food, Beverage and Tobacco",
+   "turnover_msek": 116.3,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "BEIJ-B.ST",
+   "name": "Beijer Ref",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Industrials",
+   "industry": "Construction and Materials",
+   "turnover_msek": 108.7,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "GETI-B.ST",
+   "name": "Getinge",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Health Care",
+   "industry": "Healthcare",
+   "turnover_msek": 108.2,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "BALD-B.ST",
+   "name": "Balder",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Real Estate",
+   "industry": "Real Estate",
+   "turnover_msek": 104.5,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "AZA.ST",
+   "name": "Avanza",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Financials",
+   "industry": "Banks",
+   "turnover_msek": 97.6,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "SINCH.ST",
+   "name": "Sinch",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Communication Services",
+   "industry": "Telecom Services",
+   "turnover_msek": 87.9,
+   "source": "manual Nordic list"
+  },
+  {
+   "ticker": "ELUX-B.ST",
+   "name": "Electrolux ser. B",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Consumer Discretionary",
+   "industry": "Furnishings, Fixtures & Appliances",
+   "turnover_msek": 87.0,
+   "source": "manual Nordic list"
+  },
+  {
+   "ticker": "MTRS.ST",
+   "name": "Munters",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Industrials",
+   "industry": "Pollution & Treatment Controls",
+   "turnover_msek": 87.0,
+   "source": "manual Nordic list"
+  },
+  {
+   "ticker": "AXFO.ST",
+   "name": "Axfood",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Consumer Staples",
+   "industry": "Personal Care, Drug and Grocery Stores",
+   "turnover_msek": 85.2,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "VOLCAR-B.ST",
+   "name": "Volvo Car ser. B",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Consumer Discretionary",
+   "industry": "Auto Manufacturers",
+   "turnover_msek": 83.7,
+   "source": "manual Nordic list"
+  },
+  {
+   "ticker": "INDT.ST",
+   "name": "Indutrade",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 83.3,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "SAVE.ST",
+   "name": "Nordnet",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Financials",
+   "industry": "Financial Services",
+   "turnover_msek": 76.9,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "SAGA-B.ST",
+   "name": "Sagax",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Real Estate",
+   "industry": "Real Estate",
+   "turnover_msek": 70.0,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "LATO-B.ST",
+   "name": "Investment Latour",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 68.0,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "MYCR.ST",
+   "name": "Mycronic",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Information Technology",
+   "industry": "Technology",
+   "turnover_msek": 66.7,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "ALIV-SDB.ST",
+   "name": "Autoliv SDB",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Consumer Discretionary",
+   "industry": "Auto Parts",
+   "turnover_msek": 65.0,
+   "source": "manual Nordic list"
+  },
+  {
+   "ticker": "KINV-B.ST",
+   "name": "Kinnevik ser. B",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Financials",
+   "industry": "Asset Management",
+   "turnover_msek": 63.2,
+   "source": "manual Nordic list"
+  },
+  {
+   "ticker": "SSAB-A.ST",
+   "name": "SSAB ser. A",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Materials",
+   "industry": "Steel",
+   "turnover_msek": 60.0,
+   "source": "manual Nordic list"
+  },
+  {
+   "ticker": "EKTA-B.ST",
+   "name": "Elekta ser. B",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Health Care",
+   "industry": "Medical Devices",
+   "turnover_msek": 58.0,
+   "source": "manual Nordic list"
+  },
+  {
+   "ticker": "HOLM-B.ST",
+   "name": "Holmen",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Materials",
+   "industry": "Basic Resources",
+   "turnover_msek": 57.9,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "LUND-B.ST",
+   "name": "L E Lundbergföretagen",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Financials",
+   "industry": "Financial Services",
+   "turnover_msek": 55.8,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "CAMX.ST",
+   "name": "Camurus",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Health Care",
+   "industry": "Biotechnology",
+   "turnover_msek": 52.5,
+   "source": "manual Nordic list"
+  },
+  {
+   "ticker": "THULE.ST",
+   "name": "Thule",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Consumer Discretionary",
+   "industry": "Leisure",
+   "turnover_msek": 52.0,
+   "source": "manual Nordic list"
+  },
+  {
+   "ticker": "INTRUM.ST",
+   "name": "Intrum",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Financials",
+   "industry": "Credit Services",
+   "turnover_msek": 46.0,
+   "source": "manual Nordic list"
+  },
+  {
+   "ticker": "LAGR-B.ST",
+   "name": "Lagercrantz",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Information Technology",
+   "industry": "Technology",
+   "turnover_msek": 45.4,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "EMBRAC-B.ST",
+   "name": "Embracer ser. B",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Communication Services",
+   "industry": "Electronic Gaming & Multimedia",
+   "turnover_msek": 42.7,
+   "source": "manual Nordic list"
+  },
+  {
+   "ticker": "LOOMIS.ST",
+   "name": "Loomis",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 40.3,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "BETS-B.ST",
+   "name": "Betsson ser. B",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Consumer Discretionary",
+   "industry": "Gambling",
+   "turnover_msek": 39.9,
+   "source": "manual Nordic list"
+  },
+  {
+   "ticker": "IPCO.ST",
+   "name": "International Petroleum Corpora",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Energy",
+   "industry": "Oil & Gas E&P",
+   "turnover_msek": 39.1,
+   "source": "manual Nordic list"
+  },
+  {
+   "ticker": "CIBUS.ST",
+   "name": "Cibus Real Estate",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Real Estate",
+   "industry": "Real Estate - Diversified",
+   "turnover_msek": 38.7,
+   "source": "manual Nordic list"
+  },
+  {
+   "ticker": "SBB-B.ST",
+   "name": "Samhällsbyggnadsbo. i Norden A",
+   "market": "SE",
+   "currency": "SEK",
+   "sector": "Real Estate",
+   "industry": "Real Estate Services",
+   "turnover_msek": 30.3,
+   "source": "manual Nordic list"
+  },
+  {
+   "ticker": "EQNR.OL",
+   "name": "Equinor",
+   "market": "NO",
+   "currency": "NOK",
+   "sector": "Energy",
+   "industry": "Energy",
+   "turnover_msek": 1081.0,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "DNB.OL",
+   "name": "DNB",
+   "market": "NO",
+   "currency": "NOK",
+   "sector": "Financials",
+   "industry": "Banks",
+   "turnover_msek": 461.3,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "FRO.OL",
+   "name": "Frontline",
+   "market": "NO",
+   "currency": "NOK",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 395.8,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "KOG.OL",
+   "name": "Kongsberg Gruppen",
+   "market": "NO",
+   "currency": "NOK",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 390.2,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "AKRBP.OL",
+   "name": "Aker BP",
+   "market": "NO",
+   "currency": "NOK",
+   "sector": "Energy",
+   "industry": "Energy",
+   "turnover_msek": 360.6,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "NHY.OL",
+   "name": "Norsk Hydro",
+   "market": "NO",
+   "currency": "NOK",
+   "sector": "Materials",
+   "industry": "Basic Resources",
+   "turnover_msek": 336.6,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "VAR.OL",
+   "name": "Vår Energi",
+   "market": "NO",
+   "currency": "NOK",
+   "sector": "Energy",
+   "industry": "Energy",
+   "turnover_msek": 270.5,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "YAR.OL",
+   "name": "Yara International",
+   "market": "NO",
+   "currency": "NOK",
+   "sector": "Materials",
+   "industry": "Chemicals",
+   "turnover_msek": 236.0,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "TEL.OL",
+   "name": "Telenor",
+   "market": "NO",
+   "currency": "NOK",
+   "sector": "Communication Services",
+   "industry": "Telecommunications",
+   "turnover_msek": 224.5,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "MOWI.OL",
+   "name": "Mowi",
+   "market": "NO",
+   "currency": "NOK",
+   "sector": "Consumer Staples",
+   "industry": "Food, Beverage and Tobacco",
+   "turnover_msek": 223.4,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "ORK.OL",
+   "name": "Orkla",
+   "market": "NO",
+   "currency": "NOK",
+   "sector": "Consumer Staples",
+   "industry": "Food, Beverage and Tobacco",
+   "turnover_msek": 157.4,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "VEND.OL",
+   "name": "Vend Marketplaces",
+   "market": "NO",
+   "currency": "NOK",
+   "sector": "Information Technology",
+   "industry": "Technology",
+   "turnover_msek": 141.4,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "NOD.OL",
+   "name": "Nordic Semiconductor",
+   "market": "NO",
+   "currency": "NOK",
+   "sector": "Information Technology",
+   "industry": "Technology",
+   "turnover_msek": 133.3,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "SUBC.OL",
+   "name": "Subsea 7",
+   "market": "NO",
+   "currency": "NOK",
+   "sector": "Energy",
+   "industry": "Energy",
+   "turnover_msek": 106.8,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "SALM.OL",
+   "name": "SalMar",
+   "market": "NO",
+   "currency": "NOK",
+   "sector": "Consumer Staples",
+   "industry": "Food, Beverage and Tobacco",
+   "turnover_msek": 106.3,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "STB.OL",
+   "name": "Storebrand",
+   "market": "NO",
+   "currency": "NOK",
+   "sector": "Financials",
+   "industry": "Insurance",
+   "turnover_msek": 102.3,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "NAS.OL",
+   "name": "Norwegian Air Shuttle",
+   "market": "NO",
+   "currency": "NOK",
+   "sector": "Industrials",
+   "industry": "Airlines",
+   "turnover_msek": 97.5,
+   "source": "Oslo Børs list"
+  },
+  {
+   "ticker": "AKER.OL",
+   "name": "Aker",
+   "market": "NO",
+   "currency": "NOK",
+   "sector": "Financials",
+   "industry": "Financial Services",
+   "turnover_msek": 87.1,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "GJF.OL",
+   "name": "Gjensidige",
+   "market": "NO",
+   "currency": "NOK",
+   "sector": "Financials",
+   "industry": "Insurance",
+   "turnover_msek": 82.0,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "BWLPG.OL",
+   "name": "BW LPG",
+   "market": "NO",
+   "currency": "NOK",
+   "sector": "Energy",
+   "industry": "Oil & Gas Storage & Transportation",
+   "turnover_msek": 66.2,
+   "source": "Oslo Børs list"
+  },
+  {
+   "ticker": "TOM.OL",
+   "name": "Tomra",
+   "market": "NO",
+   "currency": "NOK",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 59.2,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "KIT.OL",
+   "name": "Kitron",
+   "market": "NO",
+   "currency": "NOK",
+   "sector": "Information Technology",
+   "industry": "Electronic Manufacturing Services",
+   "turnover_msek": 58.8,
+   "source": "Oslo Børs list"
+  },
+  {
+   "ticker": "TGS.OL",
+   "name": "TGS-NOPEC Geophysical",
+   "market": "NO",
+   "currency": "NOK",
+   "sector": "Energy",
+   "industry": "Energy",
+   "turnover_msek": 52.6,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "DNO.OL",
+   "name": "DNO International",
+   "market": "NO",
+   "currency": "NOK",
+   "sector": "Energy",
+   "industry": "Oil & Gas Exploration & Production",
+   "turnover_msek": 50.2,
+   "source": "Oslo Børs list"
+  },
+  {
+   "ticker": "BAKKA.OL",
+   "name": "Bakkafrost",
+   "market": "NO",
+   "currency": "NOK",
+   "sector": "Consumer Staples",
+   "industry": "Packaged Foods & Meats",
+   "turnover_msek": 45.8,
+   "source": "Oslo Børs list"
+  },
+  {
+   "ticker": "SB1NO.OL",
+   "name": "SpareBank 1 Sør-Norge",
+   "market": "NO",
+   "currency": "NOK",
+   "sector": "Financials",
+   "industry": "Banks",
+   "turnover_msek": 42.9,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "NOVO-B.CO",
+   "name": "Novo Nordisk",
+   "market": "DK",
+   "currency": "DKK",
+   "sector": "Health Care",
+   "industry": "Healthcare",
+   "turnover_msek": 2086.3,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "DSV.CO",
+   "name": "DSV",
+   "market": "DK",
+   "currency": "DKK",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 833.7,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "VWS.CO",
+   "name": "Vestas",
+   "market": "DK",
+   "currency": "DKK",
+   "sector": "Energy",
+   "industry": "Energy",
+   "turnover_msek": 614.6,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "DANSKE.CO",
+   "name": "Danske Bank",
+   "market": "DK",
+   "currency": "DKK",
+   "sector": "Financials",
+   "industry": "Banks",
+   "turnover_msek": 439.4,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "MAERSK-B.CO",
+   "name": "Maersk",
+   "market": "DK",
+   "currency": "DKK",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 398.3,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "GMAB.CO",
+   "name": "Genmab",
+   "market": "DK",
+   "currency": "DKK",
+   "sector": "Health Care",
+   "industry": "Healthcare",
+   "turnover_msek": 360.2,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "NSIS-B.CO",
+   "name": "Novonesis",
+   "market": "DK",
+   "currency": "DKK",
+   "sector": "Health Care",
+   "industry": "Healthcare",
+   "turnover_msek": 353.2,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "PNDORA.CO",
+   "name": "Pandora",
+   "market": "DK",
+   "currency": "DKK",
+   "sector": "Consumer Discretionary",
+   "industry": "Consumer Products and Services",
+   "turnover_msek": 279.3,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "CARL-B.CO",
+   "name": "Carlsberg",
+   "market": "DK",
+   "currency": "DKK",
+   "sector": "Consumer Staples",
+   "industry": "Food, Beverage and Tobacco",
+   "turnover_msek": 272.1,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "ORSTED.CO",
+   "name": "Ørsted",
+   "market": "DK",
+   "currency": "DKK",
+   "sector": "Utilities",
+   "industry": "Utilities",
+   "turnover_msek": 265.8,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "COLO-B.CO",
+   "name": "Coloplast",
+   "market": "DK",
+   "currency": "DKK",
+   "sector": "Health Care",
+   "industry": "Healthcare",
+   "turnover_msek": 213.3,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "NKT.CO",
+   "name": "NKT",
+   "market": "DK",
+   "currency": "DKK",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 182.5,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "ZEAL.CO",
+   "name": "Zealand Pharma",
+   "market": "DK",
+   "currency": "DKK",
+   "sector": "Health Care",
+   "industry": "Healthcare",
+   "turnover_msek": 163.8,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "TRYG.CO",
+   "name": "Tryg",
+   "market": "DK",
+   "currency": "DKK",
+   "sector": "Financials",
+   "industry": "Insurance",
+   "turnover_msek": 154.8,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "DEMANT.CO",
+   "name": "Demant",
+   "market": "DK",
+   "currency": "DKK",
+   "sector": "Health Care",
+   "industry": "Healthcare",
+   "turnover_msek": 133.3,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "JYSK.CO",
+   "name": "Jyske Bank",
+   "market": "DK",
+   "currency": "DKK",
+   "sector": "Financials",
+   "industry": "Banks",
+   "turnover_msek": 128.6,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "ROCK-B.CO",
+   "name": "Rockwool International",
+   "market": "DK",
+   "currency": "DKK",
+   "sector": "Industrials",
+   "industry": "Construction and Materials",
+   "turnover_msek": 125.5,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "ISS.CO",
+   "name": "ISS",
+   "market": "DK",
+   "currency": "DKK",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 116.7,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "ALSYDB.CO",
+   "name": "Sydbank",
+   "market": "DK",
+   "currency": "DKK",
+   "sector": "Financials",
+   "industry": "Banks",
+   "turnover_msek": 104.1,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "FLS.CO",
+   "name": "FLSmidth",
+   "market": "DK",
+   "currency": "DKK",
+   "sector": "Industrials",
+   "industry": "Construction and Materials",
+   "turnover_msek": 93.7,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "GN.CO",
+   "name": "GN Store Nord",
+   "market": "DK",
+   "currency": "DKK",
+   "sector": "Health Care",
+   "industry": "Medical Devices",
+   "turnover_msek": 87.3,
+   "source": "manual Nordic list"
+  },
+  {
+   "ticker": "RBREW.CO",
+   "name": "Royal Unibrew",
+   "market": "DK",
+   "currency": "DKK",
+   "sector": "Consumer Staples",
+   "industry": "Food, Beverage and Tobacco",
+   "turnover_msek": 82.8,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "AMBU-B.CO",
+   "name": "Ambu",
+   "market": "DK",
+   "currency": "DKK",
+   "sector": "Health Care",
+   "industry": "Medical Devices",
+   "turnover_msek": 78.7,
+   "source": "manual Nordic list"
+  },
+  {
+   "ticker": "BAVA.CO",
+   "name": "Bavarian Nordic",
+   "market": "DK",
+   "currency": "DKK",
+   "sector": "Health Care",
+   "industry": "Biotechnology",
+   "turnover_msek": 63.7,
+   "source": "manual Nordic list"
+  },
+  {
+   "ticker": "ALK-B.CO",
+   "name": "ALK-Abelló",
+   "market": "DK",
+   "currency": "DKK",
+   "sector": "Health Care",
+   "industry": "Healthcare",
+   "turnover_msek": 58.6,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "RILBA.CO",
+   "name": "Ringkjobing Landbobank",
+   "market": "DK",
+   "currency": "DKK",
+   "sector": "Financials",
+   "industry": "Banks",
+   "turnover_msek": 57.8,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "NETC.CO",
+   "name": "Netcompany",
+   "market": "DK",
+   "currency": "DKK",
+   "sector": "Information Technology",
+   "industry": "Information Technology Services",
+   "turnover_msek": 51.3,
+   "source": "manual Nordic list"
+  },
+  {
+   "ticker": "HLUN-B.CO",
+   "name": "H. Lundbeck B",
+   "market": "DK",
+   "currency": "DKK",
+   "sector": "Health Care",
+   "industry": "Drug Manufacturers - Specialty & Generic",
+   "turnover_msek": 38.6,
+   "source": "manual Nordic list"
+  },
+  {
+   "ticker": "NOKIA.HE",
+   "name": "Nokia",
+   "market": "FI",
+   "currency": "EUR",
+   "sector": "Communication Services",
+   "industry": "Telecommunications",
+   "turnover_msek": 1239.4,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "NESTE.HE",
+   "name": "Neste",
+   "market": "FI",
+   "currency": "EUR",
+   "sector": "Energy",
+   "industry": "Energy",
+   "turnover_msek": 377.1,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "SAMPO.HE",
+   "name": "Sampo",
+   "market": "FI",
+   "currency": "EUR",
+   "sector": "Financials",
+   "industry": "Insurance",
+   "turnover_msek": 365.2,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "KNEBV.HE",
+   "name": "Kone",
+   "market": "FI",
+   "currency": "EUR",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 345.4,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "WRT1V.HE",
+   "name": "Wärtsilä",
+   "market": "FI",
+   "currency": "EUR",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 306.6,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "UPM.HE",
+   "name": "UPM",
+   "market": "FI",
+   "currency": "EUR",
+   "sector": "Materials",
+   "industry": "Basic Resources",
+   "turnover_msek": 270.6,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "METSO.HE",
+   "name": "Metso",
+   "market": "FI",
+   "currency": "EUR",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 223.9,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "FORTUM.HE",
+   "name": "Fortum",
+   "market": "FI",
+   "currency": "EUR",
+   "sector": "Utilities",
+   "industry": "Utilities",
+   "turnover_msek": 222.5,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "ELISA.HE",
+   "name": "Elisa",
+   "market": "FI",
+   "currency": "EUR",
+   "sector": "Communication Services",
+   "industry": "Telecommunications",
+   "turnover_msek": 163.4,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "STERV.HE",
+   "name": "Stora Enso",
+   "market": "FI",
+   "currency": "EUR",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 159.9,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "ORNBV.HE",
+   "name": "Orion",
+   "market": "FI",
+   "currency": "EUR",
+   "sector": "Health Care",
+   "industry": "Healthcare",
+   "turnover_msek": 127.2,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "KESKOB.HE",
+   "name": "Kesko",
+   "market": "FI",
+   "currency": "EUR",
+   "sector": "Consumer Staples",
+   "industry": "Personal Care, Drug and Grocery Stores",
+   "turnover_msek": 111.5,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "KCR.HE",
+   "name": "Konecranes",
+   "market": "FI",
+   "currency": "EUR",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 97.8,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "VALMT.HE",
+   "name": "Valmet",
+   "market": "FI",
+   "currency": "EUR",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 90.9,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "HUH1V.HE",
+   "name": "Huhtamäki",
+   "market": "FI",
+   "currency": "EUR",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 71.0,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "OUT1V.HE",
+   "name": "Outokumpu",
+   "market": "FI",
+   "currency": "EUR",
+   "sector": "Materials",
+   "industry": null,
+   "turnover_msek": 66.5,
+   "source": "OMX_Helsinki_25"
+  },
+  {
+   "ticker": "MANTA.HE",
+   "name": "Mandatum",
+   "market": "FI",
+   "currency": "EUR",
+   "sector": "Financials",
+   "industry": "Financial Services",
+   "turnover_msek": 62.9,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "TIETO.HE",
+   "name": "TietoEVRY",
+   "market": "FI",
+   "currency": "EUR",
+   "sector": "Information Technology",
+   "industry": null,
+   "turnover_msek": 57.5,
+   "source": "OMX_Helsinki_25"
+  },
+  {
+   "ticker": "TYRES.HE",
+   "name": "Nokian Tyres",
+   "market": "FI",
+   "currency": "EUR",
+   "sector": "Consumer Discretionary",
+   "industry": null,
+   "turnover_msek": 49.2,
+   "source": "OMX_Helsinki_25"
+  },
+  {
+   "ticker": "HIAB.HE",
+   "name": "Hydrauliska Industri",
+   "market": "FI",
+   "currency": "EUR",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 42.7,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "SAP.DE",
+   "name": "SAP",
+   "market": "DE",
+   "currency": "EUR",
+   "sector": "Information Technology",
+   "industry": "Technology",
+   "turnover_msek": 4371.7,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "ENR.DE",
+   "name": "Siemens Energy",
+   "market": "DE",
+   "currency": "EUR",
+   "sector": "Energy",
+   "industry": "Energy",
+   "turnover_msek": 3519.8,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "SIE.DE",
+   "name": "Siemens",
+   "market": "DE",
+   "currency": "EUR",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 2886.6,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "RHM.DE",
+   "name": "Rheinmetall",
+   "market": "DE",
+   "currency": "EUR",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 2787.3,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "IFX.DE",
+   "name": "Infineon",
+   "market": "DE",
+   "currency": "EUR",
+   "sector": "Information Technology",
+   "industry": "Technology",
+   "turnover_msek": 2457.7,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "ALV.DE",
+   "name": "Allianz",
+   "market": "DE",
+   "currency": "EUR",
+   "sector": "Financials",
+   "industry": "Insurance",
+   "turnover_msek": 2264.2,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "DTE.DE",
+   "name": "Deutsche Telekom",
+   "market": "DE",
+   "currency": "EUR",
+   "sector": "Communication Services",
+   "industry": "Telecommunications",
+   "turnover_msek": 1915.4,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "DBK.DE",
+   "name": "Deutsche Bank",
+   "market": "DE",
+   "currency": "EUR",
+   "sector": "Financials",
+   "industry": "Banks",
+   "turnover_msek": 1670.6,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "MUV2.DE",
+   "name": "Munich Re",
+   "market": "DE",
+   "currency": "EUR",
+   "sector": "Financials",
+   "industry": "Insurance",
+   "turnover_msek": 1526.9,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "BAYN.DE",
+   "name": "Bayer",
+   "market": "DE",
+   "currency": "EUR",
+   "sector": "Health Care",
+   "industry": "Healthcare",
+   "turnover_msek": 1221.1,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "MBG.DE",
+   "name": "Mercedes-Benz",
+   "market": "DE",
+   "currency": "EUR",
+   "sector": "Consumer Discretionary",
+   "industry": "Automobiles and Parts",
+   "turnover_msek": 1191.6,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "BAS.DE",
+   "name": "BASF",
+   "market": "DE",
+   "currency": "EUR",
+   "sector": "Materials",
+   "industry": "Chemicals",
+   "turnover_msek": 1117.2,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "DB1.DE",
+   "name": "Deutsche Börse",
+   "market": "DE",
+   "currency": "EUR",
+   "sector": "Financials",
+   "industry": "Financial Services",
+   "turnover_msek": 1051.8,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "CBK.DE",
+   "name": "Commerzbank",
+   "market": "DE",
+   "currency": "EUR",
+   "sector": "Financials",
+   "industry": "Banks",
+   "turnover_msek": 995.9,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "ADS.DE",
+   "name": "Adidas",
+   "market": "DE",
+   "currency": "EUR",
+   "sector": "Consumer Discretionary",
+   "industry": "Consumer Products and Services",
+   "turnover_msek": 986.5,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "BMW.DE",
+   "name": "BMW",
+   "market": "DE",
+   "currency": "EUR",
+   "sector": "Consumer Discretionary",
+   "industry": "Automobiles and Parts",
+   "turnover_msek": 939.1,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "DHL.DE",
+   "name": "DHL",
+   "market": "DE",
+   "currency": "EUR",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 913.9,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "RWE.DE",
+   "name": "RWE",
+   "market": "DE",
+   "currency": "EUR",
+   "sector": "Utilities",
+   "industry": "Utilities",
+   "turnover_msek": 839.6,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "VOW3.DE",
+   "name": "Volkswagen",
+   "market": "DE",
+   "currency": "EUR",
+   "sector": "Consumer Discretionary",
+   "industry": "Automobiles and Parts",
+   "turnover_msek": 765.9,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "HEI.DE",
+   "name": "Heidelberg Materials",
+   "market": "DE",
+   "currency": "EUR",
+   "sector": "Industrials",
+   "industry": "Construction and Materials",
+   "turnover_msek": 736.3,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "EOAN.DE",
+   "name": "E.ON",
+   "market": "DE",
+   "currency": "EUR",
+   "sector": "Utilities",
+   "industry": "Utilities",
+   "turnover_msek": 735.8,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "VNA.DE",
+   "name": "Vonovia",
+   "market": "DE",
+   "currency": "EUR",
+   "sector": "Real Estate",
+   "industry": "Real Estate",
+   "turnover_msek": 681.5,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "MTX.DE",
+   "name": "MTU Aero Engines",
+   "market": "DE",
+   "currency": "EUR",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 531.3,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "DTG.DE",
+   "name": "Daimler Truck",
+   "market": "DE",
+   "currency": "EUR",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 485.4,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "FRE.DE",
+   "name": "Fresenius",
+   "market": "DE",
+   "currency": "EUR",
+   "sector": "Health Care",
+   "industry": "Healthcare",
+   "turnover_msek": 463.1,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "LHA.DE",
+   "name": "Lufthansa",
+   "market": "DE",
+   "currency": "EUR",
+   "sector": "Consumer Discretionary",
+   "industry": "Travel and Leisure",
+   "turnover_msek": 414.4,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "MRK.DE",
+   "name": "Merck",
+   "market": "DE",
+   "currency": "EUR",
+   "sector": "Health Care",
+   "industry": "Healthcare",
+   "turnover_msek": 404.4,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "SHL.DE",
+   "name": "Siemens Healthineers",
+   "market": "DE",
+   "currency": "EUR",
+   "sector": "Health Care",
+   "industry": "Healthcare",
+   "turnover_msek": 400.4,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "HNR1.DE",
+   "name": "Hannover Re",
+   "market": "DE",
+   "currency": "EUR",
+   "sector": "Financials",
+   "industry": "Insurance",
+   "turnover_msek": 385.5,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "FME.DE",
+   "name": "Fresenius Medical Care",
+   "market": "DE",
+   "currency": "EUR",
+   "sector": "Health Care",
+   "industry": "Healthcare",
+   "turnover_msek": 346.8,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "ZAL.DE",
+   "name": "Zalando",
+   "market": "DE",
+   "currency": "EUR",
+   "sector": "Consumer Discretionary",
+   "industry": "Retail",
+   "turnover_msek": 328.3,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "TTE.PA",
+   "name": "TotalEnergies",
+   "market": "FR",
+   "currency": "EUR",
+   "sector": "Energy",
+   "industry": "Energy",
+   "turnover_msek": 2995.9,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "MC.PA",
+   "name": "LVMH",
+   "market": "FR",
+   "currency": "EUR",
+   "sector": "Consumer Discretionary",
+   "industry": "Consumer Products and Services",
+   "turnover_msek": 2625.4,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "SU.PA",
+   "name": "Schneider Electric",
+   "market": "FR",
+   "currency": "EUR",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 2547.4,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "AIR.PA",
+   "name": "Airbus",
+   "market": "FR",
+   "currency": "EUR",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 2243.7,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "BNP.PA",
+   "name": "BNP Paribas",
+   "market": "FR",
+   "currency": "EUR",
+   "sector": "Financials",
+   "industry": "Banks",
+   "turnover_msek": 2077.8,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "SAF.PA",
+   "name": "Safran",
+   "market": "FR",
+   "currency": "EUR",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 1904.1,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "SAN.PA",
+   "name": "Sanofi",
+   "market": "FR",
+   "currency": "EUR",
+   "sector": "Health Care",
+   "industry": "Healthcare",
+   "turnover_msek": 1804.3,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "AI.PA",
+   "name": "Air Liquide",
+   "market": "FR",
+   "currency": "EUR",
+   "sector": "Materials",
+   "industry": "Chemicals",
+   "turnover_msek": 1552.5,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "CS.PA",
+   "name": "Axa",
+   "market": "FR",
+   "currency": "EUR",
+   "sector": "Financials",
+   "industry": "Insurance",
+   "turnover_msek": 1437.5,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "OR.PA",
+   "name": "L'Oréal",
+   "market": "FR",
+   "currency": "EUR",
+   "sector": "Consumer Discretionary",
+   "industry": "Consumer Products and Services",
+   "turnover_msek": 1430.1,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "GLE.PA",
+   "name": "Société Générale",
+   "market": "FR",
+   "currency": "EUR",
+   "sector": "Financials",
+   "industry": "Banks",
+   "turnover_msek": 1397.6,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "RMS.PA",
+   "name": "Hermès",
+   "market": "FR",
+   "currency": "EUR",
+   "sector": "Consumer Discretionary",
+   "industry": "Consumer Products and Services",
+   "turnover_msek": 1395.9,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "EL.PA",
+   "name": "EssilorLuxottica",
+   "market": "FR",
+   "currency": "EUR",
+   "sector": "Health Care",
+   "industry": "Healthcare",
+   "turnover_msek": 1346.9,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "DG.PA",
+   "name": "Vinci",
+   "market": "FR",
+   "currency": "EUR",
+   "sector": "Industrials",
+   "industry": "Construction and Materials",
+   "turnover_msek": 1085.5,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "MT.AS",
+   "name": "ArcelorMittal",
+   "market": "FR",
+   "currency": "EUR",
+   "sector": "Materials",
+   "industry": "Basic Resources",
+   "turnover_msek": 1049.8,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "ENGI.PA",
+   "name": "Engie",
+   "market": "FR",
+   "currency": "EUR",
+   "sector": "Utilities",
+   "industry": "Utilities",
+   "turnover_msek": 1036.6,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "BN.PA",
+   "name": "Danone",
+   "market": "FR",
+   "currency": "EUR",
+   "sector": "Consumer Staples",
+   "industry": "Food, Beverage and Tobacco",
+   "turnover_msek": 1009.6,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "SGO.PA",
+   "name": "Saint-Gobain",
+   "market": "FR",
+   "currency": "EUR",
+   "sector": "Industrials",
+   "industry": "Construction and Materials",
+   "turnover_msek": 905.1,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "LR.PA",
+   "name": "Legrand",
+   "market": "FR",
+   "currency": "EUR",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 855.5,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "ACA.PA",
+   "name": "Crédit Agricole",
+   "market": "FR",
+   "currency": "EUR",
+   "sector": "Financials",
+   "industry": "Banks",
+   "turnover_msek": 786.1,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "KER.PA",
+   "name": "Kering",
+   "market": "FR",
+   "currency": "EUR",
+   "sector": "Consumer Discretionary",
+   "industry": "Consumer Products and Services",
+   "turnover_msek": 764.2,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "ORA.PA",
+   "name": "Orange",
+   "market": "FR",
+   "currency": "EUR",
+   "sector": "Communication Services",
+   "industry": "Telecommunications",
+   "turnover_msek": 760.6,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "CAP.PA",
+   "name": "Capgemini",
+   "market": "FR",
+   "currency": "EUR",
+   "sector": "Information Technology",
+   "industry": "Technology",
+   "turnover_msek": 708.8,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "HO.PA",
+   "name": "Thales",
+   "market": "FR",
+   "currency": "EUR",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 636.9,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "VIE.PA",
+   "name": "Veolia",
+   "market": "FR",
+   "currency": "EUR",
+   "sector": "Utilities",
+   "industry": "Utilities",
+   "turnover_msek": 592.7,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "PUB.PA",
+   "name": "Publicis",
+   "market": "FR",
+   "currency": "EUR",
+   "sector": "Communication Services",
+   "industry": "Media",
+   "turnover_msek": 550.3,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "ML.PA",
+   "name": "Michelin",
+   "market": "FR",
+   "currency": "EUR",
+   "sector": "Consumer Discretionary",
+   "industry": "Automobiles and Parts",
+   "turnover_msek": 542.7,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "RI.PA",
+   "name": "Pernod Ricard",
+   "market": "FR",
+   "currency": "EUR",
+   "sector": "Consumer Staples",
+   "industry": "Food, Beverage and Tobacco",
+   "turnover_msek": 500.8,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "DSY.PA",
+   "name": "Dassault Systèmes",
+   "market": "FR",
+   "currency": "EUR",
+   "sector": "Information Technology",
+   "industry": "Technology",
+   "turnover_msek": 485.5,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "RNO.PA",
+   "name": "Renault",
+   "market": "FR",
+   "currency": "EUR",
+   "sector": "Consumer Discretionary",
+   "industry": "Automobiles and Parts",
+   "turnover_msek": 402.6,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "AC.PA",
+   "name": "Accor",
+   "market": "FR",
+   "currency": "EUR",
+   "sector": "Consumer Discretionary",
+   "industry": "Travel and Leisure",
+   "turnover_msek": 370.1,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "SOI.PA",
+   "name": "Soitec",
+   "market": "FR",
+   "currency": "EUR",
+   "sector": "Information Technology",
+   "industry": "Technology",
+   "turnover_msek": 363.7,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "ENX.PA",
+   "name": "Euronext",
+   "market": "FR",
+   "currency": "EUR",
+   "sector": "Financials",
+   "industry": "Financial Services",
+   "turnover_msek": 358.4,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "CA.PA",
+   "name": "Groupe Carrefour",
+   "market": "FR",
+   "currency": "EUR",
+   "sector": "Consumer Staples",
+   "industry": "Personal Care, Drug and Grocery Stores",
+   "turnover_msek": 351.2,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "ASML.AS",
+   "name": "ASML",
+   "market": "NL",
+   "currency": "EUR",
+   "sector": "Information Technology",
+   "industry": "Technology",
+   "turnover_msek": 9416.2,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "INGA.AS",
+   "name": "ING",
+   "market": "NL",
+   "currency": "EUR",
+   "sector": "Financials",
+   "industry": "Banks",
+   "turnover_msek": 1902.6,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "ASM.AS",
+   "name": "ASM International",
+   "market": "NL",
+   "currency": "EUR",
+   "sector": "Information Technology",
+   "industry": "Technology",
+   "turnover_msek": 1376.5,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "PRX.AS",
+   "name": "Prosus",
+   "market": "NL",
+   "currency": "EUR",
+   "sector": "Information Technology",
+   "industry": "Technology",
+   "turnover_msek": 1315.8,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "ADYEN.AS",
+   "name": "Adyen",
+   "market": "NL",
+   "currency": "EUR",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 1279.6,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "BESI.AS",
+   "name": "Besi",
+   "market": "NL",
+   "currency": "EUR",
+   "sector": "Information Technology",
+   "industry": "Technology",
+   "turnover_msek": 994.6,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "AD.AS",
+   "name": "Ahold Delhaize",
+   "market": "NL",
+   "currency": "EUR",
+   "sector": "Consumer Staples",
+   "industry": "Personal Care, Drug and Grocery Stores",
+   "turnover_msek": 847.5,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "WKL.AS",
+   "name": "Wolters Kluwer",
+   "market": "NL",
+   "currency": "EUR",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 777.2,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "ABN.AS",
+   "name": "ABN AMRO",
+   "market": "NL",
+   "currency": "EUR",
+   "sector": "Financials",
+   "industry": "Banks",
+   "turnover_msek": 703.3,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "DSFIR.AS",
+   "name": "DSM-Firmenich",
+   "market": "NL",
+   "currency": "EUR",
+   "sector": "Consumer Staples",
+   "industry": "Food, Beverage and Tobacco",
+   "turnover_msek": 604.7,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "HEIA.AS",
+   "name": "Heineken N.V",
+   "market": "NL",
+   "currency": "EUR",
+   "sector": "Consumer Staples",
+   "industry": "Food, Beverage and Tobacco",
+   "turnover_msek": 564.6,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "KPN.AS",
+   "name": "KPN",
+   "market": "NL",
+   "currency": "EUR",
+   "sector": "Communication Services",
+   "industry": "Telecommunications",
+   "turnover_msek": 490.4,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "UMG.AS",
+   "name": "Universal Music",
+   "market": "NL",
+   "currency": "EUR",
+   "sector": "Communication Services",
+   "industry": "Media",
+   "turnover_msek": 476.9,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "NN.AS",
+   "name": "NN",
+   "market": "NL",
+   "currency": "EUR",
+   "sector": "Financials",
+   "industry": "Insurance",
+   "turnover_msek": 442.2,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "PHIA.AS",
+   "name": "Philips",
+   "market": "NL",
+   "currency": "EUR",
+   "sector": "Health Care",
+   "industry": "Healthcare",
+   "turnover_msek": 404.3,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "AGN.AS",
+   "name": "Aegon",
+   "market": "NL",
+   "currency": "EUR",
+   "sector": "Financials",
+   "industry": "Insurance",
+   "turnover_msek": 372.6,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "AKZA.AS",
+   "name": "AkzoNobel",
+   "market": "NL",
+   "currency": "EUR",
+   "sector": "Materials",
+   "industry": "Chemicals",
+   "turnover_msek": 342.3,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "ABI.BR",
+   "name": "AB InBev",
+   "market": "BE",
+   "currency": "EUR",
+   "sector": "Consumer Staples",
+   "industry": "Food, Beverage and Tobacco",
+   "turnover_msek": 1295.8,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "ARGX.BR",
+   "name": "Argenx",
+   "market": "BE",
+   "currency": "EUR",
+   "sector": "Health Care",
+   "industry": "Healthcare",
+   "turnover_msek": 691.9,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "UCB.BR",
+   "name": "UCB",
+   "market": "BE",
+   "currency": "EUR",
+   "sector": "Health Care",
+   "industry": "Healthcare",
+   "turnover_msek": 593.1,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "KBC.BR",
+   "name": "KBC",
+   "market": "BE",
+   "currency": "EUR",
+   "sector": "Financials",
+   "industry": "Banks",
+   "turnover_msek": 483.2,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "UCG.MI",
+   "name": "UniCredit",
+   "market": "IT",
+   "currency": "EUR",
+   "sector": "Financials",
+   "industry": "Banks",
+   "turnover_msek": 3722.8,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "ISP.MI",
+   "name": "Intesa Sanpaolo",
+   "market": "IT",
+   "currency": "EUR",
+   "sector": "Financials",
+   "industry": "Banks",
+   "turnover_msek": 2975.5,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "ENI.MI",
+   "name": "Eni",
+   "market": "IT",
+   "currency": "EUR",
+   "sector": "Energy",
+   "industry": "Energy",
+   "turnover_msek": 2115.2,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "STLAM.MI",
+   "name": "Stellantis",
+   "market": "IT",
+   "currency": "EUR",
+   "sector": "Consumer Discretionary",
+   "industry": "Automobiles and Parts",
+   "turnover_msek": 2023.5,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "STMMI.MI",
+   "name": "STMicroelectronics",
+   "market": "IT",
+   "currency": "EUR",
+   "sector": "Information Technology",
+   "industry": "Technology",
+   "turnover_msek": 2010.0,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "ENEL.MI",
+   "name": "Enel",
+   "market": "IT",
+   "currency": "EUR",
+   "sector": "Utilities",
+   "industry": "Utilities",
+   "turnover_msek": 1953.2,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "BMPS.MI",
+   "name": "Banca Monte dei Paschi di Siena",
+   "market": "IT",
+   "currency": "EUR",
+   "sector": "Financials",
+   "industry": "Banks",
+   "turnover_msek": 1681.5,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "RACE.MI",
+   "name": "Ferrari",
+   "market": "IT",
+   "currency": "EUR",
+   "sector": "Consumer Discretionary",
+   "industry": "Automobiles and Parts",
+   "turnover_msek": 1601.7,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "PRY.MI",
+   "name": "Prysmian",
+   "market": "IT",
+   "currency": "EUR",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 1330.7,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "LDO.MI",
+   "name": "Leonardo S.p.A",
+   "market": "IT",
+   "currency": "EUR",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 1249.0,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "SPM.MI",
+   "name": "Saipem",
+   "market": "IT",
+   "currency": "EUR",
+   "sector": "Energy",
+   "industry": "Energy",
+   "turnover_msek": 992.7,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "G.MI",
+   "name": "Assicurazioni Generali",
+   "market": "IT",
+   "currency": "EUR",
+   "sector": "Financials",
+   "industry": "Insurance",
+   "turnover_msek": 965.8,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "BPE.MI",
+   "name": "BPER Banca",
+   "market": "IT",
+   "currency": "EUR",
+   "sector": "Financials",
+   "industry": "Banks",
+   "turnover_msek": 884.3,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "BAMI.MI",
+   "name": "Banco BPM",
+   "market": "IT",
+   "currency": "EUR",
+   "sector": "Financials",
+   "industry": "Banks",
+   "turnover_msek": 721.3,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "PST.MI",
+   "name": "Poste Italiane",
+   "market": "IT",
+   "currency": "EUR",
+   "sector": "Financials",
+   "industry": "Financial Services",
+   "turnover_msek": 623.6,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "MONC.MI",
+   "name": "Moncler",
+   "market": "IT",
+   "currency": "EUR",
+   "sector": "Consumer Discretionary",
+   "industry": "Consumer Products and Services",
+   "turnover_msek": 512.5,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "FBK.MI",
+   "name": "FinecoBank",
+   "market": "IT",
+   "currency": "EUR",
+   "sector": "Financials",
+   "industry": "Banks",
+   "turnover_msek": 423.4,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "NEXI.MI",
+   "name": "Nexi",
+   "market": "IT",
+   "currency": "EUR",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 422.6,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "TEN.MI",
+   "name": "Tenaris",
+   "market": "IT",
+   "currency": "EUR",
+   "sector": "Energy",
+   "industry": "Energy",
+   "turnover_msek": 392.4,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "CPR.MI",
+   "name": "Campari",
+   "market": "IT",
+   "currency": "EUR",
+   "sector": "Consumer Staples",
+   "industry": "Food, Beverage and Tobacco",
+   "turnover_msek": 382.9,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "TRN.MI",
+   "name": "Terna",
+   "market": "IT",
+   "currency": "EUR",
+   "sector": "Utilities",
+   "industry": "Utilities",
+   "turnover_msek": 368.2,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "SRG.MI",
+   "name": "Snam",
+   "market": "IT",
+   "currency": "EUR",
+   "sector": "Energy",
+   "industry": "Energy",
+   "turnover_msek": 360.4,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "UNI.MI",
+   "name": "Unipol",
+   "market": "IT",
+   "currency": "EUR",
+   "sector": "Financials",
+   "industry": "Insurance",
+   "turnover_msek": 355.5,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "SAN.MC",
+   "name": "Banco Santander",
+   "market": "ES",
+   "currency": "EUR",
+   "sector": "Financials",
+   "industry": "Banks",
+   "turnover_msek": 2682.0,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "BBVA.MC",
+   "name": "Banco Bilbao Vizcaya Argentaria",
+   "market": "ES",
+   "currency": "EUR",
+   "sector": "Financials",
+   "industry": "Banks",
+   "turnover_msek": 1913.1,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "IBE.MC",
+   "name": "Iberdrola",
+   "market": "ES",
+   "currency": "EUR",
+   "sector": "Utilities",
+   "industry": "Utilities",
+   "turnover_msek": 1845.0,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "ITX.MC",
+   "name": "Inditex",
+   "market": "ES",
+   "currency": "EUR",
+   "sector": "Consumer Discretionary",
+   "industry": "Retail",
+   "turnover_msek": 1007.0,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "REP.MC",
+   "name": "Repsol",
+   "market": "ES",
+   "currency": "EUR",
+   "sector": "Energy",
+   "industry": "Energy",
+   "turnover_msek": 922.7,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "CABK.MC",
+   "name": "CaixaBank",
+   "market": "ES",
+   "currency": "EUR",
+   "sector": "Financials",
+   "industry": "Banks",
+   "turnover_msek": 758.5,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "IDR.MC",
+   "name": "Indra Sistemas",
+   "market": "ES",
+   "currency": "EUR",
+   "sector": "Information Technology",
+   "industry": "Technology",
+   "turnover_msek": 570.8,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "SAB.MC",
+   "name": "Banco Sabadell",
+   "market": "ES",
+   "currency": "EUR",
+   "sector": "Financials",
+   "industry": "Banks",
+   "turnover_msek": 510.7,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "FER.MC",
+   "name": "Ferrovial",
+   "market": "ES",
+   "currency": "EUR",
+   "sector": "Industrials",
+   "industry": "Construction and Materials",
+   "turnover_msek": 505.0,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "AMS.MC",
+   "name": "Amadeus IT",
+   "market": "ES",
+   "currency": "EUR",
+   "sector": "Information Technology",
+   "industry": "Technology",
+   "turnover_msek": 483.9,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "ACS.MC",
+   "name": "ACS",
+   "market": "ES",
+   "currency": "EUR",
+   "sector": "Industrials",
+   "industry": "Construction and Materials",
+   "turnover_msek": 426.5,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "TEF.MC",
+   "name": "Telefónica",
+   "market": "ES",
+   "currency": "EUR",
+   "sector": "Communication Services",
+   "industry": "Telecommunications",
+   "turnover_msek": 422.8,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "NTGY.MC",
+   "name": "Naturgy",
+   "market": "ES",
+   "currency": "EUR",
+   "sector": "Utilities",
+   "industry": "Utilities",
+   "turnover_msek": 388.6,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "CLNX.MC",
+   "name": "Cellnex",
+   "market": "ES",
+   "currency": "EUR",
+   "sector": "Communication Services",
+   "industry": "Telecommunications",
+   "turnover_msek": 379.6,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "AENA.MC",
+   "name": "Aena",
+   "market": "ES",
+   "currency": "EUR",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 377.3,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "ROP.SW",
+   "name": "Roche",
+   "market": "CH",
+   "currency": "CHF",
+   "sector": "Health Care",
+   "industry": "Healthcare",
+   "turnover_msek": 4041.9,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "NOVN.SW",
+   "name": "Novartis",
+   "market": "CH",
+   "currency": "CHF",
+   "sector": "Health Care",
+   "industry": "Healthcare",
+   "turnover_msek": 3984.4,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "NESN.SW",
+   "name": "Nestlé",
+   "market": "CH",
+   "currency": "CHF",
+   "sector": "Consumer Staples",
+   "industry": "Food, Beverage and Tobacco",
+   "turnover_msek": 3114.6,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "UBSG.SW",
+   "name": "UBS",
+   "market": "CH",
+   "currency": "CHF",
+   "sector": "Financials",
+   "industry": "Financial Services",
+   "turnover_msek": 2330.9,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "ZURN.SW",
+   "name": "Zurich Insurance",
+   "market": "CH",
+   "currency": "CHF",
+   "sector": "Financials",
+   "industry": "Insurance",
+   "turnover_msek": 1817.4,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "CFR.SW",
+   "name": "Richemont",
+   "market": "CH",
+   "currency": "CHF",
+   "sector": "Consumer Discretionary",
+   "industry": "Consumer Products and Services",
+   "turnover_msek": 1661.1,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "SREN.SW",
+   "name": "Swiss Re",
+   "market": "CH",
+   "currency": "CHF",
+   "sector": "Financials",
+   "industry": "Insurance",
+   "turnover_msek": 1238.0,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "LONN.SW",
+   "name": "Lonza",
+   "market": "CH",
+   "currency": "CHF",
+   "sector": "Health Care",
+   "industry": "Healthcare",
+   "turnover_msek": 933.9,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "HOLN.SW",
+   "name": "Holcim",
+   "market": "CH",
+   "currency": "CHF",
+   "sector": "Industrials",
+   "industry": "Construction and Materials",
+   "turnover_msek": 913.9,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "PGHN.SW",
+   "name": "Partners",
+   "market": "CH",
+   "currency": "CHF",
+   "sector": "Financials",
+   "industry": "Financial Services",
+   "turnover_msek": 907.2,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "SIKA.SW",
+   "name": "Sika",
+   "market": "CH",
+   "currency": "CHF",
+   "sector": "Industrials",
+   "industry": "Construction and Materials",
+   "turnover_msek": 864.3,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "GALD.SW",
+   "name": "Galderma",
+   "market": "CH",
+   "currency": "CHF",
+   "sector": "Health Care",
+   "industry": "Healthcare",
+   "turnover_msek": 806.3,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "ALC.SW",
+   "name": "Alcon",
+   "market": "CH",
+   "currency": "CHF",
+   "sector": "Health Care",
+   "industry": "Healthcare",
+   "turnover_msek": 790.1,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "GIVN.SW",
+   "name": "Givaudan",
+   "market": "CH",
+   "currency": "CHF",
+   "sector": "Materials",
+   "industry": "Chemicals",
+   "turnover_msek": 690.4,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "LOGN.SW",
+   "name": "Logitech",
+   "market": "CH",
+   "currency": "CHF",
+   "sector": "Information Technology",
+   "industry": "Technology",
+   "turnover_msek": 632.7,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "SDZ.SW",
+   "name": "Sandoz",
+   "market": "CH",
+   "currency": "CHF",
+   "sector": "Health Care",
+   "industry": "Healthcare",
+   "turnover_msek": 624.8,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "SLHN.SW",
+   "name": "Swiss Life",
+   "market": "CH",
+   "currency": "CHF",
+   "sector": "Financials",
+   "industry": "Insurance",
+   "turnover_msek": 552.1,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "VACN.SW",
+   "name": "VAT",
+   "market": "CH",
+   "currency": "CHF",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 538.9,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "SCMN.SW",
+   "name": "Swisscom",
+   "market": "CH",
+   "currency": "CHF",
+   "sector": "Communication Services",
+   "industry": "Telecommunications",
+   "turnover_msek": 509.0,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "GEBN.SW",
+   "name": "Geberit",
+   "market": "CH",
+   "currency": "CHF",
+   "sector": "Industrials",
+   "industry": "Construction and Materials",
+   "turnover_msek": 469.0,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "KNIN.SW",
+   "name": "Kuehne + Nagel",
+   "market": "CH",
+   "currency": "CHF",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 444.8,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "STMN.SW",
+   "name": "Straumann",
+   "market": "CH",
+   "currency": "CHF",
+   "sector": "Health Care",
+   "industry": "Healthcare",
+   "turnover_msek": 414.7,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "SOON.SW",
+   "name": "Sonova",
+   "market": "CH",
+   "currency": "CHF",
+   "sector": "Health Care",
+   "industry": "Healthcare",
+   "turnover_msek": 376.7,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "SGSN.SW",
+   "name": "SGS S.A",
+   "market": "CH",
+   "currency": "CHF",
+   "sector": "Industrials",
+   "industry": "Industrial Goods and Services",
+   "turnover_msek": 369.0,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "BAER.SW",
+   "name": "Julius Baer",
+   "market": "CH",
+   "currency": "CHF",
+   "sector": "Financials",
+   "industry": "Financial Services",
+   "turnover_msek": 360.4,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "LISP.SW",
+   "name": "Lindt",
+   "market": "CH",
+   "currency": "CHF",
+   "sector": "Consumer Staples",
+   "industry": "Food, Beverage and Tobacco",
+   "turnover_msek": 349.0,
+   "source": "STOXX Europe 600"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "Nvidia",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Semiconductors",
+   "turnover_msek": 302826.1,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "MU",
+   "name": "Micron",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Semiconductors",
+   "turnover_msek": 240722.5,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "TSLA",
+   "name": "Tesla",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Consumer Discretionary",
+   "industry": "Automobile Manufacturers",
+   "turnover_msek": 202193.3,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "SNDK",
+   "name": "Sandisk",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Technology Hardware, Storage & Peripherals",
+   "turnover_msek": 139420.2,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Systems Software",
+   "turnover_msek": 133129.6,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "AAPL",
+   "name": "Apple",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Technology Hardware, Storage & Peripherals",
+   "turnover_msek": 132166.2,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "AMD",
+   "name": "AMD",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Semiconductors",
+   "turnover_msek": 119351.3,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Consumer Discretionary",
+   "industry": "Broadline Retail",
+   "turnover_msek": 102620.0,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "GOOGL",
+   "name": "Alphabet",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Communication Services",
+   "industry": "Interactive Media & Services",
+   "turnover_msek": 99063.6,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "META",
+   "name": "Meta",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Communication Services",
+   "industry": "Interactive Media & Services",
+   "turnover_msek": 98964.7,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "INTC",
+   "name": "Intel",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Semiconductors",
+   "turnover_msek": 88039.8,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "AVGO",
+   "name": "Broadcom",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Semiconductors",
+   "turnover_msek": 87657.9,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "PLTR",
+   "name": "Palantir",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Application Software",
+   "turnover_msek": 54568.0,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "ORCL",
+   "name": "Oracle",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Application Software",
+   "turnover_msek": 42899.2,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "MRVL",
+   "name": "Marvell Technology",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Semiconductors",
+   "turnover_msek": 40620.9,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "LITE",
+   "name": "Lumentum",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Communications Equipment",
+   "turnover_msek": 38561.3,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "NFLX",
+   "name": "Netflix",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Communication Services",
+   "industry": "Movies & Entertainment",
+   "turnover_msek": 31412.3,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "LLY",
+   "name": "Eli Lilly",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Health Care",
+   "industry": "Pharmaceuticals",
+   "turnover_msek": 30564.3,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "AMAT",
+   "name": "Applied Materials",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Semiconductor Materials & Equipment",
+   "turnover_msek": 29349.5,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "WDC",
+   "name": "Western Digital",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Technology Hardware, Storage & Peripherals",
+   "turnover_msek": 28933.9,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "STX",
+   "name": "Seagate Technology",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Technology Hardware, Storage & Peripherals",
+   "turnover_msek": 27569.4,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "MSTR",
+   "name": "Strategy (MSTR)",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Software - Application",
+   "turnover_msek": 27217.1,
+   "source": "core"
+  },
+  {
+   "ticker": "JPM",
+   "name": "JPMorgan",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Financials",
+   "industry": "Diversified Banks",
+   "turnover_msek": 26888.8,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "LRCX",
+   "name": "Lam Research",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Semiconductor Materials & Equipment",
+   "turnover_msek": 26866.1,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "BE",
+   "name": "Bloom Energy",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Industrials",
+   "industry": "Electrical Components & Equipment",
+   "turnover_msek": 25454.8,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "WMT",
+   "name": "Walmart",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Consumer Staples",
+   "industry": "Consumer Staples Merchandise Retail",
+   "turnover_msek": 25451.1,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "GEV",
+   "name": "GE Vernova",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Industrials",
+   "industry": "Heavy Electrical Equipment",
+   "turnover_msek": 24554.8,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "V",
+   "name": "Visa",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Financials",
+   "industry": "Transaction & Payment Processing Services",
+   "turnover_msek": 24463.9,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "XOM",
+   "name": "Exxon Mobil",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Energy",
+   "industry": "Integrated Oil & Gas",
+   "turnover_msek": 23584.0,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "BRK-B",
+   "name": "Berkshire Hathaway",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Financials",
+   "industry": "Multi-Sector Holdings",
+   "turnover_msek": 23290.0,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "CRM",
+   "name": "Salesforce",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Application Software",
+   "turnover_msek": 23098.6,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "UNH",
+   "name": "UnitedHealth",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Health Care",
+   "industry": "Managed Health Care",
+   "turnover_msek": 22423.2,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "APP",
+   "name": "AppLovin",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Communication Services",
+   "industry": "Advertising",
+   "turnover_msek": 22036.6,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "DELL",
+   "name": "Dell Technologies",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Technology Hardware, Storage & Peripherals",
+   "turnover_msek": 21903.0,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "HOOD",
+   "name": "Robinhood",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Financials",
+   "industry": "Investment Banking & Brokerage",
+   "turnover_msek": 21488.1,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "CAT",
+   "name": "Caterpillar",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Industrials",
+   "industry": "Construction Machinery & Heavy Transportation Equipment",
+   "turnover_msek": 21206.0,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "NOW",
+   "name": "ServiceNow",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Systems Software",
+   "turnover_msek": 20636.9,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "COST",
+   "name": "Costco",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Consumer Staples",
+   "industry": "Consumer Staples Merchandise Retail",
+   "turnover_msek": 20489.5,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "GS",
+   "name": "Goldman Sachs",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Financials",
+   "industry": "Investment Banking & Brokerage",
+   "turnover_msek": 19651.1,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "CSCO",
+   "name": "Cisco",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Communications Equipment",
+   "turnover_msek": 19466.5,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "BAC",
+   "name": "Bank of America",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Financials",
+   "industry": "Diversified Banks",
+   "turnover_msek": 19049.6,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "PANW",
+   "name": "Palo Alto Networks",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Systems Software",
+   "turnover_msek": 18900.8,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "MA",
+   "name": "Mastercard",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Financials",
+   "industry": "Transaction & Payment Processing Services",
+   "turnover_msek": 18451.4,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "JNJ",
+   "name": "Johnson & Johnson",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Health Care",
+   "industry": "Pharmaceuticals",
+   "turnover_msek": 18408.0,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "KLAC",
+   "name": "KLA",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Semiconductor Materials & Equipment",
+   "turnover_msek": 18121.7,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "QCOM",
+   "name": "Qualcomm",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Semiconductors",
+   "turnover_msek": 17994.5,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "COHR",
+   "name": "Coherent",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Electronic Components",
+   "turnover_msek": 17808.4,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "TXN",
+   "name": "Texas Instruments",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Semiconductors",
+   "turnover_msek": 17800.7,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "CVX",
+   "name": "Chevron",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Energy",
+   "industry": "Integrated Oil & Gas",
+   "turnover_msek": 17394.1,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "CRWD",
+   "name": "CrowdStrike",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Systems Software",
+   "turnover_msek": 17291.8,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "COIN",
+   "name": "Coinbase",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Financials",
+   "industry": "Financial Exchanges & Data",
+   "turnover_msek": 16179.4,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "GE",
+   "name": "GE Aerospace",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "turnover_msek": 15351.5,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "RKLB",
+   "name": "Rocket Lab",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "turnover_msek": 15128.7,
+   "source": "core"
+  },
+  {
+   "ticker": "GLW",
+   "name": "Corning",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Electronic Components",
+   "turnover_msek": 14748.2,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "C",
+   "name": "Citigroup",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Financials",
+   "industry": "Diversified Banks",
+   "turnover_msek": 14426.4,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "VRT",
+   "name": "Vertiv",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Industrials",
+   "industry": "Electrical Components & Equipment",
+   "turnover_msek": 14353.6,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "HD",
+   "name": "Home Depot",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Consumer Discretionary",
+   "industry": "Home Improvement Retail",
+   "turnover_msek": 14299.2,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "PG",
+   "name": "Procter & Gamble",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Consumer Staples",
+   "industry": "Personal Care Products",
+   "turnover_msek": 14053.9,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "BA",
+   "name": "Boeing",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "turnover_msek": 13874.7,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "ADI",
+   "name": "Analog Devices",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Semiconductors",
+   "turnover_msek": 13712.7,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "IBM",
+   "name": "IBM",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "IT Consulting & Other Services",
+   "turnover_msek": 13539.9,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "KO",
+   "name": "Coca-Cola",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Consumer Staples",
+   "industry": "Soft Drinks & Non-alcoholic Beverages",
+   "turnover_msek": 13490.8,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "ABBV",
+   "name": "AbbVie",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Health Care",
+   "industry": "Biotechnology",
+   "turnover_msek": 13254.9,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "UBER",
+   "name": "Uber",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Industrials",
+   "industry": "Passenger Ground Transportation",
+   "turnover_msek": 13131.6,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "INTU",
+   "name": "Intuit",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Application Software",
+   "turnover_msek": 12891.2,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "ADBE",
+   "name": "Adobe",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Application Software",
+   "turnover_msek": 12832.2,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "MRK",
+   "name": "Merck",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Health Care",
+   "industry": "Pharmaceuticals",
+   "turnover_msek": 12495.5,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "WFC",
+   "name": "Wells Fargo",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Financials",
+   "industry": "Diversified Banks",
+   "turnover_msek": 12299.8,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "BKNG",
+   "name": "Booking",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Consumer Discretionary",
+   "industry": "Hotels, Resorts & Cruise Lines",
+   "turnover_msek": 12173.1,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "TMO",
+   "name": "Thermo Fisher Scientific",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Health Care",
+   "industry": "Life Sciences Tools & Services",
+   "turnover_msek": 11642.2,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "MCD",
+   "name": "McDonald's",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Consumer Discretionary",
+   "industry": "Restaurants",
+   "turnover_msek": 11607.6,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "APH",
+   "name": "Amphenol",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Electronic Components",
+   "turnover_msek": 11486.8,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "ANET",
+   "name": "Arista Networks",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Communications Equipment",
+   "turnover_msek": 11486.1,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "PEP",
+   "name": "PepsiCo",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Consumer Staples",
+   "industry": "Soft Drinks & Non-alcoholic Beverages",
+   "turnover_msek": 11466.9,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "ARM",
+   "name": "Arm Holdings",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Semiconductors",
+   "turnover_msek": 11205.4,
+   "source": "core"
+  },
+  {
+   "ticker": "ACN",
+   "name": "Accenture",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "IT Consulting & Other Services",
+   "turnover_msek": 11102.9,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "VZ",
+   "name": "Verizon",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Communication Services",
+   "industry": "Integrated Telecommunication Services",
+   "turnover_msek": 11091.8,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "LIN",
+   "name": "Linde",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Materials",
+   "industry": "Industrial Gases",
+   "turnover_msek": 11067.9,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "SMCI",
+   "name": "Super Micro",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Technology Hardware, Storage & Peripherals",
+   "turnover_msek": 10984.8,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "MS",
+   "name": "Morgan Stanley",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Financials",
+   "industry": "Investment Banking & Brokerage",
+   "turnover_msek": 10930.0,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "SHOP",
+   "name": "Shopify",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Software - Application",
+   "turnover_msek": 10668.0,
+   "source": "core"
+  },
+  {
+   "ticker": "T",
+   "name": "AT&T",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Communication Services",
+   "industry": "Integrated Telecommunication Services",
+   "turnover_msek": 10144.4,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "PFE",
+   "name": "Pfizer",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Health Care",
+   "industry": "Pharmaceuticals",
+   "turnover_msek": 10111.6,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "TER",
+   "name": "Teradyne",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Semiconductor Materials & Equipment",
+   "turnover_msek": 10053.9,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "DIS",
+   "name": "Walt Disney",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Communication Services",
+   "industry": "Movies & Entertainment",
+   "turnover_msek": 9869.0,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "AMGN",
+   "name": "Amgen",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Health Care",
+   "industry": "Biotechnology",
+   "turnover_msek": 9788.0,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "AXP",
+   "name": "American Express",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Financials",
+   "industry": "Consumer Finance",
+   "turnover_msek": 9747.1,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "ABT",
+   "name": "Abbott Laboratories",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Health Care",
+   "industry": "Health Care Equipment",
+   "turnover_msek": 9737.2,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "TMUS",
+   "name": "T-Mobile US",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Communication Services",
+   "industry": "Wireless Telecommunication Services",
+   "turnover_msek": 9643.5,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "RTX",
+   "name": "RTX",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "turnover_msek": 9622.3,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "NKE",
+   "name": "Nike",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Consumer Discretionary",
+   "industry": "Apparel, Accessories & Luxury Goods",
+   "turnover_msek": 9573.7,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "ISRG",
+   "name": "Intuitive Surgical",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Health Care",
+   "industry": "Health Care Equipment",
+   "turnover_msek": 9544.4,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "CIEN",
+   "name": "Ciena",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Communications Equipment",
+   "turnover_msek": 9485.8,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "ETN",
+   "name": "Eaton",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Industrials",
+   "industry": "Electrical Components & Equipment",
+   "turnover_msek": 9459.7,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "FCX",
+   "name": "Freeport-McMoRan",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Materials",
+   "industry": "Copper",
+   "turnover_msek": 9274.4,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "BSX",
+   "name": "Boston Scientific",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Health Care",
+   "industry": "Health Care Equipment",
+   "turnover_msek": 9240.9,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "MPWR",
+   "name": "Monolithic Power Systems",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Semiconductors",
+   "turnover_msek": 9065.1,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "CEG",
+   "name": "Constellation Energy",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Utilities",
+   "industry": "Electric Utilities",
+   "turnover_msek": 8942.8,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "GILD",
+   "name": "Gilead Sciences",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Health Care",
+   "industry": "Biotechnology",
+   "turnover_msek": 8892.7,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "NEE",
+   "name": "NextEra Energy",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Utilities",
+   "industry": "Multi-Utilities",
+   "turnover_msek": 8842.7,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "COF",
+   "name": "Capital One",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Financials",
+   "industry": "Consumer Finance",
+   "turnover_msek": 8841.2,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "TJX",
+   "name": "TJX Companies",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Consumer Discretionary",
+   "industry": "Apparel Retail",
+   "turnover_msek": 8813.0,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "SCHW",
+   "name": "Charles Schwab",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Financials",
+   "industry": "Investment Banking & Brokerage",
+   "turnover_msek": 8742.7,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "NEM",
+   "name": "Newmont",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Materials",
+   "industry": "Gold",
+   "turnover_msek": 8719.1,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "PM",
+   "name": "Philip Morris International",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Consumer Staples",
+   "industry": "Tobacco",
+   "turnover_msek": 8704.4,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "COP",
+   "name": "ConocoPhillips",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Energy",
+   "industry": "Oil & Gas Exploration & Production",
+   "turnover_msek": 8525.2,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "SNPS",
+   "name": "Synopsys",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Application Software",
+   "turnover_msek": 8440.4,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "SPGI",
+   "name": "S&P Global",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Financials",
+   "industry": "Financial Exchanges & Data",
+   "turnover_msek": 8249.9,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "DDOG",
+   "name": "Datadog",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Application Software",
+   "turnover_msek": 8233.7,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "VLO",
+   "name": "Valero Energy",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Energy",
+   "industry": "Oil & Gas Refining & Marketing",
+   "turnover_msek": 8209.2,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "DASH",
+   "name": "DoorDash",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Consumer Discretionary",
+   "industry": "Specialized Consumer Services",
+   "turnover_msek": 8138.8,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "DHR",
+   "name": "Danaher",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Health Care",
+   "industry": "Life Sciences Tools & Services",
+   "turnover_msek": 8120.8,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "NXPI",
+   "name": "NXP Semiconductors",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Semiconductors",
+   "turnover_msek": 7997.2,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "HON",
+   "name": "Honeywell Technologies",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Industrials",
+   "industry": "Industrial Conglomerates",
+   "turnover_msek": 7896.6,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "CMCSA",
+   "name": "Comcast",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Communication Services",
+   "industry": "Cable & Satellite",
+   "turnover_msek": 7791.4,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "DE",
+   "name": "Deere &",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Industrials",
+   "industry": "Agricultural & Farm Machinery",
+   "turnover_msek": 7685.0,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "CVNA",
+   "name": "Carvana",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Consumer Discretionary",
+   "industry": "Automotive Retail",
+   "turnover_msek": 7618.9,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "SYK",
+   "name": "Stryker",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Health Care",
+   "industry": "Health Care Equipment",
+   "turnover_msek": 7602.5,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "MDT",
+   "name": "Medtronic",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Health Care",
+   "industry": "Health Care Equipment",
+   "turnover_msek": 7597.2,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "MCHP",
+   "name": "Microchip Technology",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Semiconductors",
+   "turnover_msek": 7542.7,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "UNP",
+   "name": "Union Pacific",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Industrials",
+   "industry": "Rail Transportation",
+   "turnover_msek": 7513.0,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "ON",
+   "name": "ON Semiconductor",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Semiconductors",
+   "turnover_msek": 7334.3,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "RDDT",
+   "name": "Reddit",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Communication Services",
+   "industry": "Interactive Media & Services",
+   "turnover_msek": 7330.3,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "CDNS",
+   "name": "Cadence Design Systems",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Application Software",
+   "turnover_msek": 7324.8,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "BLK",
+   "name": "BlackRock",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Financials",
+   "industry": "Asset Management & Custody Banks",
+   "turnover_msek": 7291.6,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "SBUX",
+   "name": "Starbucks",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Consumer Discretionary",
+   "industry": "Restaurants",
+   "turnover_msek": 7278.4,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "MCK",
+   "name": "McKesson",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Health Care",
+   "industry": "Health Care Distributors",
+   "turnover_msek": 7215.6,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "LMT",
+   "name": "Lockheed Martin",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "turnover_msek": 7127.7,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "VST",
+   "name": "Vistra",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Utilities",
+   "industry": "Electric Utilities",
+   "turnover_msek": 7072.4,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "PYPL",
+   "name": "PayPal",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Financials",
+   "industry": "Transaction & Payment Processing Services",
+   "turnover_msek": 7042.5,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "HPE",
+   "name": "Hewlett Packard Enterprise",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Technology Hardware, Storage & Peripherals",
+   "turnover_msek": 6925.8,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "SLB",
+   "name": "Schlumberger",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Energy",
+   "industry": "Oil & Gas Equipment & Services",
+   "turnover_msek": 6908.1,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "CVS",
+   "name": "CVS Health",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Health Care",
+   "industry": "Health Care Services",
+   "turnover_msek": 6816.9,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "LOW",
+   "name": "Lowe's",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Consumer Discretionary",
+   "industry": "Home Improvement Retail",
+   "turnover_msek": 6660.5,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "PWR",
+   "name": "Quanta Services",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Industrials",
+   "industry": "Construction & Engineering",
+   "turnover_msek": 6606.8,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "MPC",
+   "name": "Marathon Petroleum",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Energy",
+   "industry": "Oil & Gas Refining & Marketing",
+   "turnover_msek": 6599.2,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "AZO",
+   "name": "AutoZone",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Consumer Discretionary",
+   "industry": "Automotive Retail",
+   "turnover_msek": 6567.9,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "F",
+   "name": "Ford Motor",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Consumer Discretionary",
+   "industry": "Automobile Manufacturers",
+   "turnover_msek": 6553.2,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "BMY",
+   "name": "Bristol Myers Squibb",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Health Care",
+   "industry": "Pharmaceuticals",
+   "turnover_msek": 6541.9,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "RCL",
+   "name": "Royal Caribbean",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Consumer Discretionary",
+   "industry": "Hotels, Resorts & Cruise Lines",
+   "turnover_msek": 6449.6,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "FIX",
+   "name": "Comfort Systems USA",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Industrials",
+   "industry": "Construction & Engineering",
+   "turnover_msek": 6427.0,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "FTNT",
+   "name": "Fortinet",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Systems Software",
+   "turnover_msek": 6393.2,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "WELL",
+   "name": "Welltower",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Real Estate",
+   "industry": "Health Care REITs",
+   "turnover_msek": 6379.5,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "BX",
+   "name": "Blackstone",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Financials",
+   "industry": "Asset Management & Custody Banks",
+   "turnover_msek": 6332.8,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "ADP",
+   "name": "Automatic Data Processing",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Industrials",
+   "industry": "Human Resource & Employment Services",
+   "turnover_msek": 6331.1,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "TGT",
+   "name": "Target",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Consumer Staples",
+   "industry": "Consumer Staples Merchandise Retail",
+   "turnover_msek": 6247.2,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "CME",
+   "name": "CME",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Financials",
+   "industry": "Financial Exchanges & Data",
+   "turnover_msek": 6239.2,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "VRTX",
+   "name": "Vertex Pharmaceuticals",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Health Care",
+   "industry": "Biotechnology",
+   "turnover_msek": 6221.5,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "SHW",
+   "name": "Sherwin-Williams",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Materials",
+   "industry": "Specialty Chemicals",
+   "turnover_msek": 6200.2,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "HWM",
+   "name": "Howmet Aerospace",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "turnover_msek": 6125.2,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "PH",
+   "name": "Parker Hannifin",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Industrials",
+   "industry": "Industrial Machinery & Supplies & Components",
+   "turnover_msek": 6051.7,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "GM",
+   "name": "General Motors",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Consumer Discretionary",
+   "industry": "Automobile Manufacturers",
+   "turnover_msek": 6046.2,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "PGR",
+   "name": "Progressive",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Financials",
+   "industry": "Property & Casualty Insurance",
+   "turnover_msek": 6044.2,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "TT",
+   "name": "Trane Technologies",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Industrials",
+   "industry": "Building Products",
+   "turnover_msek": 5933.2,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "WDAY",
+   "name": "Workday",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Application Software",
+   "turnover_msek": 5885.6,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "REGN",
+   "name": "Regeneron Pharmaceuticals",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Health Care",
+   "industry": "Biotechnology",
+   "turnover_msek": 5854.2,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "CCL",
+   "name": "Carnival",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Consumer Discretionary",
+   "industry": "Hotels, Resorts & Cruise Lines",
+   "turnover_msek": 5813.2,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "CMI",
+   "name": "Cummins",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Industrials",
+   "industry": "Construction Machinery & Heavy Transportation Equipment",
+   "turnover_msek": 5811.5,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "ABNB",
+   "name": "Airbnb",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Consumer Discretionary",
+   "industry": "Hotels, Resorts & Cruise Lines",
+   "turnover_msek": 5806.7,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "CMG",
+   "name": "Chipotle Mexican Grill",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Consumer Discretionary",
+   "industry": "Restaurants",
+   "turnover_msek": 5654.0,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "MO",
+   "name": "Altria",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Consumer Staples",
+   "industry": "Tobacco",
+   "turnover_msek": 5640.7,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "UAL",
+   "name": "United Airlines",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Industrials",
+   "industry": "Passenger Airlines",
+   "turnover_msek": 5630.7,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "DAL",
+   "name": "Delta Air Lines",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Industrials",
+   "industry": "Passenger Airlines",
+   "turnover_msek": 5621.1,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "HLT",
+   "name": "Hilton Worldwide",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Consumer Discretionary",
+   "industry": "Hotels, Resorts & Cruise Lines",
+   "turnover_msek": 5571.0,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "CB",
+   "name": "Chubb",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Financials",
+   "industry": "Property & Casualty Insurance",
+   "turnover_msek": 5507.0,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "ORLY",
+   "name": "O'Reilly Automotive",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Consumer Discretionary",
+   "industry": "Automotive Retail",
+   "turnover_msek": 5495.0,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "PSX",
+   "name": "Phillips 66",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Energy",
+   "industry": "Oil & Gas Refining & Marketing",
+   "turnover_msek": 5468.9,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "EQIX",
+   "name": "Equinix",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Real Estate",
+   "industry": "Data Center REITs",
+   "turnover_msek": 5464.0,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "HCA",
+   "name": "HCA Healthcare",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Health Care",
+   "industry": "Health Care Facilities",
+   "turnover_msek": 5434.5,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "MAR",
+   "name": "Marriott International",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Consumer Discretionary",
+   "industry": "Hotels, Resorts & Cruise Lines",
+   "turnover_msek": 5426.4,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "OXY",
+   "name": "Occidental Petroleum",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Energy",
+   "industry": "Oil & Gas Exploration & Production",
+   "turnover_msek": 5404.8,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "MMM",
+   "name": "3M",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Industrials",
+   "industry": "Industrial Conglomerates",
+   "turnover_msek": 5401.3,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "ELV",
+   "name": "Elevance Health",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Health Care",
+   "industry": "Managed Health Care",
+   "turnover_msek": 5362.5,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "FDX",
+   "name": "FedEx",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Industrials",
+   "industry": "Air Freight & Logistics",
+   "turnover_msek": 5355.2,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "JCI",
+   "name": "Johnson Controls",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Industrials",
+   "industry": "Building Products",
+   "turnover_msek": 5340.8,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "MDLZ",
+   "name": "Mondelez International",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Consumer Staples",
+   "industry": "Packaged Foods & Meats",
+   "turnover_msek": 5332.1,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "ROST",
+   "name": "Ross Stores",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Consumer Discretionary",
+   "industry": "Apparel Retail",
+   "turnover_msek": 5320.3,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "ICE",
+   "name": "Intercontinental Exchange",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Financials",
+   "industry": "Financial Exchanges & Data",
+   "turnover_msek": 5308.7,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "AMT",
+   "name": "American Tower",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Real Estate",
+   "industry": "Telecom Tower REITs",
+   "turnover_msek": 5251.1,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "CSX",
+   "name": "CSX",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Industrials",
+   "industry": "Rail Transportation",
+   "turnover_msek": 5230.0,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "DVN",
+   "name": "Devon Energy",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Energy",
+   "industry": "Oil & Gas Exploration & Production",
+   "turnover_msek": 5207.3,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "URI",
+   "name": "United Rentals",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Industrials",
+   "industry": "Trading Companies & Distributors",
+   "turnover_msek": 5174.8,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "CRH",
+   "name": "CRH",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Materials",
+   "industry": "Construction Materials",
+   "turnover_msek": 5127.1,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "KKR",
+   "name": "KKR",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Financials",
+   "industry": "Asset Management & Custody Banks",
+   "turnover_msek": 5103.2,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "UPS",
+   "name": "United Parcel Service",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Industrials",
+   "industry": "Air Freight & Logistics",
+   "turnover_msek": 5098.1,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "SO",
+   "name": "Southern",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Utilities",
+   "industry": "Electric Utilities",
+   "turnover_msek": 5094.3,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "ECHO",
+   "name": "EchoStar",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Communication Services",
+   "industry": "Wireless Telecommunication Services",
+   "turnover_msek": 4941.9,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "TRV",
+   "name": "Travelers Companies",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Financials",
+   "industry": "Property & Casualty Insurance",
+   "turnover_msek": 4903.9,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "CL",
+   "name": "Colgate-Palmolive",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Consumer Staples",
+   "industry": "Household Products",
+   "turnover_msek": 4884.0,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "WM",
+   "name": "Waste Management",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Industrials",
+   "industry": "Environmental & Facilities Services",
+   "turnover_msek": 4834.7,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "WMB",
+   "name": "Williams Companies",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Energy",
+   "industry": "Oil & Gas Storage & Transportation",
+   "turnover_msek": 4808.9,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "MRNA",
+   "name": "Moderna",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Health Care",
+   "industry": "Biotechnology",
+   "turnover_msek": 4796.7,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "ADSK",
+   "name": "Autodesk",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Information Technology",
+   "industry": "Application Software",
+   "turnover_msek": 4785.3,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "EOG",
+   "name": "EOG Resources",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Energy",
+   "industry": "Oil & Gas Exploration & Production",
+   "turnover_msek": 4754.2,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "NOC",
+   "name": "Northrop Grumman",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "turnover_msek": 4752.6,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "DUK",
+   "name": "Duke Energy",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Utilities",
+   "industry": "Electric Utilities",
+   "turnover_msek": 4742.7,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "KMB",
+   "name": "Kimberly-Clark",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Consumer Staples",
+   "industry": "Household Products",
+   "turnover_msek": 4735.6,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "MRSH",
+   "name": "Marsh McLennan",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Financials",
+   "industry": "Insurance Brokers",
+   "turnover_msek": 4733.7,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "BKR",
+   "name": "Baker Hughes",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Energy",
+   "industry": "Oil & Gas Equipment & Services",
+   "turnover_msek": 4723.9,
+   "source": "S&P 500"
+  },
+  {
+   "ticker": "PLD",
+   "name": "Prologis",
+   "market": "US",
+   "currency": "USD",
+   "sector": "Real Estate",
+   "industry": "Industrial REITs",
+   "turnover_msek": 4692.6,
+   "source": "S&P 500"
+  }
+ ]
+}

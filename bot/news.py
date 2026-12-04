@@ -9,9 +9,14 @@ data/news_pending.json and returns cached, time-decayed signals from data/news.j
 No LLM API is called here: a scheduled Claude Code routine (see NEWS_ROUTINE.md)
 analyses pending items and applies the result with the CLI:
 
-    python -m bot.news pending              # list pending items + instruments
+    python -m bot.news pending              # list pending items + relevant instruments
+    python -m bot.news find <text>          # look up any universe ticker by name/ticker/sector
     python -m bot.news schema               # analysis file schema + example
     python -m bot.news apply analysis.json  # validate + merge into news.json
+
+The universe has ~500 instruments, so per-ticker yfinance news is only fetched for a
+watch list: held positions + the strongest candidates of the previous cycle
+(data/signals.json ``top``), plus the macro RSS feeds.
 """
 from __future__ import annotations
 
@@ -25,10 +30,14 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 
 from bot.config import DATA_DIR, log
-from bot.universe import INSTRUMENTS
+from bot.universe import CORE_TICKERS, INSTRUMENTS
 
 NEWS_PATH = DATA_DIR / "news.json"
 PENDING_PATH = DATA_DIR / "news_pending.json"
+STATE_PATH = DATA_DIR / "state.json"        # read-only: held positions
+SIGNALS_PATH = DATA_DIR / "signals.json"    # read-only: previous cycle's top candidates
+WATCH_TOP_N = 40            # per-ticker news for this many top |score| candidates
+MAX_WATCH = 60              # hard cap on per-ticker yfinance news requests per fetch
 MAX_STORED_ITEMS = 300
 MAX_AGE_DAYS = 3
 MIN_DECAY = 0.05            # drop signals whose decay factor fell below this
@@ -231,9 +240,33 @@ def _fetch_rss(name: str, url: str) -> list[dict]:
     return out
 
 
+def _read_json(path) -> dict:
+    try:
+        d = json.loads(path.read_text())
+        return d if isinstance(d, dict) else {}
+    except Exception:
+        return {}
+
+
+def held_tickers() -> list[str]:
+    return [t for t in (_read_json(STATE_PATH).get("positions") or {}) if t in INSTRUMENTS]
+
+
+def watch_tickers(top_n: int = WATCH_TOP_N) -> list[str]:
+    """Tickers that get per-ticker yfinance news: held positions first, then the previous
+    cycle's top candidates by |score| (data/signals.json). Falls back to the core stocks
+    if there is no signals file yet."""
+    top = _read_json(SIGNALS_PATH).get("top") or []
+    ranked = sorted((r for r in top if isinstance(r, dict) and r.get("ticker") in INSTRUMENTS),
+                    key=lambda r: -abs(_clamp(r.get("score"), -1, 1)))
+    cands = [r["ticker"] for r in ranked[:top_n]] or CORE_TICKERS
+    return list(dict.fromkeys(held_tickers() + cands))[:MAX_WATCH]
+
+
 def fetch_headlines(now: datetime) -> tuple[list[dict], dict[str, int]]:
-    """Fetch, dedupe and age-filter headlines. Returns (items, per-source counts)."""
-    jobs = [("yf", t) for t in INSTRUMENTS] + [("rss", n) for n in RSS_FEEDS]
+    """Fetch, dedupe and age-filter headlines (watch-list tickers + RSS feeds).
+    Returns (items, per-source counts)."""
+    jobs = [("yf", t) for t in watch_tickers()] + [("rss", n) for n in RSS_FEEDS]
     results: list[tuple[str, list[dict]]] = []
 
     def run(job):
@@ -354,14 +387,34 @@ _ALIASES = {
 _GENERIC_NAMES = {"Investor", "Evolution", "Strategy (MSTR)", "Arm Holdings", "Volvo"}
 
 
-def _build_alias_res() -> tuple[re.Pattern, re.Pattern]:
-    """(company names, case-insensitive; bare ticker symbols, case-sensitive)."""
-    names, symbols = {"Volvo"}, set()
+# Names of the broad universe that are ordinary words: only matched via their ticker symbol.
+_COMMON_WORDS = {"Target", "Ball", "Visa", "Block", "Match", "Progressive", "Southern", "General", "Public",
+                 "Equity", "Fox", "Gap", "Best", "Global", "Republic", "Snap", "Ross", "Dollar", "Discover",
+                 "Orange", "Universal", "Key", "Regions", "Citizens", "Pool", "Mosaic", "Constellation",
+                 "Crown", "Edison", "Henry", "Carrier", "Charter", "Dover", "Otis", "Travelers", "Unum",
+                 "American", "First", "United", "National", "International", "Digital", "Realty",
+                 "Mid", "Norsk", "Svenska", "Investor", "Bure", "Wise", "Royal", "Bavarian", "Nordic",
+                 "Aker", "Subsea", "Protector", "Booking", "Apollo", "Ares", "Simon", "Prudential",
+                 "Principal", "Mid-America", "Union", "Kinder", "Stanley", "Church", "Hartford", "Fair"}
+
+
+def _build_alias_res() -> tuple[re.Pattern, re.Pattern, re.Pattern]:
+    """(core names, case-insensitive; core bare ticker symbols, case-sensitive;
+    broad-universe names + $TICKER / (TICKER) symbols, case-sensitive)."""
+    names, symbols, broad = {"Volvo"}, set(), set()
+    core = set(CORE_TICKERS) | {t for t, i in INSTRUMENTS.items() if i["type"] != "stock"}
     for t, inst in INSTRUMENTS.items():
+        base = t.split(".")[0].split("=")[0]
+        if t not in core:
+            n = inst["name"]
+            if len(n) >= 4 and n not in _COMMON_WORDS and n.split(" ")[0] not in _COMMON_WORDS:
+                broad.add(re.escape(n))
+            if inst["type"] != "cfd":
+                broad.update({r"\$" + re.escape(base), r"\(" + re.escape(base) + r"\)"})
+            continue
         if inst["type"] == "stock" and inst["name"] not in _GENERIC_NAMES:
             names.add(re.escape(inst["name"]))
         names.update(re.escape(a) for a in _ALIASES.get(t, []))
-        base = t.split(".")[0].split("=")[0]
         if inst["type"] != "cfd" and len(base) >= 3:
             symbols.update({re.escape(base), re.escape(base.split("-")[0]) if len(base.split("-")[0]) >= 3 else ""})
     symbols.discard("")
@@ -369,10 +422,12 @@ def _build_alias_res() -> tuple[re.Pattern, re.Pattern]:
 
     def rx(words, flags=0):
         return re.compile(r"(?<![\w&])(" + "|".join(sorted(words, key=len, reverse=True)) + r")(?![\w&])", flags)
-    return rx(names, re.I), rx(symbols)
+    broad_rx = re.compile(r"(?<![\w&$])(" + "|".join(sorted(broad, key=len, reverse=True)) + r")(?![\w&])") \
+        if broad else re.compile(r"(?!x)x")
+    return rx(names, re.I), rx(symbols), broad_rx
 
 
-_NAME_RE, _SYMBOL_RE = _build_alias_res()
+_NAME_RE, _SYMBOL_RE, _BROAD_RE = _build_alias_res()
 _STOP = set("a an the and or of to in on for at by with from as is are be its it this that after "
             "amid over new says say said will could may why how what stock stocks shares".split())
 _LOW_TIER = {"motley fool", "zacks", "simply wall st.", "24/7 wall st.", "tikr", "trefis", "gurufocus.com",
@@ -406,7 +461,8 @@ def is_relevant(it: dict) -> bool:
         return True
     # low-quality publishers pad summaries with boilerplate, so only their title counts
     text = it.get("title", "") if _tier(it) == 2 else _text(it)
-    return bool(_NAME_RE.search(text) or _SYMBOL_RE.search(text) or _MACRO_RE.search(text))
+    return bool(_NAME_RE.search(text) or _SYMBOL_RE.search(text) or _BROAD_RE.search(text)
+                or _MACRO_RE.search(text))
 
 
 def _words(title: str) -> set[str]:
@@ -514,7 +570,25 @@ def refresh_pending(now: datetime, state: dict) -> dict:
 
 # --------------------------------------------------------------------------- analysis file
 
-_TICKERS = list(INSTRUMENTS)
+_TICKER_DESC = ("a ticker from the universe (bot.universe.INSTRUMENTS, e.g. 'NVDA', 'VOLV-B.ST'); "
+                "`python -m bot.news find <name>` looks one up")
+# lenient lookup: upper-case and suffix-less forms ("volv-b.st", "VOLCAR-B") -> universe ticker
+_BY_UPPER = {t.upper(): t for t in INSTRUMENTS}
+_bases: dict[str, list[str]] = {}
+for _t in INSTRUMENTS:
+    _bases.setdefault(_t.upper().split(".")[0], []).append(_t)
+_BY_BASE = {b: ts[0] for b, ts in _bases.items() if len(ts) == 1}
+
+
+def resolve_ticker(tk) -> str | None:
+    """Universe ticker for `tk` (exact, case-insensitive or unique suffix-less match) or None."""
+    if not isinstance(tk, str) or not tk.strip():
+        return None
+    tk = tk.strip()
+    if tk in INSTRUMENTS:
+        return tk
+    u = tk.upper()
+    return _BY_UPPER.get(u) or _BY_BASE.get(u)
 
 ANALYSIS_SCHEMA = {
     "type": "object",
@@ -523,7 +597,7 @@ ANALYSIS_SCHEMA = {
             "type": "object",
             "properties": {
                 "id": {"type": "string"},
-                "ticker": {"anyOf": [{"type": "string", "enum": _TICKERS}, {"type": "null"}]},
+                "ticker": {"anyOf": [{"type": "string", "description": _TICKER_DESC}, {"type": "null"}]},
                 "score": {"type": "number", "description": "-1..1 expected price impact next 1-5 days"},
                 "summary_sv": {"type": "string"},
             },
@@ -532,7 +606,7 @@ ANALYSIS_SCHEMA = {
         "tickers": {"type": "array", "items": {
             "type": "object",
             "properties": {
-                "ticker": {"type": "string", "enum": _TICKERS},
+                "ticker": {"type": "string", "description": _TICKER_DESC},
                 "score": {"type": "number", "description": "-1..1"},
                 "confidence": {"type": "number", "description": "0..1"},
                 "summary_sv": {"type": "string"},
@@ -598,9 +672,9 @@ def validate_analysis(data, pending_ids: set[str]) -> tuple[dict, list[str]]:
         score = _clamp(_num(r.get("score"), f"{w}.score"), -1, 1)
         summary = _str(r.get("summary_sv", ""), f"{w}.summary_sv")
         tk = r.get("ticker")
-        if tk is not None and tk not in INSTRUMENTS:
+        if tk is not None and resolve_ticker(tk) is None:
             warn.append(f"{w}: unknown ticker {tk!r} -> null")
-            tk = None
+        tk = resolve_ticker(tk)
         if iid not in pending_ids:
             warn.append(f"{w}: id {iid} not pending -> dropped")
             continue
@@ -621,9 +695,10 @@ def validate_analysis(data, pending_ids: set[str]) -> tuple[dict, list[str]]:
         score = _clamp(_num(r.get("score"), f"{w}.score"), -1, 1)
         conf = _clamp(_num(r.get("confidence"), f"{w}.confidence"), 0, 1)
         summary = _str(r.get("summary_sv", ""), f"{w}.summary_sv")
-        if tk not in INSTRUMENTS:
+        if resolve_ticker(tk) is None:
             warn.append(f"{w}: unknown ticker {tk!r} -> dropped")
             continue
+        tk = resolve_ticker(tk)
         tickers[tk] = {"ticker": tk, "score": score, "confidence": conf, "summary_sv": summary}
     m = data["macro"]
     macro = {"score": _clamp(_num(m.get("score"), "macro.score"), -1, 1),
@@ -735,6 +810,38 @@ def pending_items(limit: int = MAX_PENDING) -> list[dict]:
     return items
 
 
+def listed_instruments(items: list[dict]) -> list[str]:
+    """Compact instrument list for the routine: tickers hinted by or named in the pending
+    items, held positions, leveraged ETFs and CFDs (not the whole universe)."""
+    out = []
+    for i in items:
+        out.extend(h for h in i.get("hint") or [] if h in INSTRUMENTS)
+    text = " ".join(_text(i) for i in items)
+    name_to_t = {}
+    for t, inst in INSTRUMENTS.items():
+        name_to_t.setdefault(inst["name"].lower(), t)
+        for a in _ALIASES.get(t, []):
+            name_to_t.setdefault(a.lower(), t)
+    for rx in (_NAME_RE, _BROAD_RE):
+        for m in rx.finditer(text):
+            w = m.group(1)
+            t = name_to_t.get(w.lower()) or resolve_ticker(w.strip("$()"))
+            if t:
+                out.append(t)
+    for m in _SYMBOL_RE.finditer(text):
+        t = resolve_ticker(m.group(1))
+        if t:
+            out.append(t)
+    out += held_tickers()
+    out += [t for t, i in INSTRUMENTS.items() if i["type"] != "stock"]
+    return list(dict.fromkeys(out))
+
+
+def _fmt(t: str) -> str:
+    i = INSTRUMENTS[t]
+    return f"{t}={i['name']}{'*' if i['type'] == 'lev_etf' else ''}"
+
+
 def _print_pending() -> None:
     p = _load_pending()
     items = pending_items()
@@ -751,13 +858,28 @@ def _print_pending() -> None:
             summ = ""
         print(f"{i.get('id')}|{','.join(i.get('hint') or []) or '-'}|"
               f"{(i.get('published') or '')[5:16].replace('T', ' ')}|{i.get('publisher', '')}|{title}{summ}")
-    print("\n# instruments (ticker=name; * = leveraged ETF, inverse ETFs have a minus sign)")
+    tickers = listed_instruments(items)
+    print(f"\n# relevant instruments (ticker=name; * = leveraged ETF, inverse ETFs have a minus sign). "
+          f"Any of the {len(INSTRUMENTS)} universe tickers is valid: `python -m bot.news find <name>`")
     by_mkt: dict[str, list[str]] = {}
-    for t, i in INSTRUMENTS.items():
-        by_mkt.setdefault(i["market"], []).append(
-            f"{t}={i['name']}{'*' if i['type'] == 'lev_etf' else ''}")
+    for t in tickers:
+        by_mkt.setdefault(INSTRUMENTS[t]["market"], []).append(_fmt(t))
     for m, lst in by_mkt.items():
         print(f"{m}: " + ", ".join(lst))
+
+
+def find_instruments(query: str, limit: int = 25) -> list[str]:
+    """Universe instruments whose ticker, name, sector or industry contains `query`."""
+    q = query.strip().lower()
+    if not q:
+        return []
+    exact = resolve_ticker(query)
+    hits = [exact] if exact else []
+    for t, i in INSTRUMENTS.items():
+        hay = " ".join(str(i.get(k) or "") for k in ("name", "sector", "industry")).lower()
+        if q in t.lower() or q in hay:
+            hits.append(t)
+    return list(dict.fromkeys(hits))[:limit]
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -767,6 +889,14 @@ def main(argv: list[str] | None = None) -> int:
     cmd = argv[0] if argv else ""
     if cmd == "pending":
         _print_pending()
+        return 0
+    if cmd == "find" and len(argv) >= 2:
+        hits = find_instruments(" ".join(argv[1:]))
+        for t in hits:
+            i = INSTRUMENTS[t]
+            print(f"{_fmt(t)} | {i['market']} | {i.get('sector') or '-'} | {i.get('industry') or '-'}")
+        if not hits:
+            print("no match")
         return 0
     if cmd == "schema":
         print("# JSON schema of the analysis file (scores are clamped; unknown ids/tickers dropped)")
@@ -787,7 +917,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"error: invalid analysis: {e}", file=sys.stderr)
             return 1
         return 0
-    print("usage: python -m bot.news {pending | schema | apply <analysis.json>}", file=sys.stderr)
+    print("usage: python -m bot.news {pending | find <text> | schema | apply <analysis.json>}", file=sys.stderr)
     return 2
 
 

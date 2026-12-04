@@ -3,6 +3,7 @@ import argparse
 import csv
 import json
 import sys
+import time
 import traceback
 from datetime import datetime, timezone
 
@@ -41,28 +42,36 @@ def main(force: bool = False) -> int:
         open_mkts = set()  # evaluate and record, but trade nothing
 
     tickers = list(INSTRUMENTS)
+    pf = Portfolio.load(cfg)
+    t0 = time.monotonic()
     try:
-        daily = data.fetch_daily(tickers)
+        daily = data.load_daily(tickers, now)
     except getattr(data, "DataUnavailable", ()) as e:
         log(f"Kursdata otillgänglig – hoppar över körningen ({e})")
         return 0
-    latest = data.fetch_latest_prices(tickers)
+    # live quotes only where they matter: open markets and held positions
+    live = {t for t in tickers if INSTRUMENTS[t]["market"] in open_mkts} | set(pf.positions)
+    latest = data.fetch_latest_prices(tickers, now, daily_close=daily["close"], intraday=live)
+    t_data = time.monotonic() - t0
     fx = data.fetch_fx()
     bench = data.fetch_benchmarks()
-    ind = data.compute_indicators(daily, latest)
+    ind = data.compute_indicators(daily, latest, now)
 
     news_sig = news.update_news(cfg, now)
-    scores = strategy.score_instruments(ind, news_sig)
+    scores = strategy.score_instruments(ind, news_sig, cfg)
 
-    pf = Portfolio.load(cfg)
     prices = ind["price"]
     trades = strategy.run_cycle(pf, ind, scores, fx, open_mkts, cfg, now)
+    risk = getattr(strategy, "LAST_RISK", {})
+    if risk and cfg["strategy"].get("vol_target_pct"):
+        log(f"Volatilitetsmål: bruttoexponering {risk.get('gross_target_pct')} %, "
+            f"storleksfaktor {risk.get('size_mult')}, bredd {risk.get('breadth')}")
     pf.accrue_borrow_fees(prices, fx, now)
     pf.save()
 
     snap = pf.snapshot(prices, fx, now)
     _write_json("snapshot.json", snap)
-    top = scores.reindex(scores["score"].abs().sort_values(ascending=False).index).head(25)
+    top = scores.reindex(scores["score"].abs().sort_values(ascending=False).index).head(40)
     _write_json("signals.json", {
         "time": now.isoformat(timespec="seconds"),
         "open_markets": sorted(open_mkts),
@@ -87,7 +96,8 @@ def main(force: bool = False) -> int:
     start = cfg["starting_capital_sek"]
     log(f"Cycle done: markets {sorted(open_mkts) or '-'}, {len(trades)} trades, "
         f"equity {snap['equity_sek']:,.0f} SEK ({(snap['equity_sek'] / start - 1) * 100:+.2f}%), "
-        f"{len(snap['positions'])} positions")
+        f"{len(snap['positions'])} positions, {len(ind)} instruments "
+        f"({len(live)} live quotes, data {t_data:.0f}s, total {time.monotonic() - t0:.0f}s)")
     return 0
 
 

@@ -1,6 +1,8 @@
 """Market data via yfinance: daily bars, latest prices, FX, benchmarks and indicators."""
 from __future__ import annotations
 
+import json
+import os
 import time
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
@@ -14,6 +16,16 @@ from bot.universe import BENCHMARKS, FX_TICKERS, INSTRUMENTS, MARKETS, is_open
 
 FIELDS = {"close": "Close", "high": "High", "low": "Low", "volume": "Volume"}
 RETRIES = 3
+CHUNK = 150                 # tickers per yf.download call
+
+# --- daily-bar cache (see load_daily) ---------------------------------------------------
+CACHE_FILE = "cache/daily.csv"      # under DATA_DIR; plain CSV so git stores daily deltas
+CACHE_META = "cache/daily_meta.json"
+CACHE_ROWS = 300            # union-calendar rows kept (>= 253 sessions for 12-1 momentum, sma200)
+CACHE_FULL_REFRESH_DAYS = 30  # full re-download this often (small dividend adjustments < ADJ_TOL)
+ADJ_TOL = 0.005             # overlap mismatch above this -> ticker re-downloaded (split/dividend)
+CACHE_RECHECK_HOURS = 4     # minimum gap between last-month refreshes; also at most once per UTC day
+CACHE_MAX_AGE_DAYS = 5      # a cache older than this is not used if the refresh fails
 
 # --- data sanity (see fetch_latest_prices) ---------------------------------------------
 STALE_MINUTES = 90          # newest bar older than this while the market is open -> stale
@@ -22,7 +34,8 @@ CONFIRM_BARS = 3            # a big move counts as real if it held for this many
 CONFIRM_TOL = 0.05          # ... and those bars agree within 5 %
 MIN_COVERAGE = 0.5          # fetch_daily raises DataUnavailable below this share of tickers
 # plausible SEK per unit; anything outside is a bad quote, never a rate (and never 1.0 by default)
-FX_BOUNDS = {"USD": (5.0, 20.0), "EUR": (6.0, 20.0), "NOK": (0.5, 2.0), "DKK": (0.8, 2.7)}
+FX_BOUNDS = {"USD": (5.0, 20.0), "EUR": (6.0, 20.0), "NOK": (0.5, 2.0), "DKK": (0.8, 2.7),
+             "CHF": (8.0, 16.0)}
 DKK_PER_EUR = 7.46          # ERM II peg, used only to derive DKK from EUR if DKKSEK is missing
 
 
@@ -32,10 +45,19 @@ class DataUnavailable(RuntimeError):
 
 
 def _download(tickers: list[str], **kw) -> pd.DataFrame:
-    """Batched yf.download with retries for missing tickers. Columns: MultiIndex (field, ticker)."""
+    """Batched yf.download with retries for missing tickers. Columns: MultiIndex (field, ticker).
+    Large lists are split into chunks of CHUNK tickers so one rate-limited request does not
+    lose the whole universe."""
     tickers = list(dict.fromkeys(tickers))
     if not tickers:
         return pd.DataFrame()
+    if len(tickers) > CHUNK:
+        parts = [_download(tickers[i:i + CHUNK], **kw) for i in range(0, len(tickers), CHUNK)]
+        parts = [p for p in parts if not p.empty]
+        if not parts:
+            return pd.DataFrame()
+        out = pd.concat(parts, axis=1)
+        return out.loc[:, ~out.columns.duplicated()].sort_index()
     frames: list[pd.DataFrame] = []
     missing = tickers
     for attempt in range(RETRIES):
@@ -55,7 +77,7 @@ def _download(tickers: list[str], **kw) -> pd.DataFrame:
         if not missing:
             break
         if attempt < RETRIES - 1:
-            time.sleep(2 ** attempt * 2)
+            time.sleep(5 * (attempt + 1) ** 2)  # 5 s, 20 s: rate limits need a real pause
     if not frames:
         return pd.DataFrame()
     out = pd.concat(frames, axis=1)
@@ -68,24 +90,171 @@ def _field(df: pd.DataFrame, name: str) -> pd.DataFrame:
     return df[name]
 
 
-def fetch_daily(tickers: list[str], period: str = "1y",
+def _fields(df: pd.DataFrame, keep: list[str] | None = None) -> dict[str, pd.DataFrame]:
+    """yf.download frame -> {"close","high","low","volume"} with a naive daily DatetimeIndex."""
+    out = {k: _field(df, v) for k, v in FIELDS.items()}
+    if keep is None:
+        keep = list(out["close"].dropna(axis=1, how="all").columns)
+    for k, v in out.items():
+        v = v.reindex(columns=keep)
+        if len(v.index):
+            v.index = pd.DatetimeIndex(v.index).tz_localize(None).normalize()
+            v = v.groupby(level=0).last()
+        out[k] = v
+    return out
+
+
+def fetch_daily(tickers: list[str], period: str = "2y",
                 min_coverage: float = MIN_COVERAGE) -> dict[str, pd.DataFrame]:
     """Daily bars. Raises DataUnavailable if fewer than `min_coverage` of the tickers
-    returned any data (yfinance outage / rate limit) so the caller can skip the cycle."""
+    returned any data (yfinance outage / rate limit) so the caller can skip the cycle.
+    Default period 2y: 12-1 momentum needs > 252 sessions."""
     df = _download(tickers, period=period, interval="1d")
-    out = {k: _field(df, v) for k, v in FIELDS.items()}
-    close = out["close"].dropna(axis=1, how="all")
+    out = _fields(df)
+    close = out["close"]
     dropped = [t for t in tickers if t not in close.columns]
     if tickers and len(close.columns) < min_coverage * len(set(tickers)):
         raise DataUnavailable(f"daily data for only {len(close.columns)}/{len(set(tickers))} "
                               "tickers – yfinance unavailable?")
     if dropped:
         log(f"data: no daily data for {', '.join(dropped)} – dropped")
-    keep = list(close.columns)
-    for k, v in out.items():
-        v = v.reindex(columns=keep)
-        v.index = pd.DatetimeIndex(v.index).tz_localize(None).normalize()
-        out[k] = v.groupby(level=0).last()
+    return out
+
+
+# ---------------------------------------------------------------------- daily-bar cache
+
+def _cache_paths():
+    from bot import config as _config  # read at call time (tests redirect DATA_DIR)
+    return _config.DATA_DIR / CACHE_FILE, _config.DATA_DIR / CACHE_META
+
+
+def _read_cache() -> tuple[dict[str, pd.DataFrame] | None, dict]:
+    path, mpath = _cache_paths()
+    meta = {}
+    try:
+        meta = json.loads(mpath.read_text()) if mpath.exists() else {}
+    except Exception:
+        meta = {}
+    if not path.exists():
+        return None, meta
+    try:
+        long = pd.read_csv(path, parse_dates=["date"])
+        out = {k: long.pivot(index="date", columns="ticker", values=k).sort_index() for k in FIELDS}
+        return out, meta
+    except Exception as e:  # corrupt / partial file: rebuild
+        log(f"data: daily cache unreadable ({e}) – rebuilding")
+        return None, {}
+
+
+def _write_cache(daily: dict[str, pd.DataFrame], before: pd.Timestamp, meta: dict) -> None:
+    """Completed sessions only (date < `before`), newest CACHE_ROWS rows, long format sorted
+    by date so each day's commit is a small append-and-trim diff."""
+    path, mpath = _cache_paths()
+    close = daily["close"]
+    close = close[close.index < before].dropna(how="all").iloc[-CACHE_ROWS:]
+    if close.empty:
+        return
+    idx = close.index
+    long = pd.concat({k: daily[k].reindex(index=idx, columns=close.columns).stack(future_stack=True)
+                      for k in FIELDS}, axis=1)
+    long.index.names = ["date", "ticker"]
+    long = long.dropna(subset=["close"]).reset_index()
+    long["date"] = long["date"].dt.strftime("%Y-%m-%d")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".csv.tmp")
+    long.to_csv(tmp, index=False, float_format="%.6g")
+    os.replace(tmp, path)
+    mpath.write_text(json.dumps(meta, indent=1))
+
+
+def load_daily(tickers: list[str], now: datetime | None = None,
+               min_coverage: float = MIN_COVERAGE) -> dict[str, pd.DataFrame]:
+    """Daily bars like fetch_daily(period="2y"), served from a cache in data/cache/.
+
+    Completed daily bars change once a day, so the cache is refreshed once per UTC day
+    (the first cycle of the day): the last month is downloaded for all tickers (one batched request
+    per CHUNK tickers) and merged onto the cached history. In between, the cached bars are
+    used as they are and today's price comes from fetch_latest_prices (compute_indicators
+    appends it as today's bar). A ticker is re-downloaded in full
+    when it is new or its overlapping closes moved by more than ADJ_TOL (split / dividend
+    adjustment); everything is re-downloaded every CACHE_FULL_REFRESH_DAYS days or when the
+    cache is missing (fresh checkout without it). The cache holds completed sessions only
+    (date < today UTC) and is rewritten only when that set changes, i.e. about once a day,
+    so the bot commits it daily as a small diff (plain CSV sorted by date: git stores the
+    appended rows as a delta, unlike a .gz). If the refresh fails, a cache younger than
+    CACHE_MAX_AGE_DAYS is used and the refresh is retried next cycle; otherwise
+    DataUnavailable is raised (as fetch_daily) and the cycle is skipped."""
+    now = now or datetime.now(timezone.utc)
+    today = pd.Timestamp(now.astimezone(timezone.utc).date())
+    tickers = list(dict.fromkeys(tickers))
+    cache, meta = _read_cache()
+    last_full = meta.get("full_refresh")
+    full_due = (cache is None or not last_full
+                or (today - pd.Timestamp(last_full)).days >= CACHE_FULL_REFRESH_DAYS)
+    if full_due:
+        try:
+            out = fetch_daily(tickers, period="2y", min_coverage=min_coverage)
+        except DataUnavailable:
+            if cache is None:
+                raise
+            out = None
+            log("data: full daily refresh failed – using the cache")
+    if full_due and out is not None:
+        try:
+            _write_cache(out, today, {"full_refresh": str(today.date()),
+                                      "checked": pd.Timestamp(now).isoformat(timespec="seconds")})
+        except Exception as e:
+            log(f"data: could not write daily cache: {e}")
+        return out
+
+    cc = cache["close"]
+    known = [t for t in tickers if t in cc.columns and cc[t].notna().any()]
+    checked = pd.Timestamp(meta.get("checked") or "2000-01-01T00:00:00+00:00")
+    age_h = (pd.Timestamp(now) - checked).total_seconds() / 3600
+    cache_age = (today - cc.dropna(how="all").index[-1]).days if len(cc.dropna(how="all")) else 999
+    fresh = age_h < CACHE_RECHECK_HOURS or checked.date() == today.date()  # once per UTC day
+    if fresh and len(known) == len(tickers):
+        return {k: cache[k].reindex(columns=known) for k in FIELDS}
+
+    recent = _fields(_download(tickers, period="1mo", interval="1d"))
+    rc = recent["close"]
+    if tickers and len(rc.columns) < min_coverage * len(tickers):
+        msg = f"daily data for only {len(rc.columns)}/{len(tickers)} tickers – yfinance unavailable?"
+        if cache_age <= CACHE_MAX_AGE_DAYS and len(known) >= min_coverage * len(tickers):
+            log(f"data: {msg} – using the cached daily bars ({cache_age} d old)")
+            return {k: cache[k].reindex(columns=known) for k in FIELDS}
+        raise DataUnavailable(msg)
+    refetch = [t for t in tickers if t not in cc.columns or cc[t].dropna().empty]
+    common = [t for t in rc.columns if t in cc.columns and t not in refetch]
+    if common:
+        a = rc[common][rc.index < today]
+        b = cc[common].reindex(a.index)
+        diff = (a / b - 1).abs().max()
+        refetch += [t for t in common if diff.get(t, 0) > ADJ_TOL]
+    full = {k: pd.DataFrame() for k in FIELDS}
+    if refetch:
+        log(f"data: full daily history for {len(refetch)} ticker(s): {', '.join(refetch[:10])}"
+            + (" …" if len(refetch) > 10 else ""))
+        full = _fields(_download(refetch, period="2y", interval="1d"))
+    out = {}
+    for k in FIELDS:
+        base = cache[k].drop(columns=[t for t in refetch if t in cache[k].columns])
+        merged = recent[k].combine_first(full[k]) if not full[k].empty else recent[k]
+        merged = merged.combine_first(base)
+        out[k] = merged.reindex(columns=[t for t in tickers if t in merged.columns]).sort_index()
+    out = {k: v.reindex(columns=list(out["close"].dropna(axis=1, how="all").columns)) for k, v in out.items()}
+    dropped = [t for t in tickers if t not in out["close"].columns]
+    if dropped:
+        log(f"data: no daily data for {', '.join(dropped)} – dropped")
+    done = out["close"][out["close"].index < today].dropna(how="all")
+    meta = {**meta, "checked": pd.Timestamp(now).isoformat(timespec="seconds")}
+    try:
+        if len(done) and (refetch or done.index[-1] > cc.dropna(how="all").index[-1]):
+            _write_cache(out, today, {**meta, "updated": str(today.date())})
+        else:
+            _cache_paths()[1].write_text(json.dumps(meta, indent=1))
+    except Exception as e:
+        log(f"data: could not write daily cache: {e}")
     return out
 
 
@@ -134,8 +303,15 @@ def _check_price(t: str, bars: pd.Series, prev_close: float, now: datetime,
 
 
 def fetch_latest_prices(tickers: list[str], now: datetime | None = None,
-                        check_stale: bool = True) -> pd.Series:
+                        check_stale: bool = True, daily_close: pd.DataFrame | None = None,
+                        intraday: set[str] | None = None) -> pd.Series:
     """Latest traded price per ticker (5-min intraday, falling back to last daily close).
+
+    For a large universe pass `daily_close` (date x ticker, e.g. from load_daily) – it is
+    used for previous closes and as the price of tickers without intraday bars, so no extra
+    daily download is made – and `intraday`, the tickers that need a live quote (those
+    whose market is open plus held positions); the others get their last daily close.
+    `intraday=None` fetches intraday bars for every ticker (small lists: FX, benchmarks).
 
     Sanity checks (tickers failing them are returned as NaN so they are not traded this
     cycle; bot.broker values held positions at their last known price instead):
@@ -146,9 +322,14 @@ def fetch_latest_prices(tickers: list[str], now: datetime | None = None,
     """
     now = now or datetime.now(timezone.utc)
     tickers = list(dict.fromkeys(tickers))
-    intraday = _field(_download(tickers, period="5d", interval="5m"), "Close")
+    live = tickers if intraday is None else [t for t in tickers if t in intraday]
+    period = "5d" if intraday is None else "2d"
+    intraday = _field(_download(live, period=period, interval="5m"), "Close")
     intraday = _utc_index(intraday) if not intraday.empty else intraday
-    daily = _field(_download(tickers, period="10d", interval="1d"), "Close")
+    if daily_close is not None:
+        daily = daily_close.reindex(columns=[t for t in tickers if t in daily_close.columns]).iloc[-10:]
+    else:
+        daily = _field(_download(tickers, period="10d", interval="1d"), "Close")
     if not daily.empty:
         daily = daily.copy()
         daily.index = pd.DatetimeIndex(daily.index).tz_localize(None).normalize()
@@ -273,10 +454,16 @@ def _ticker_indicators(close: pd.Series, high: pd.Series, low: pd.Series,
     vol_avg = vol.iloc[-21:-1].mean() if len(vol) > 1 else np.nan
     hi52 = np.nanmax([high.iloc[-252:].max(), close.iloc[-252:].max()])
 
+    rets = close.pct_change()
+    # 12-1 momentum: return from t-252 to t-21 (the latest month is skipped)
+    mom12_1 = close.iloc[-22] / close.iloc[-253] - 1 if len(close) > 252 else np.nan
+
     return {
         "price": price, "sma20": sma(20), "sma50": sma(50), "sma200": sma(200),
         "rsi14": _last(rsi), "mom5": mom(5), "mom20": mom(20), "mom60": mom(60),
-        "vol20": float(close.pct_change().iloc[-20:].std() * np.sqrt(252)) if len(close) > 20 else np.nan,
+        "mom120": mom(120), "mom252": mom(252), "mom12_1": mom12_1,
+        "vol20": float(rets.iloc[-20:].std() * np.sqrt(252)) if len(close) > 20 else np.nan,
+        "vol60": float(rets.iloc[-60:].std() * np.sqrt(252)) if len(close) > 60 else np.nan,
         "atr_pct": atr / price if price else np.nan,
         "vol_ratio": float(vol.iloc[-1] / vol_avg) if len(vol) and vol_avg > 0 else np.nan,
         "dist_52w_high": price / hi52 - 1 if hi52 and np.isfinite(hi52) else np.nan,
@@ -284,7 +471,7 @@ def _ticker_indicators(close: pd.Series, high: pd.Series, low: pd.Series,
 
 
 COLUMNS = ["price", "sma20", "sma50", "sma200", "rsi14", "mom5", "mom20", "mom60",
-           "vol20", "atr_pct", "vol_ratio", "dist_52w_high"]
+           "mom120", "mom252", "mom12_1", "vol20", "vol60", "atr_pct", "vol_ratio", "dist_52w_high"]
 
 
 def _session_fraction(ticker: str, now: datetime) -> float:

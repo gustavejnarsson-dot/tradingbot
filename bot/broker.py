@@ -63,6 +63,7 @@ class Portfolio:
         peak = state.get("peak_equity_sek")
         self.peak_equity_sek: float | None = float(peak) if peak else None
         self.recent_exits: dict[str, str] = dict(state.get("recent_exits") or {})
+        self.margin_interest_sek = float(state.get("margin_interest_sek") or 0)
 
     # ------------------------------------------------------------------ persistence
     @classmethod
@@ -78,7 +79,9 @@ class Portfolio:
                 "fees_paid_sek": round(self.fees_paid_sek, 4),
                 "borrow_fees_sek": round(self.borrow_fees_sek, 4),
                 "peak_equity_sek": None if self.peak_equity_sek is None else round(self.peak_equity_sek, 2),
-                "recent_exits": self.recent_exits, "positions": self.positions}
+                "recent_exits": self.recent_exits,
+                "margin_interest_sek": round(self.margin_interest_sek, 4),
+                "positions": self.positions}
 
     def save(self) -> None:
         p = _state_path()
@@ -204,8 +207,10 @@ class Portfolio:
             if not pos or (side == "SELL") != (pos["qty"] > 0):
                 raise ValueError(f"{side} {ticker}: ingen matchande position")
             held = abs(pos["qty"])
-            if qty > held:
+            if qty > held + 1e-6:
                 raise ValueError(f"{side} {ticker}: {qty} > innehav {held}")
+            if qty >= held - 1e-6:  # float remnant of a fractional (CFD) position
+                qty = held
             frac = qty / held
             entry_fee_part = pos.get("entry_fee_sek", 0.0) * frac
             entry_val = qty * pos["entry_price"] * pos["entry_fx"]
@@ -219,7 +224,8 @@ class Portfolio:
             if qty == held:
                 del self.positions[ticker]
             else:
-                pos["qty"] = (held - qty) * (1 if pos["qty"] > 0 else -1)
+                rest = round(held - qty, 4)
+                pos["qty"] = (int(rest) if rest == int(rest) else rest) * (1 if pos["qty"] > 0 else -1)
                 pos["entry_fee_sek"] = pos.get("entry_fee_sek", 0.0) - entry_fee_part
         else:
             raise ValueError(f"okänd side {side}")
@@ -246,7 +252,9 @@ class Portfolio:
 
     # ------------------------------------------------------------------ fees
     def accrue_borrow_fees(self, prices, fx, now: datetime) -> float:
-        """Charge short borrow fee once per calendar day for every day since last accrual."""
+        """Charge short borrow fee once per calendar day for every day since last accrual,
+        plus margin interest (costs.margin_interest_pct_per_year, default 6 %) on negative
+        cash, i.e. long exposure financed on credit (only possible with the vol target)."""
         today = now.date()
         last = date.fromisoformat(self.last_fee_accrual) if self.last_fee_accrual else None
         if last is not None and last >= today:
@@ -258,8 +266,14 @@ class Portfolio:
         fee = short_mv * rate / 365 * days
         self.cash_sek -= fee
         self.borrow_fees_sek += fee
+        margin = 0.0
+        if self.cash_sek < 0:
+            mrate = float(self.cfg["costs"].get("margin_interest_pct_per_year", 6.0)) / 100
+            margin = -self.cash_sek * mrate / 365 * days
+            self.cash_sek -= margin
+            self.margin_interest_sek += margin
         self.last_fee_accrual = today.isoformat()
-        return fee
+        return fee + margin
 
     # ------------------------------------------------------------------ snapshot
     def snapshot(self, prices, fx, now: datetime) -> dict:

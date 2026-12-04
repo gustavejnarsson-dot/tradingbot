@@ -81,13 +81,17 @@ def test_atr_stop_and_trailing_and_legacy_fallback():
 
 def test_live_state_json_still_loads_and_trades(tmp_data):
     """An existing state.json without the new fields works unchanged."""
-    real = json.loads((bot.config.ROOT / "data" / "state.json").read_text()) \
-        if (bot.config.ROOT / "data" / "state.json").exists() else None
-    state = real or {"started": "2026-12-04T13:44:12+00:00", "starting_capital_sek": 100000,
-                     "cash_sek": 50000, "positions": {"TELIA.ST": {
-                         "qty": 100, "entry_price": 50.0, "entry_fx": 1.0, "currency": "SEK",
-                         "market": "SE", "entry_time": "2026-12-04T13:44:01+00:00",
-                         "peak": 50.0, "trough": 50.0, "reason": ""}}}
+    # frozen copy of an old-format state.json (no peak_equity_sek / recent_exits / margin
+    # fields) – never read the live data/ directory from tests
+    state = {"started": "2026-12-04T13:44:12+00:00", "starting_capital_sek": 100000,
+             "cash_sek": 50000, "last_fee_accrual": "2026-12-04", "fees_paid_sek": 12.0,
+             "borrow_fees_sek": 0.0, "positions": {
+                 "TELIA.ST": {"qty": 100, "entry_price": 50.0, "entry_fx": 1.0, "currency": "SEK",
+                              "market": "SE", "entry_time": "2026-12-04T13:44:01+00:00",
+                              "peak": 50.0, "trough": 50.0, "reason": ""},
+                 "NVDA": {"qty": 10, "entry_price": 180.0, "entry_fx": 9.4, "currency": "USD",
+                          "market": "US", "entry_time": "2026-12-04T14:00:00+00:00",
+                          "peak": 181.0, "trough": 179.0, "reason": "x"}}}
     (tmp_data / "state.json").write_text(json.dumps(state))
     c = cfg(stop_atr=4.5, risk_per_position_pct=3)
     pf = Portfolio.load(c)
@@ -248,7 +252,7 @@ def test_backtest_indicators_match_live_definitions():
     from bot import data
     close, high, low, vol = _synthetic()
     hist = backtest.ticker_indicator_history(close, high, low, vol)
-    for i in (25, 100, 260, len(close) - 1):
+    for i in (19, 20, 25, 59, 60, 61, 100, 251, 252, 253, 260, len(close) - 1):
         sub = close.iloc[: i + 1]
         ref = data._ticker_indicators(sub, high.iloc[: i + 1], low.iloc[: i + 1], vol.iloc[: i + 1],
                                       float(sub.iloc[-1]))

@@ -595,7 +595,7 @@
     }
     const regionCol = (n, i) => css(REGION_VARS[n] || SERIES_VARS[Math.min(i, 3)]);
     box.replaceChildren(
-      segBar("Per region", `${pctU(k.gross_pct)} brutto`, a.region.map((r, i) => ({ ...r, color: regionCol(r.name, i) }))),
+      segBar("Per region", `${pctU(k.gross_pct)} totalt (lång + kort)`, a.region.map((r, i) => ({ ...r, color: regionCol(r.name, i) }))),
       segBar("Lång / kort", `${pctU(k.net_pct)} netto`, a.side.map((s) => ({ ...s, color: s.name === "Kort" ? css("--neg") : css("--pos") }))),
       h("div", { class: "expo" },
         h("div", null, "Lång", h("b", null, pctU(k.long_pct))),

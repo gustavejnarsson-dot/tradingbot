@@ -37,7 +37,7 @@ from bot.universe import BENCHMARKS, FX_TICKERS, INSTRUMENTS
 DEFAULT_CACHE = Path(tempfile.gettempdir()) / "tradingbot_backtest_cache"
 FIELDS = ["Open", "High", "Low", "Close", "Volume"]
 IND_COLS = ["price", "sma20", "sma50", "sma200", "rsi14", "mom5", "mom20", "mom60",
-            "vol20", "atr_pct", "vol_ratio", "dist_52w_high"]
+            "mom120", "mom252", "mom12_1", "vol20", "vol60", "atr_pct", "vol_ratio", "dist_52w_high"]
 
 
 # ---------------------------------------------------------------------------- data
@@ -52,18 +52,61 @@ def load_history(start: str = "2020-06-01", end: str | None = None,
     cache_dir.mkdir(parents=True, exist_ok=True)
     end = end or datetime.now(timezone.utc).date().isoformat()
     path = cache_dir / f"hist_{start}_{end}.pkl"
-    if path.exists() and not refresh:
-        return pickle.loads(path.read_bytes())
     tickers = list(dict.fromkeys(list(INSTRUMENTS) + list(FX_TICKERS.values()) + list(BENCHMARKS.values())))
-    df = yf.download(tickers, start=start, end=end, auto_adjust=True, progress=False,
-                     group_by="column", threads=True)
-    out = {}
+    out = pickle.loads(path.read_bytes()) if path.exists() and not refresh else None
+    tried = set(out.get("_tried", out["close"].columns)) if out else set()
+    missing = [t for t in tickers if t not in tried]
+    if out is not None and not missing:
+        return out
+    # download only what the cache lacks (e.g. after the universe grew), in chunks
+    # Yahoo rate-limits (HTTP 429) bursts of ~400 tickers: small chunks with pauses, and a
+    # second pass for whatever failed. The cache is keyed by period and merged per ticker,
+    # so a grown universe only downloads the new tickers.
+    import time as _time
+    frames = []
+    todo = list(missing)
+    for attempt in range(3):
+        failed = []
+        for i in range(0, len(todo), 50):
+            chunk = todo[i:i + 50]
+            df = yf.download(chunk, start=start, end=end, auto_adjust=True, progress=False,
+                             group_by="column", threads=True)
+            if df is not None and not df.empty:
+                if not isinstance(df.columns, pd.MultiIndex):
+                    df.columns = pd.MultiIndex.from_product([df.columns, chunk])
+                df = df.dropna(axis=1, how="all")
+                frames.append(df)
+            got_now = set(df["Close"].columns) if df is not None and not df.empty and "Close" in df.columns.get_level_values(0) else set()
+            failed += [t for t in chunk if t not in got_now]
+            _time.sleep(3)
+        if not failed:
+            break
+        todo = failed
+        _time.sleep(60)
+    new = {}
     for f in FIELDS:
-        d = df[f].copy()
+        parts = [d[f] for d in frames if f in d.columns.get_level_values(0)]
+        if not parts:
+            continue
+        d = pd.concat(parts, axis=1)
         d.index = pd.DatetimeIndex(d.index).tz_localize(None).normalize()
-        out[f.lower()] = d.groupby(level=0).last().sort_index()
-    path.write_bytes(pickle.dumps(out))
-    return out
+        new[f.lower()] = d.groupby(level=0).last().sort_index()
+    res = {}
+    for f in FIELDS:
+        k = f.lower()
+        old_f = out[k] if out else None
+        new_f = new.get(k)
+        if old_f is None:
+            res[k] = new_f
+        elif new_f is None:
+            res[k] = old_f
+        else:
+            res[k] = pd.concat([old_f, new_f.drop(columns=[c for c in new_f.columns if c in old_f.columns])],
+                               axis=1).sort_index()
+    got = set(res["close"].dropna(axis=1, how="all").columns) if res.get("close") is not None else set()
+    res["_tried"] = sorted(tried | (set(missing) & got))  # failed (rate-limited) ones are retried next time
+    path.write_bytes(pickle.dumps(res))
+    return res
 
 
 def _wilder(s: pd.Series, n: int) -> pd.Series:
@@ -84,10 +127,12 @@ def ticker_indicator_history(close: pd.Series, high: pd.Series, low: pd.Series,
     gain, loss = _wilder(delta.clip(lower=0), 14), _wilder(-delta.clip(upper=0), 14)
     rsi = 100 - 100 / (1 + gain / loss.replace(0, np.nan))
     out["rsi14"] = rsi.where(loss != 0, 100.0).where(gain.notna())
-    for n in (5, 20, 60):
+    for n in (5, 20, 60, 120, 252):
         out[f"mom{n}"] = close / close.shift(n) - 1
-    out["vol20"] = close.pct_change().rolling(20, min_periods=20).std() * np.sqrt(252)
-    out.loc[out.index[:21], "vol20"] = np.nan  # data.py requires len(close) > 20
+    out["mom12_1"] = close.shift(21) / close.shift(252) - 1
+    rets = close.pct_change()
+    out["vol20"] = rets.rolling(20, min_periods=20).std() * np.sqrt(252)
+    out["vol60"] = rets.rolling(60, min_periods=60).std() * np.sqrt(252)
     prev = close.shift()
     tr = pd.concat([high - low, (high - prev).abs(), (low - prev).abs()], axis=1).max(axis=1, skipna=False)
     atr = _wilder(tr.dropna(), 14).reindex(close.index).ffill()
@@ -243,7 +288,7 @@ def run_backtest(cfg: dict, hist: dict, panels: dict, start: str, end: str | Non
             eq = pf.cash_sek + sum(vals.values())
             rows.append({"date": d, "equity": eq, "gross": sum(abs(v) for v in vals.values()),
                          "net": sum(vals.values()), "n": len(vals),
-                         "fees": pf.fees_paid_sek + pf.borrow_fees_sek})
+                         "fees": pf.fees_paid_sek + pf.borrow_fees_sek + getattr(pf, "margin_interest_sek", 0.0)})
         eq = pd.DataFrame(rows).set_index("date")
         return {"equity": eq, "trades": trades, "fees": pf.fees_paid_sek, "borrow": pf.borrow_fees_sek}
     finally:
@@ -400,7 +445,7 @@ def write_json(res, hist, cfg, full, ins, oos, is_end, fill) -> Path:
             "valutaavgift, CFD-spread och blankningsränta. Stopp simuleras intradag med dagens "
             "högsta/lägsta. Nyheter = 0 (kan inte backtestas). Parametrar valda på första 60 % "
             "(in-sample), resten är orört test. Index: prisindex utan utdelning, S&P 500 i SEK. "
-            "Obs: dagens instrumentlista används bakåt (överlevnadsbias)."),
+            f"Obs: dagens instrumentlista ({len(INSTRUMENTS)} instrument) används bakåt (överlevnadsbias)."),
         "params": params,
         "stats": full,
         "stats_in_sample": ins,

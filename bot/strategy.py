@@ -31,7 +31,7 @@ from bot.universe import INSTRUMENTS, MARKETS
 # Inverse leveraged ETFs (short exposure); the macro view is flipped for them.
 INVERSE = {t for t, i in INSTRUMENTS.items() if i["type"] == "lev_etf" and "-" in i["name"]}
 
-DEFAULT_WEIGHTS = {"trend": 0.5, "momentum": 0.5, "news": 0.2, "macro": 0.05}
+DEFAULT_WEIGHTS = {"trend": 0.5, "momentum": 0.5, "news": 0.2, "macro": 0.05, "xs_mom": 0.0}
 
 # Highly correlated clusters: at most `max_per_group` positions each and never both
 # directions at once (a long inverse ETF counts as short exposure).
@@ -46,6 +46,23 @@ GROUPS = {
     "usd_valuta": ["EURUSD=X", "GBPUSD=X", "AUDUSD=X", "USDSEK=X"],
 }
 GROUP_OF = {t: g for g, ts in GROUPS.items() for t in ts}
+
+
+def _groups(t: str, s: dict) -> list[tuple[str, int]]:
+    """Concentration groups of a ticker with their limits: the hand-made correlated cluster
+    (GROUPS, `max_per_group`) and, if the universe has a "sector" field and `max_per_sector`
+    is set, its sector. Instruments without a sector simply have no sector limit."""
+    out = []
+    g = GROUP_OF.get(t)
+    if g and s.get("max_per_group"):
+        out.append((g, int(s["max_per_group"])))
+    sec = INSTRUMENTS.get(t, {}).get("sector")
+    if sec and s.get("max_per_sector"):
+        out.append((f"sektor:{sec}", int(s["max_per_sector"])))
+    ind = INSTRUMENTS.get(t, {}).get("industry")
+    if ind and s.get("max_per_industry"):
+        out.append((f"bransch:{ind}", int(s["max_per_industry"])))
+    return out
 
 DEFAULTS = {
     # sizing
@@ -64,6 +81,11 @@ DEFAULTS = {
     "entry_buffer_min": 0, "lev_etf_max_hold_days": None,
     # scoring
     "mom_skip_days": 0, "rsi_dampen": True, "xs_rank_weight": 0.3,
+    "xs_mom_6m_share": 0.0, "max_per_sector": None, "max_per_industry": None,
+    # portfolio volatility targeting (None = off): gross exposure so that the estimated
+    # portfolio vol ~ vol_target_pct, between vol_target_min_gross_pct and max_gross_exposure_pct
+    "vol_target_pct": None, "vol_target_corr": 0.5, "vol_target_min_gross_pct": 30,
+    "vol_target_trim": False, "vol_target_band": 0.25,
 }
 
 
@@ -141,6 +163,31 @@ def _momentum_raw(r, skip: int = 0) -> float:
     return float(np.clip(raw, -1, 1))
 
 
+def _xs_momentum(ind: pd.DataFrame, share_6m: float = 0.0) -> pd.Series:
+    """Cross-sectional 12-1 momentum factor on -1..1: the return from t-252 to t-21 divided by
+    the instrument's volatility (a Sharpe-like, vol-adjusted measure), ranked across the
+    universe. Optionally blended with 6-1 momentum (t-120 to t-21). Instruments without
+    enough history get 0 (neutral)."""
+    def col(c):
+        return pd.to_numeric(ind[c], errors="coerce") if c in ind else pd.Series(np.nan, index=ind.index)
+    vol = col("vol60").fillna(col("vol20")).fillna(0.40).clip(lower=0.05)
+    m12 = col("mom12_1") / (vol * math.sqrt(231 / 252))
+    m6 = ((1 + col("mom120")) / (1 + col("mom20")) - 1) / (vol * math.sqrt(99 / 252))
+    out = pd.Series(0.0, index=ind.index)
+    parts = [(m12, 1 - share_6m), (m6, share_6m)]
+    wsum = pd.Series(0.0, index=ind.index)
+    for raw, w in parts:
+        raw = raw.replace([np.inf, -np.inf], np.nan)
+        if w <= 0 or raw.notna().sum() < 5:
+            continue
+        n = raw.notna().sum()
+        rank = (raw.rank() - 1) / (n - 1) * 2 - 1  # best = +1, worst = -1
+        ok = rank.notna()
+        out[ok] += w * rank[ok]
+        wsum[ok] += w
+    return (out / wsum.where(wsum > 0)).fillna(0.0).clip(-1, 1)
+
+
 def score_instruments(ind: pd.DataFrame, news: dict, cfg: dict | None = None) -> pd.DataFrame:
     """Score every ticker in `ind` on -1..1.
     Columns: score, trend, momentum, news, macro, reason (+ core = price-only score)."""
@@ -172,6 +219,8 @@ def score_instruments(ind: pd.DataFrame, news: dict, cfg: dict | None = None) ->
         mom = mom_raw
 
     wt, wm, wl = weights.get("trend", 0.5), weights.get("momentum", 0.5), weights.get("long_trend", 0.0)
+    wx = float(weights.get("xs_mom", 0.0) or 0.0)
+    xs = _xs_momentum(ind, float(s.get("xs_mom_6m_share") or 0.0)) if wx else pd.Series(0.0, index=ind.index)
     wn, wmac = weights.get("news", 0.2), weights.get("macro", 0.05)
     rows = {}
     for t, r in ind.iterrows():
@@ -182,7 +231,7 @@ def score_instruments(ind: pd.DataFrame, news: dict, cfg: dict | None = None) ->
         if INSTRUMENTS.get(t, {}).get("type") == "cfd":
             mc = 0.0  # risk-on/off has no fixed sign for FX pairs and commodities (gold is a haven)
         lt = _long_trend(r) if wl else 0.0
-        core = (wt * trend[t] + wm * float(mom[t]) + wl * lt) / max(wt + wm + wl, 1e-9)
+        core = (wt * trend[t] + wm * float(mom[t]) + wl * lt + wx * float(xs[t])) / max(wt + wm + wl + wx, 1e-9)
         rsi = _f(r.get("rsi14"))
         note = ""
         if s.get("rsi_dampen", True):
@@ -195,9 +244,10 @@ def score_instruments(ind: pd.DataFrame, news: dict, cfg: dict | None = None) ->
         core = float(np.clip(core, -1, 1))
         score = float(np.clip(core + wn * ns + wmac * mc, -1, 1))  # news/macro tilt the core
         tr_disp = (wt * trend[t] + wl * lt) / (wt + wl) if wt + wl > 0 else trend[t]  # shown trend incl. slow part
-        comp = {"trend": float(tr_disp), "momentum": float(mom[t]), "news": ns, "macro": mc}
+        mom_disp = (wm * float(mom[t]) + wx * float(xs[t])) / (wm + wx) if wm + wx > 0 else float(mom[t])
+        comp = {"trend": float(tr_disp), "momentum": float(mom_disp), "news": ns, "macro": mc}
         rows[t] = {**comp, "score": score, "core": core,
-                   "reason": _reason(comp, {"trend": wt + wl, "momentum": wm, "news": wn, "macro": wmac}, note)}
+                   "reason": _reason(comp, {"trend": wt + wl, "momentum": wm + wx, "news": wn, "macro": wmac}, note)}
     return pd.DataFrame.from_dict(rows, orient="index")[cols]
 
 
@@ -344,6 +394,35 @@ def note_exit(pf, ticker: str, now: datetime) -> None:
     pf.recent_exits[ticker] = _utc(now).isoformat(timespec="seconds")
 
 
+def _asset_vol(r) -> float:
+    """Annualised vol estimate of one instrument: the higher of 20- and 60-day realised vol
+    (reacts fast to turbulence, remembers it for a quarter). 40 % if unknown."""
+    v = [x for x in (_f(r.get("vol20")), _f(r.get("vol60"))) if x > 0]
+    return max(max(v), 0.05) if v else 0.40
+
+
+def target_gross_pct(vols: list[float], s: dict) -> float:
+    """Gross exposure (% of equity) at which a book of `max_positions` equally sized names with
+    the given vols and a constant pairwise correlation `vol_target_corr` has an expected vol
+    of `vol_target_pct`:  sigma_p = G * mean(vol) * sqrt(rho + (1 - rho) / N).
+    Constant correlation is a deliberately conservative stand-in for a covariance matrix
+    (it does not fall in calm markets). Clipped to [vol_target_min_gross_pct, max_gross]."""
+    hi = float(s["max_gross_exposure_pct"])
+    target = _f(s.get("vol_target_pct"))
+    if math.isnan(target) or target <= 0 or not vols:
+        return hi
+    rho = float(np.clip(_f(s.get("vol_target_corr")) if not math.isnan(_f(s.get("vol_target_corr"))) else 0.5, 0, 1))
+    n = max(int(s.get("max_positions") or 1), 1)
+    unit = float(np.mean(vols)) * math.sqrt(rho + (1 - rho) / n)
+    g = target / unit if unit > 0 else hi
+    lo = min(float(s.get("vol_target_min_gross_pct") or 0), hi)
+    return float(np.clip(g, lo, hi))
+
+
+# Diagnostics of the last run_cycle (logged by bot.run)
+LAST_RISK: dict = {}
+
+
 # ---------------------------------------------------------------------- trading cycle
 
 def run_cycle(pf, ind: pd.DataFrame, scores: pd.DataFrame, fx: dict, open_mkts: set[str],
@@ -395,19 +474,57 @@ def run_cycle(pf, ind: pd.DataFrame, scores: pd.DataFrame, fx: dict, open_mkts: 
         return trades
     costs = cfg["costs"]
     slip = costs["slippage_pct"] / 100
-    max_gross = equity * s["max_gross_exposure_pct"] / 100
     reasons = scores["reason"] if "reason" in scores else pd.Series(dtype=str)
+
+    # ---- portfolio volatility target -> gross exposure budget and size multiplier k
+    rows = ind if ind is not None else pd.DataFrame()
+    def vol_of(t):
+        return _asset_vol(rows.loc[t]) if t in rows.index else 0.40
+    vt_on = bool(s.get("vol_target_pct"))
+    gross_pct = float(s["max_gross_exposure_pct"])
+    k = 1.0
+    if vt_on:
+        held = list(pf.positions)
+        room = max(int(s["max_positions"]) - len(held), 0)
+        cand = [t for t, v in score_s.dropna().abs().sort_values(ascending=False, kind="mergesort").items()
+                if t not in pf.positions and t in INSTRUMENTS and v >= min(s["entry_score"], -s["short_entry_score"])][:room]
+        book = held + cand
+        gross_pct = target_gross_pct([vol_of(t) for t in book], s)
+        k = gross_pct / 100.0
+        if s.get("vol_target_trim") and held:
+            hold_pct = target_gross_pct([vol_of(t) for t in held], s)
+            now_gross = pf.gross_exposure_sek(prices, fx)
+            if now_gross > equity * hold_pct / 100 * (1 + float(s.get("vol_target_band") or 0)):
+                f = 1 - equity * hold_pct / 100 / now_gross  # share of every position to sell
+                for t in sorted(pf.positions):
+                    pos = pf.positions[t]
+                    p = px(t)
+                    if pos["market"] not in open_mkts or math.isnan(p):
+                        continue
+                    q = abs(pos["qty"]) * f
+                    q = round(q, 4) if INSTRUMENTS.get(t, {}).get("type") == "cfd" else int(q)
+                    if q <= 0 or q >= abs(pos["qty"]):
+                        continue
+                    side = "SELL" if pos["qty"] > 0 else "COVER"
+                    trades.append(pf.trade(side, t, q, p, fx, now,
+                                           f"Volatilitetsmål: minskar exponeringen till {hold_pct:.0f} %"))
+                equity = pf.equity_sek(prices, fx)
+    max_gross = equity * gross_pct / 100
+    # buying on margin only when the vol target allows more than 100 % gross
+    cash_floor = equity * (1 - gross_pct / 100) if vt_on and gross_pct > 100 else 0.0
 
     breadth = market_breadth(ind)
     weak = s.get("regime_breadth") is not None and not math.isnan(breadth) and breadth < s["regime_breadth"]
+    LAST_RISK.clear()
+    LAST_RISK.update({"gross_target_pct": round(gross_pct, 1), "size_mult": round(k, 3),
+                      "breadth": None if math.isnan(breadth) else round(breadth, 3), "weak": weak})
     peak = getattr(pf, "peak_equity_sek", None) or equity
     dd = equity / peak - 1 if peak > 0 else 0.0
     dd_scale = s["drawdown_scale"] if s.get("drawdown_brake_pct") and dd <= -s["drawdown_brake_pct"] / 100 else 1.0
     group_cnt: dict[str, int] = {}
     group_dir: dict[str, int] = {}
     for t, pos in pf.positions.items():
-        g = GROUP_OF.get(t)
-        if g:
+        for g, _ in _groups(t, s):
             group_cnt[g] = group_cnt.get(g, 0) + 1
             group_dir[g] = _direction(t, 1 if pos["qty"] > 0 else -1)
     cooldown = getattr(pf, "recent_exits", None) or {}
@@ -439,10 +556,9 @@ def run_cycle(pf, ind: pd.DataFrame, scores: pd.DataFrame, fx: dict, open_mkts: 
         direction = _direction(t, 1 if side == "BUY" else -1)
         if weak and side == "BUY" and inst["type"] == "lev_etf" and direction > 0:
             continue  # no leveraged longs in a weak market
-        g = GROUP_OF.get(t)
-        if g and s.get("max_per_group"):
-            if group_cnt.get(g, 0) >= s["max_per_group"] or group_dir.get(g, direction) != direction:
-                continue
+        grps = _groups(t, s)
+        if any(group_cnt.get(g, 0) >= lim or group_dir.get(g, direction) != direction for g, lim in grps):
+            continue
         if not _session_ok(inst["market"], now, s.get("entry_buffer_min") or 0):
             continue
         p = px(t)
@@ -456,15 +572,16 @@ def run_cycle(pf, ind: pd.DataFrame, scores: pd.DataFrame, fx: dict, open_mkts: 
             pct = min(cap_pct, s["risk_per_position_pct"] / (s["stop_atr"] * a))
         else:
             pct = s["lev_etf_size_pct"] if inst["type"] == "lev_etf" else s["position_size_pct"]
-        if weak and direction > 0:
-            pct *= s.get("regime_long_scale", 1.0)
+        # vol target scales every size (k); in a weak regime longs get the smaller of k and
+        # regime_long_scale, so turbulence is not penalised twice (k = 1 without vol target)
+        pct *= min(k, s.get("regime_long_scale", 1.0)) if weak and direction > 0 else k
         pct *= dd_scale
         budget = equity * pct / 100
         budget = min(budget, max_gross - pf.gross_exposure_sek(prices, fx))
         if side == "BUY":
             # keep room for fees (courtage + fx fee, generous bound)
             fee_pct = (costs["foreign_courtage_pct"] + costs["fx_fee_pct"]) / 100
-            budget = min(budget, (pf.cash_sek - costs["courtage_min_sek"]) / (1 + fee_pct))
+            budget = min(budget, (pf.cash_sek - cash_floor - costs["courtage_min_sek"]) / (1 + fee_pct))
         if budget <= 0 or budget < equity * 0.01:
             continue  # skip dust positions
         # CFDs (FX/commodities) can be traded in fractional units; stocks in whole shares
@@ -478,7 +595,7 @@ def run_cycle(pf, ind: pd.DataFrame, scores: pd.DataFrame, fx: dict, open_mkts: 
         if not math.isnan(a):
             pos["entry_atr_pct"] = round(a, 6)
         pos["stop_price"] = round(stop_level(pos, s, a)[0], 6)
-        if g:
+        for g, _ in grps:
             group_cnt[g] = group_cnt.get(g, 0) + 1
             group_dir[g] = direction
     return trades

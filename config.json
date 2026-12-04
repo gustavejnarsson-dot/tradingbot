@@ -31,10 +31,18 @@
     "mom_skip_days": 5,
     "rsi_dampen": false,
     "xs_rank_weight": 0.3,
+    "xs_mom_6m_share": 0.0,
+    "max_per_sector": null,
+    "max_per_industry": null,
+    "vol_target_pct": null,
+    "vol_target_corr": 0.5,
+    "vol_target_min_gross_pct": 30,
+    "vol_target_trim": false,
     "weights": {
       "trend": 0.5,
       "momentum": 0.0,
       "long_trend": 0.5,
+      "xs_mom": 0.0,
       "news": 0.2,
       "macro": 0.05
     }
@@ -46,7 +54,8 @@
     "fx_fee_pct": 0.25,
     "slippage_pct": 0.05,
     "cfd_spread_pct": 0.05,
-    "short_borrow_fee_pct_per_year": 3.0
+    "short_borrow_fee_pct_per_year": 3.0,
+    "margin_interest_pct_per_year": 6.0
   },
   "news": {
     "half_life_hours": 48

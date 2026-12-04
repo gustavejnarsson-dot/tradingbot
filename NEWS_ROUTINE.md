@@ -14,6 +14,10 @@ Only `data/news.json` may be committed. Never modify any other file.
    ```
    If it prints `0 pending headlines`, stop. You are done.
    The list is already filtered (no listicles, duplicates or unrelated items) and capped at 100.
+   The instrument list at the end is deliberately short (instruments named in the headlines, held
+   positions, leveraged ETFs, FX and commodities). The full universe has ~500 stocks (S&P 500,
+   large/mid caps in Europe and the Nordics); look one up with `python -m bot.news find <name>`
+   (e.g. `find volvo`, `find semiconductor`) instead of listing them all.
 
 2. Analyse each pending item the way an experienced equity analyst would. Then write `/tmp/analysis.json`
    (run `python -m bot.news schema` only if unsure of the format):
@@ -33,7 +37,9 @@ Only `data/news.json` may be committed. Never modify any other file.
    - Leveraged ETFs: TQQQ/SQQQ (Nasdaq 100 ±3x), SOXL/SOXS (semiconductors ±3x), UPRO/SPXU (S&P 500 ±3x).
      Inverse ETFs get the **opposite** sign of their index. Give them signals when news moves broad indices or sectors.
    - Be calibrated. Most headlines are noise and should score about 0, and events the market already expected move prices little.
-   - Use only tickers from the printed instrument list.
+   - Use tickers from the printed list, or any universe ticker found with `python -m bot.news find`.
+     Unknown tickers are dropped with a warning (items fall back to `null`).
+   - Give ticker signals mainly for the instruments named in the news; only add peers when the read-across is clear.
 
 3. Apply and publish:
    ```
