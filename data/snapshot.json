@@ -1,9 +1,9 @@
 {
- "time": "2026-12-04T16:51:28+00:00",
- "equity_sek": 99644.03,
+ "time": "2026-12-04T16:54:32+00:00",
+ "equity_sek": 99566.96,
  "cash_sek": 30.49,
- "long_sek": 119542.33,
- "short_sek": 19928.79,
+ "long_sek": 119464.87,
+ "short_sek": 19928.4,
  "positions": [
   {
    "ticker": "GETI-B.ST",
@@ -19,7 +19,7 @@
    "pnl_sek": -31.0,
    "fee_sek": 13.8,
    "pnl_pct": -0.15,
-   "weight_pct": 20.04,
+   "weight_pct": 20.06,
    "entry_time": "2026-12-04T15:49:17+00:00",
    "reason": "Stark upptrend (+0.83), svagt makro (-0.29), positivt momentum (+0.76)"
   },
@@ -33,11 +33,11 @@
    "entry_price": 24.2978,
    "last_price": 24.31,
    "currency": "EUR",
-   "value_sek": -19928.79,
-   "pnl_sek": -23.14,
+   "value_sek": -19928.4,
+   "pnl_sek": -22.75,
    "fee_sek": 63.5,
-   "pnl_pct": -0.12,
-   "weight_pct": 20.0,
+   "pnl_pct": -0.11,
+   "weight_pct": 20.02,
    "entry_time": "2026-12-04T13:44:01+00:00",
    "reason": "Nedtrend (-0.95), negativt momentum (-0.65)"
   },
@@ -55,7 +55,7 @@
    "pnl_sek": -126.38,
    "fee_sek": 13.77,
    "pnl_pct": -0.63,
-   "weight_pct": 19.91,
+   "weight_pct": 19.92,
    "entry_time": "2026-12-04T13:44:01+00:00",
    "reason": "Stark upptrend (+0.82), positivt momentum (+0.65)"
   },
@@ -67,13 +67,13 @@
    "side": "long",
    "qty": 48,
    "entry_price": 411.2055,
-   "last_price": 412.3,
+   "last_price": 410.5,
    "currency": "SEK",
-   "value_sek": 19790.4,
-   "pnl_sek": 52.54,
+   "value_sek": 19704.0,
+   "pnl_sek": -33.86,
    "fee_sek": 13.62,
-   "pnl_pct": 0.27,
-   "weight_pct": 19.86,
+   "pnl_pct": -0.17,
+   "weight_pct": 19.79,
    "entry_time": "2026-12-04T13:44:01+00:00",
    "reason": "Stark upptrend (+0.90), positivt momentum (+0.76)"
   },
@@ -91,7 +91,7 @@
    "pnl_sek": 5.17,
    "fee_sek": 13.57,
    "pnl_pct": 0.03,
-   "weight_pct": 19.74,
+   "weight_pct": 19.76,
    "entry_time": "2026-12-04T13:44:01+00:00",
    "reason": "Stark upptrend (+0.93), positivt momentum (+0.81)"
   },
@@ -105,11 +105,11 @@
    "entry_price": 390.9954,
    "last_price": 388.5,
    "currency": "NOK",
-   "value_sek": 19497.23,
-   "pnl_sek": -106.09,
+   "value_sek": 19506.56,
+   "pnl_sek": -96.77,
    "fee_sek": 62.53,
-   "pnl_pct": -0.54,
-   "weight_pct": 19.57,
+   "pnl_pct": -0.49,
+   "weight_pct": 19.59,
    "entry_time": "2026-12-04T13:44:01+00:00",
    "reason": "Stark upptrend (+0.97), positivt momentum (+0.79)"
   },
@@ -123,11 +123,11 @@
    "entry_price": 61.5508,
    "last_price": 61.9,
    "currency": "EUR",
-   "value_sek": 19463.54,
-   "pnl_sek": 122.62,
+   "value_sek": 19463.16,
+   "pnl_sek": 122.24,
    "fee_sek": 61.7,
    "pnl_pct": 0.63,
-   "weight_pct": 19.53,
+   "weight_pct": 19.55,
    "entry_time": "2026-12-04T13:44:01+00:00",
    "reason": "Stark upptrend (+0.90), positivt momentum (+0.83)"
   },
@@ -151,9 +151,10 @@
   }
  ],
  "fx": {
-  "USD": 10.361289978027344,
-  "EUR": 11.229829788208008,
-  "NOK": 1.0455399751663208,
-  "DKK": 1.5003000497817993
+  "USD": 10.35770034790039,
+  "EUR": 11.229610443115234,
+  "NOK": 1.0460400581359863,
+  "DKK": 1.5003000497817993,
+  "CHF": 12.171979904174805
  }
 }
