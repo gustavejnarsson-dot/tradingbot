@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tradingboten</title>
+  <meta name="description" content="Pappershandel med fiktiva pengar och riktiga priser: portfölj, affärer, nyheter och jämförelse mot index.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f9f9f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232a78d6'/%3E%3Cpath d='M6 22l6-7 5 4 9-10' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <span class="brand-name">Tradingboten</span>
+        <span class="tag">Pappershandel</span>
+      </div>
+      <div class="status" id="status">
+        <span class="updated" id="updated">Laddar…</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero" aria-label="Portföljvärde">
+      <div>
+        <div class="eyebrow">Portföljvärde</div>
+        <div class="hero-value" id="hero-value">–</div>
+        <div class="hero-sub" id="hero-sub"></div>
+      </div>
+      <div class="markets" id="markets" aria-label="Börser"></div>
+    </section>
+
+    <div class="period-row">
+      <div class="segmented" role="tablist" aria-label="Period" id="periods">
+        <button role="tab" data-p="today">Idag</button>
+        <button role="tab" data-p="week">Vecka</button>
+        <button role="tab" data-p="month">Månad</button>
+        <button role="tab" data-p="total">Totalt</button>
+      </div>
+      <div class="period-note" id="period-note"></div>
+    </div>
+
+    <section class="tiles" id="tiles" aria-label="Nyckeltal"></section>
+
+    <section class="card" aria-labelledby="h-equity">
+      <div class="card-head">
+        <div>
+          <h2 id="h-equity">Utveckling mot index</h2>
+          <p class="sub" id="equity-sub">Förändring i procent sedan periodens start</p>
+        </div>
+        <ul class="legend" id="equity-legend"></ul>
+      </div>
+      <div class="chart-box tall" id="equity-box"><canvas id="equity-chart" aria-label="Portföljens utveckling jämfört med index"></canvas></div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card" aria-labelledby="h-daily">
+        <div class="card-head">
+          <div>
+            <h2 id="h-daily">Avkastning per dag</h2>
+            <p class="sub" id="daily-sub">Procent per handelsdag</p>
+          </div>
+        </div>
+        <div class="chart-box" id="daily-box"><canvas id="daily-chart" aria-label="Daglig avkastning"></canvas></div>
+      </section>
+
+      <section class="card" aria-labelledby="h-alloc">
+        <div class="card-head">
+          <div>
+            <h2 id="h-alloc">Fördelning</h2>
+            <p class="sub">Exponering i procent av portföljvärdet</p>
+          </div>
+        </div>
+        <div id="alloc"></div>
+      </section>
+    </div>
+
+    <section class="card" aria-labelledby="h-pos">
+      <div class="card-head">
+        <div>
+          <h2 id="h-pos">Öppna positioner</h2>
+          <p class="sub" id="pos-sub"></p>
+        </div>
+      </div>
+      <div id="positions"></div>
+    </section>
+
+    <div class="grid-2 align-start">
+      <section class="card" aria-labelledby="h-trades">
+        <div class="card-head">
+          <div>
+            <h2 id="h-trades">Affärer</h2>
+            <p class="sub" id="trades-sub">Senaste affärerna och botens motivering</p>
+          </div>
+        </div>
+        <ol class="feed" id="trades"></ol>
+        <button class="more" id="trades-more" hidden>Visa fler</button>
+      </section>
+
+      <section class="card" aria-labelledby="h-news">
+        <div class="card-head">
+          <div>
+            <h2 id="h-news">Nyheter</h2>
+            <p class="sub" id="news-sub">Analyserade av AI, sammanfattade på svenska</p>
+          </div>
+        </div>
+        <div id="macro"></div>
+        <ol class="feed" id="news"></ol>
+        <button class="more" id="news-more" hidden>Visa fler</button>
+      </section>
+    </div>
+
+    <section class="card" aria-labelledby="h-sig">
+      <div class="card-head">
+        <div>
+          <h2 id="h-sig">Starkaste signaler</h2>
+          <p class="sub" id="sig-sub">Botens samlade poäng, −1 (sälj/blanka) till +1 (köp)</p>
+        </div>
+      </div>
+      <div id="signals"></div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    Fiktiva pengar, riktiga priser. Uppdateras var 30:e minut under börsdagar. Inget investeringsråd.
+  </footer>
+  <div class="tooltip" id="tip" role="tooltip" hidden></div>
+</body>
+</html>

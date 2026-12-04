@@ -1,0 +1,28 @@
+{
+  "starting_capital_sek": 100000,
+  "strategy": {
+    "max_positions": 6,
+    "position_size_pct": 20,
+    "lev_etf_size_pct": 10,
+    "max_gross_exposure_pct": 150,
+    "allow_short": true,
+    "entry_score": 0.55,
+    "short_entry_score": -0.55,
+    "exit_score": 0.0,
+    "stop_loss_pct": 7,
+    "trailing_stop_pct": 10,
+    "min_hold_hours": 20,
+    "weights": {"trend": 0.30, "momentum": 0.30, "news": 0.30, "macro": 0.10}
+  },
+  "costs": {
+    "nordic_courtage_pct": 0.069,
+    "foreign_courtage_pct": 0.15,
+    "courtage_min_sek": 1,
+    "fx_fee_pct": 0.25,
+    "slippage_pct": 0.05,
+    "short_borrow_fee_pct_per_year": 3.0
+  },
+  "news": {
+    "half_life_hours": 48
+  }
+}
