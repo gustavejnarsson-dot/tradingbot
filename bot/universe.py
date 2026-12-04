@@ -86,7 +86,6 @@ _RAW = [
     ("GC=F", "Guld", "CMD", "cfd"), ("SI=F", "Silver", "CMD", "cfd"),
     ("PL=F", "Platina", "CMD", "cfd"), ("HG=F", "Koppar", "CMD", "cfd"),
     ("CL=F", "Råolja WTI", "CMD", "cfd"), ("BZ=F", "Råolja Brent", "CMD", "cfd"),
-    ("NG=F", "Naturgas", "CMD", "cfd"),
 ]
 
 INSTRUMENTS = {

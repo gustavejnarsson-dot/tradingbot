@@ -23,6 +23,14 @@ N_TRADES = 200
 N_NEWS = 60
 BASE_COLS = {"time", "equity_sek", "cash_sek", "long_sek", "short_sek", "n_positions"}
 PERIODS = [("today", "Idag"), ("week", "Vecka"), ("month", "Månad"), ("total", "Totalt")]
+N_CLOSED = 150
+SPARK_POINTS = 96           # max points per position sparkline
+MIN_DAYS_RATIO = 5          # need this many daily returns for Sharpe/Sortino/volatility
+TRADING_DAYS = 252
+NORDIC = {"SE", "NO", "DK", "FI"}
+CFD_MARKETS = {"FX", "CMD"}
+DEFAULT_COSTS = {"nordic_courtage_pct": 0.069, "foreign_courtage_pct": 0.15, "courtage_min_sek": 1,
+                 "fx_fee_pct": 0.25, "slippage_pct": 0.05, "cfd_spread_pct": 0.05}
 
 
 # ---------------------------------------------------------------- helpers
@@ -85,6 +93,174 @@ def _period_starts(now: datetime) -> dict[str, datetime | None]:
         "month": day.replace(day=1),
         "total": None,
     }
+
+
+def _asset_class(inst: dict, market: str) -> str:
+    typ = inst.get("type", "stock")
+    if typ == "lev_etf":
+        return "lev"
+    if market == "FX" or inst.get("market") == "FX":
+        return "fx"
+    if market == "CMD" or inst.get("market") == "CMD":
+        return "cmd"
+    return "stock"
+
+
+def _exit_kind(reason: str) -> str:
+    r = (reason or "").lower()
+    if "trailing" in r:
+        return "trail"
+    if "stop" in r:
+        return "stop"
+    if "signal" in r or "vänd" in r or "score" in r or "poäng" in r:
+        return "signal"
+    return "other"
+
+
+def _fee_split(market: str, currency: str, value: float, fee: float, costs: dict) -> dict:
+    """Split an actual fee into courtage / FX / spread using the configured cost model,
+    scaled so the parts add up to the recorded fee."""
+    v = abs(value or 0)
+    if market in CFD_MARKETS:
+        parts = {"courtage": 0.0, "fx": 0.0, "spread": v * costs["cfd_spread_pct"] / 100}
+    else:
+        pct = costs["nordic_courtage_pct"] if market in NORDIC else costs["foreign_courtage_pct"]
+        parts = {"courtage": max(float(costs["courtage_min_sek"]), v * pct / 100),
+                 "fx": v * costs["fx_fee_pct"] / 100 if currency and currency != "SEK" else 0.0,
+                 "spread": 0.0}
+    tot = sum(parts.values())
+    if fee is None:
+        return parts
+    if tot <= 0:
+        return {"courtage": fee, "fx": 0.0, "spread": 0.0}
+    return {k: x * fee / tot for k, x in parts.items()}
+
+
+def _std(xs: list[float]) -> float | None:
+    if len(xs) < 2:
+        return None
+    m = sum(xs) / len(xs)
+    return math.sqrt(sum((x - m) ** 2 for x in xs) / (len(xs) - 1))
+
+
+def _closed_trades(trades: list[dict]) -> list[dict]:
+    """Pair every SELL/COVER with the open lot it closes (FIFO per ticker, average cost)."""
+    lots: dict[str, dict] = {}
+    out = []
+    for t in trades:
+        side, tk, qty = t["side"], t["ticker"], abs(t["qty"] or 0)
+        if side in ("BUY", "SHORT"):
+            lot = lots.get(tk)
+            if lot is None or lot["side"] != side:
+                lot = lots[tk] = {"side": side, "qty": 0.0, "value": 0.0, "fee": 0.0, "time": t["_t"],
+                                  "reason": t["reason"]}
+            lot["qty"] += qty
+            lot["value"] += abs(t["value_sek"] or 0)
+            lot["fee"] += t["fee_sek"] or 0
+        elif side in ("SELL", "COVER"):
+            lot = lots.get(tk)
+            exp_side = "BUY" if side == "SELL" else "SHORT"
+            if lot and lot["side"] == exp_side and lot["qty"] > 0:
+                frac = min(1.0, qty / lot["qty"]) if lot["qty"] else 1.0
+                entry_val, entry_fee = lot["value"] * frac, lot["fee"] * frac
+                entry_time, entry_reason = lot["time"], lot["reason"]
+                entry_px = (entry_val / qty / (t.get("fx") or 1)) if qty else None
+                lot["qty"] -= qty
+                lot["value"] -= entry_val
+                lot["fee"] -= entry_fee
+                if lot["qty"] <= 1e-9:
+                    del lots[tk]
+            else:
+                entry_val = entry_fee = entry_time = entry_px = None
+                entry_reason = ""
+            pnl = t["pnl_sek"]
+            if pnl is None and entry_val is not None:
+                gross = (abs(t["value_sek"] or 0) - entry_val) * (1 if side == "SELL" else -1)
+                pnl = gross - (t["fee_sek"] or 0) - (entry_fee or 0)
+            hold_h = ((t["_t"] - entry_time).total_seconds() / 3600
+                      if entry_time and t["_t"] else None)
+            out.append({
+                "ticker": tk, "name": t["name"], "market": t["market"],
+                "class": _asset_class(INSTRUMENTS.get(tk, {}), t["market"]),
+                "side": "short" if side == "COVER" else "long",
+                "entry_time": _iso(entry_time), "exit_time": t["time"], "_t": t["_t"],
+                "hold_hours": _r(hold_h, 2), "qty": t["qty"],
+                "entry_price": _r(entry_px, 4) if entry_px else None, "exit_price": t["price"],
+                "currency": t["currency"],
+                "entry_value_sek": _r(entry_val),
+                "fees_sek": _r((t["fee_sek"] or 0) + (entry_fee or 0)),
+                "pnl_sek": _r(pnl),
+                "return_pct": _r(pnl / entry_val * 100, 3) if pnl is not None and entry_val else None,
+                "exit_kind": _exit_kind(t["reason"]), "reason": t["reason"], "entry_reason": entry_reason,
+            })
+    return out
+
+
+def _stop_level(pos_state: dict, last: float | None, short: bool, s: dict):
+    """Effective stop (the tighter of hard stop and trailing stop) in local currency.
+    Uses strategy.stop_level() (ATR-aware) when available, else fixed percentages."""
+    entry = _num(pos_state.get("entry_price"))
+    if entry is None:
+        return None, None
+    try:
+        from bot.strategy import stop_level as _sl
+        lvl, kind = _sl({**pos_state, "qty": -1 if short else 1}, s)
+        if _num(lvl) is not None and _num(lvl) > 0:
+            return float(lvl), kind
+    except Exception:  # noqa: BLE001 – fall back to the fixed-% rule below
+        pass
+    stop, trail = s.get("stop_loss_pct"), s.get("trailing_stop_pct")
+    if stop is None and trail is None:
+        return None, None
+    if not short:
+        cands = []
+        if stop is not None:
+            cands.append((entry * (1 - stop / 100), "stop"))
+        peak = _num(pos_state.get("peak"), entry)
+        if trail is not None and peak:
+            cands.append((peak * (1 - trail / 100), "trail"))
+        lvl, kind = max(cands)
+    else:
+        cands = []
+        if stop is not None:
+            cands.append((entry * (1 + stop / 100), "stop"))
+        trough = _num(pos_state.get("trough"), entry)
+        if trail is not None and trough:
+            cands.append((trough * (1 + trail / 100), "trail"))
+        lvl, kind = min(cands)
+    return lvl, kind
+
+
+def _thin(pts: list, n: int) -> list:
+    if len(pts) <= n:
+        return pts
+    step = (len(pts) - 1) / (n - 1)
+    return [pts[round(i * step)] for i in range(n)]
+
+
+def _health(data_dir: Path, news: dict, last_update) -> dict:
+    """Bot health: bot.health.summary() when available, plus cheap fallbacks from data/."""
+    out: dict = {}
+    try:
+        if Path(data_dir).resolve() != Path(DATA_DIR).resolve():
+            raise ImportError("health.summary() describes the live bot only")
+        from bot import health as _h  # optional module (owned by the data agent)
+        res = _h.summary()
+        if isinstance(res, dict):
+            out = json.loads(json.dumps(res, default=str))
+            out["available"] = True
+    except Exception as e:  # noqa: BLE001 – the dashboard must never break on health
+        out = {"available": False, "error": f"{type(e).__name__}"} if not isinstance(e, ImportError) else {
+            "available": False}
+    out.setdefault("last_cycle", _iso(last_update))
+    out.setdefault("last_news_analysis", news.get("last_analysis"))
+    if "pending_news" not in out:
+        pend = _read_json(data_dir / "news_pending.json")
+        if isinstance(pend, dict) and isinstance(pend.get("items"), list):
+            out["pending_news"] = len(pend["items"])
+        elif isinstance(pend, list):
+            out["pending_news"] = len(pend)
+    return out
 
 
 # ---------------------------------------------------------------- equity
@@ -162,13 +338,16 @@ def build(now: datetime | None = None, data_dir: Path = DATA_DIR,
     trades_raw = _read_csv(data_dir / "trades.csv")
     eq_rows = _read_csv(data_dir / "equity.csv")
 
+    try:
+        from bot.config import load_config
+        cfg = load_config()
+    except Exception:  # noqa: BLE001
+        cfg = {}
+    costs = {**DEFAULT_COSTS, **(cfg.get("costs") or {})}
+    strat = cfg.get("strategy") or {}
     start_cap = _num(state.get("starting_capital_sek"))
     if start_cap is None:
-        try:
-            from bot.config import load_config
-            start_cap = float(load_config().get("starting_capital_sek", 100000))
-        except Exception:
-            start_cap = 100000.0
+        start_cap = _num(cfg.get("starting_capital_sek"), 100000.0)
     started = _ts(state.get("started"))
 
     pts, bench_names = _load_equity(eq_rows, start_cap, started)
@@ -205,6 +384,7 @@ def build(now: datetime | None = None, data_dir: Path = DATA_DIR,
             "qty": _r(_num(r.get("qty")), 4),
             "price": _r(_num(r.get("price")), 4),
             "currency": r.get("currency") or "",
+            "fx": _num(r.get("fx")),
             "value_sek": _r(_num(r.get("value_sek"))),
             "fee_sek": _r(_num(r.get("fee_sek"))),
             "pnl_sek": _r(_num(r.get("pnl_sek"))),
@@ -213,6 +393,7 @@ def build(now: datetime | None = None, data_dir: Path = DATA_DIR,
     trades.sort(key=lambda x: x["_t"] or datetime.min.replace(tzinfo=timezone.utc))
     closed = [t for t in trades if t["pnl_sek"] is not None]
     wins = [t for t in closed if t["pnl_sek"] > 0]
+    round_trips = _closed_trades(trades)
 
     # ---- periods
     starts = _period_starts(now)
@@ -310,6 +491,41 @@ def build(now: datetime | None = None, data_dir: Path = DATA_DIR,
                 "entry_time": p.get("entry_time"), "reason": p.get("reason") or "",
             })
     positions.sort(key=lambda p: -abs(p["value_sek"] or 0))
+
+    # stop level, holding time and a price sparkline per open position
+    prev = _read_json(out_path) or {}
+    prev_spark = {(p.get("ticker"), p.get("entry_time")): p.get("spark") or []
+                  for p in prev.get("positions") or [] if isinstance(p, dict)}
+    hist = _read_json(data_dir / "price_history.json") or {}
+    st_pos = state.get("positions") or {}
+    t_now = t_snap or (times[-1] if times else now)
+    for p in positions:
+        tk, short = p["ticker"], p["side"] == "short"
+        inst = INSTRUMENTS.get(tk, {})
+        p["class"] = _asset_class(inst, p["market"])
+        ps = st_pos.get(tk) or {}
+        last = p["last_price"] if p["last_price"] is not None else _num(ps.get("last_price"))
+        lvl, kind = _stop_level({**ps, "entry_price": ps.get("entry_price", p["entry_price"])}, last, short, strat)
+        p["stop_price"] = _r(lvl, 4)
+        p["stop_kind"] = kind
+        p["stop_dist_pct"] = _r((lvl / last - 1) * 100 * (1 if short else -1), 2) if lvl and last else None
+        et = _ts(p["entry_time"])
+        p["hold_hours"] = _r((t_now - et).total_seconds() / 3600, 2) if et else None
+        # sparkline: [epoch, price] pairs since entry; merges data/price_history.json (optional)
+        # with what earlier exports accumulated, then appends the current price.
+        pts_s: dict[int, float] = {}
+        for x in prev_spark.get((tk, p["entry_time"])) or []:
+            if isinstance(x, list) and len(x) == 2 and _num(x[1]) is not None:
+                pts_s[int(x[0])] = float(x[1])
+        for x in (hist.get(tk) or []) if isinstance(hist, dict) else []:
+            tt = _ts(x[0]) if isinstance(x, list) and len(x) == 2 else None
+            if tt and (not et or tt >= et) and _num(x[1]) is not None:
+                pts_s[int(tt.timestamp())] = float(x[1])
+        if et and p["entry_price"] is not None:
+            pts_s.setdefault(int(et.timestamp()), p["entry_price"])
+        if last is not None:
+            pts_s[int(t_now.timestamp())] = last
+        p["spark"] = _thin([[k, _r(v, 4)] for k, v in sorted(pts_s.items())], SPARK_POINTS)
     if positions and not (long_sek or short_sek):
         long_sek = sum(p["value_sek"] or 0 for p in positions if p["side"] == "long")
         short_sek = sum(abs(p["value_sek"] or 0) for p in positions if p["side"] == "short")
@@ -355,6 +571,56 @@ def build(now: datetime | None = None, data_dir: Path = DATA_DIR,
         fees = sum(t["fee_sek"] or 0 for t in trades)
     borrow = _num(state.get("borrow_fees_sek"), 0) or 0
 
+    # ---- performance analytics
+    rets = [d["pct"] / 100 for d in daily if d["pct"] is not None]
+    sd = _std(rets)
+    mean = sum(rets) / len(rets) if rets else None
+    down = [min(0.0, x) for x in rets]
+    dd = math.sqrt(sum(x * x for x in down) / len(down)) if down else None
+    enough = len(rets) >= MIN_DAYS_RATIO
+    ann = math.sqrt(TRADING_DAYS)
+    rt_pnl = [c["pnl_sek"] for c in round_trips if c["pnl_sek"] is not None]
+    rt_w = [x for x in rt_pnl if x > 0]
+    rt_l = [x for x in rt_pnl if x <= 0]
+    holds = [c["hold_hours"] for c in round_trips if c["hold_hours"] is not None]
+    best_t = max((c for c in round_trips if c["pnl_sek"] is not None), key=lambda c: c["pnl_sek"], default=None)
+    worst_t = min((c for c in round_trips if c["pnl_sek"] is not None), key=lambda c: c["pnl_sek"], default=None)
+    best_d = max((d for d in daily if d["pct"] is not None), key=lambda d: d["pct"], default=None)
+    worst_d = min((d for d in daily if d["pct"] is not None), key=lambda d: d["pct"], default=None)
+    pick = lambda c: c and {"name": c["name"], "ticker": c["ticker"], "pnl_sek": c["pnl_sek"],  # noqa: E731
+                            "return_pct": c["return_pct"], "exit_time": c["exit_time"]}
+    unreal = sum(p["pnl_sek"] or 0 for p in positions)
+    split = {"courtage": 0.0, "fx": 0.0, "spread": 0.0}
+    slip = 0.0
+    for t in trades:
+        for k, v in _fee_split(t["market"], t["currency"], t["value_sek"], t["fee_sek"], costs).items():
+            split[k] += v
+        sp = costs.get("slippage_pct") or 0
+        slip += abs(t["value_sek"] or 0) * sp / (100 + sp)
+    stats = {
+        "n_days": len(rets),
+        "sharpe": _r(mean / sd * ann, 2) if enough and sd else None,
+        "sortino": _r(mean / dd * ann, 2) if enough and dd else None,
+        "volatility_pct": _r(sd * ann * 100, 2) if enough and sd is not None else None,
+        "best_day": best_d and {"date": best_d["date"], "pct": best_d["pct"], "pnl_sek": best_d["pnl_sek"]},
+        "worst_day": worst_d and {"date": worst_d["date"], "pct": worst_d["pct"], "pnl_sek": worst_d["pnl_sek"]},
+        "n_round_trips": len(rt_pnl),
+        "avg_win_sek": _r(sum(rt_w) / len(rt_w)) if rt_w else None,
+        "avg_loss_sek": _r(sum(rt_l) / len(rt_l)) if rt_l else None,
+        "profit_factor": _r(sum(rt_w) / -sum(rt_l), 2) if rt_l and sum(rt_l) < 0 else None,
+        "expectancy_sek": _r(sum(rt_pnl) / len(rt_pnl)) if rt_pnl else None,
+        "avg_hold_hours": _r(sum(holds) / len(holds), 1) if holds else None,
+        "best_trade": pick(best_t),
+        "worst_trade": pick(worst_t),
+        "realized_sek": _r(sum(rt_pnl) if rt_pnl else sum(t["pnl_sek"] for t in closed)),
+        "unrealized_sek": _r(unreal),
+        "costs": {"courtage_sek": _r(split["courtage"]), "fx_sek": _r(split["fx"]),
+                  "spread_sek": _r(split["spread"]), "borrow_sek": _r(borrow),
+                  "slippage_est_sek": _r(slip), "total_sek": _r(fees + borrow)},
+        "exit_kinds": {k: sum(1 for c in round_trips if c["exit_kind"] == k)
+                       for k in ("stop", "trail", "signal", "other")},
+    }
+
     out = {
         "generated": _iso(now),
         "last_update": _iso(last_update),
@@ -382,12 +648,15 @@ def build(now: datetime | None = None, data_dir: Path = DATA_DIR,
             "net_pct": _r((long_sek - short_sek) / equity * 100 if equity else 0),
             "n_positions": len(positions),
         },
+        "stats": stats,
+        "health": _health(data_dir, news, last_update),
         "periods": periods,
         "series": series,
         "daily": daily,
         "allocation": {"region": region_alloc, "side": side_alloc},
         "positions": positions,
-        "trades": [{k: v for k, v in t.items() if k != "_t"} for t in reversed(trades[-N_TRADES:])],
+        "trades": [{k: v for k, v in t.items() if k not in ("_t", "fx")} for t in reversed(trades[-N_TRADES:])],
+        "closed": [{k: v for k, v in c.items() if k != "_t"} for c in reversed(round_trips[-N_CLOSED:])],
         "signals": {"time": signals.get("time"), "top": signals.get("top") or []},
         "news": {"last_analysis": news.get("last_analysis"), "macro": {
             "score": _r(_num(macro.get("score")), 3), "summary": macro.get("summary") or ""},

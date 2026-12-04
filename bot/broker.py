@@ -59,6 +59,10 @@ class Portfolio:
         self.fees_paid_sek = float(state.get("fees_paid_sek", 0))
         self.borrow_fees_sek = float(state.get("borrow_fees_sek", 0))
         self.positions: dict[str, dict] = state.get("positions", {}) or {}
+        # optional strategy state (absent in older state.json files)
+        peak = state.get("peak_equity_sek")
+        self.peak_equity_sek: float | None = float(peak) if peak else None
+        self.recent_exits: dict[str, str] = dict(state.get("recent_exits") or {})
 
     # ------------------------------------------------------------------ persistence
     @classmethod
@@ -72,7 +76,9 @@ class Portfolio:
         return {"started": self.started, "starting_capital_sek": self.starting_capital_sek,
                 "cash_sek": round(self.cash_sek, 4), "last_fee_accrual": self.last_fee_accrual,
                 "fees_paid_sek": round(self.fees_paid_sek, 4),
-                "borrow_fees_sek": round(self.borrow_fees_sek, 4), "positions": self.positions}
+                "borrow_fees_sek": round(self.borrow_fees_sek, 4),
+                "peak_equity_sek": None if self.peak_equity_sek is None else round(self.peak_equity_sek, 2),
+                "recent_exits": self.recent_exits, "positions": self.positions}
 
     def save(self) -> None:
         p = _state_path()

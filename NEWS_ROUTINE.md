@@ -1,17 +1,19 @@
-# News analysis routine (Claude Code, scheduled every ~2 h)
+# News analysis routine (Claude Code, scheduled a few times a day)
 
 You analyse pending news headlines for a paper-trading bot. Be brief; don't explore the repo.
 Only `data/news.json` may be committed. Never modify any other file.
 
 ## Steps
 
-1. Setup (from repo root):
+1. Setup (from repo root). Always start from the current remote state – a reused container may
+   hold an old checkout, and pushing old state would overwrite the bot's work:
    ```
+   git fetch -q origin main && git checkout -q main && git reset -q --hard origin/main
    pip install -q -r requirements.txt
-   git pull --rebase -q
    python -m bot.news pending
    ```
    If it prints `0 pending headlines`, stop. You are done.
+   The list is already filtered (no listicles, duplicates or unrelated items) and capped at 100.
 
 2. Analyse each pending item the way an experienced equity analyst would. Then write `/tmp/analysis.json`
    (run `python -m bot.news schema` only if unsure of the format):
@@ -38,9 +40,16 @@ Only `data/news.json` may be committed. Never modify any other file.
    python -m bot.news apply /tmp/analysis.json
    git add data/news.json
    git commit -q -m "News analysis $(date -u +%Y-%m-%dT%H:%MZ)"
-   git checkout -- data/news_pending.json
-   git pull --rebase -q && git push -q
+   git push -q origin HEAD:main
    ```
-   If `apply` exits non-zero, fix the JSON according to the error message and rerun it.
-   If the push is rejected, run `git pull --rebase -q && git push -q` once more.
-   If there is a rebase conflict in `data/news.json`, resolve it by keeping your version (`git checkout --theirs data/news.json && git add data/news.json && git rebase --continue`), then push.
+   - If `apply` exits non-zero, fix the JSON according to the error message and rerun it.
+   - If the push is **rejected because the remote has new commits** (the trading bot pushes every
+     30 min), don't merge or resolve conflicts. Re-apply your analysis on fresh state, at most 3 times:
+     ```
+     git fetch -q origin main && git reset -q --hard origin/main
+     python -m bot.news apply /tmp/analysis.json
+     git add data/news.json && git commit -q -m "News analysis $(date -u +%Y-%m-%dT%H:%MZ)"
+     git push -q origin HEAD:main
+     ```
+   - If the push fails with **403 / permission denied / authentication**, stop immediately and report
+     it; retrying won't help (the repository owner must grant the GitHub app write access).

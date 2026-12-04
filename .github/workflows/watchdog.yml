@@ -1,0 +1,63 @@
+name: Watchdog
+
+# Independent of the trading workflow's schedule: notices when cycles silently stop
+# (GitHub dropped/disabled the schedule) or the news routine stops publishing, opens an
+# issue (email to the owner) and closes it again once things recover.
+on:
+  schedule:
+    - cron: "47 8-21 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  actions: write   # to dispatch a trading cycle when scheduled runs have stopped
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+  CYCLE_TITLE: "Tradingboten: körningar uteblir"
+  NEWS_TITLE: "Tradingboten: nyhetsanalysen har stannat"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Health check
+        id: h
+        run: |
+          python3 -m bot.health check 2> "$RUNNER_TEMP/report.md" | tee -a "$GITHUB_OUTPUT"
+          python3 -m bot.health due 60 | sed 's/^due=/kick=/' | tee -a "$GITHUB_OUTPUT"
+          cat "$RUNNER_TEMP/report.md"
+
+      - name: Dispatch a trading cycle if none ran for an hour
+        if: steps.h.outputs.kick == 'true'
+        run: gh workflow run trade.yml --ref main || echo "::warning::could not dispatch trade.yml"
+
+      - name: Cycle alert
+        run: |
+          if [ "${{ steps.h.outputs.cycle_ok }}" = "true" ]; then
+            bash scripts/gh_issue.sh close "$CYCLE_TITLE" "Löst: körningarna är igång igen."
+          else
+            { echo "Ingen lyckad handelscykel på över tre timmar under handelstid."
+              echo "Kontrollera fliken Actions (är schemat inaktiverat?)."; echo
+              cat "$RUNNER_TEMP/report.md"; } > "$RUNNER_TEMP/body.md"
+            bash scripts/gh_issue.sh open "$CYCLE_TITLE" "$RUNNER_TEMP/body.md"
+          fi
+
+      - name: News alert
+        run: |
+          if [ "${{ steps.h.outputs.news_ok }}" = "true" ]; then
+            bash scripts/gh_issue.sh close "$NEWS_TITLE" "Löst: nyhetsanalysen är uppdaterad igen."
+          else
+            { echo "Den schemalagda nyhetsrutinen (NEWS_ROUTINE.md) har inte publicerat \`data/news.json\` på länge."
+              echo "Handeln fortsätter, men nyhetssignalerna klingar av mot 0."
+              echo "Kontrollera rutinen i Claude Code (behörighet att pusha till repot, prenumerationens gränser)."; echo
+              cat "$RUNNER_TEMP/report.md"; } > "$RUNNER_TEMP/body.md"
+            bash scripts/gh_issue.sh open "$NEWS_TITLE" "$RUNNER_TEMP/body.md"
+          fi

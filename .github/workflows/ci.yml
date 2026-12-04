@@ -1,0 +1,53 @@
+name: Tests
+
+# Code changes only – the bot's own data commits (data/, docs/data) don't trigger this.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "bot/**"
+      - "tests/**"
+      - "scripts/**"
+      - "config.json"
+      - "requirements.txt"
+      - ".github/workflows/**"
+  pull_request:
+    paths:
+      - "bot/**"
+      - "tests/**"
+      - "scripts/**"
+      - "config.json"
+      - "requirements.txt"
+      - ".github/workflows/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install --retries 5 -r requirements.txt pytest
+
+      - name: Shell scripts parse
+        run: for f in scripts/*.sh; do bash -n "$f"; done
+
+      - name: Health module imports without third-party packages
+        run: python3 -I -c "import sys; sys.path.insert(0, '.'); import bot.health"
+
+      - name: Run tests
+        run: python -m pytest -q

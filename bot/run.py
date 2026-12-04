@@ -41,7 +41,11 @@ def main(force: bool = False) -> int:
         open_mkts = set()  # evaluate and record, but trade nothing
 
     tickers = list(INSTRUMENTS)
-    daily = data.fetch_daily(tickers)
+    try:
+        daily = data.fetch_daily(tickers)
+    except getattr(data, "DataUnavailable", ()) as e:
+        log(f"Kursdata otillgänglig – hoppar över körningen ({e})")
+        return 0
     latest = data.fetch_latest_prices(tickers)
     fx = data.fetch_fx()
     bench = data.fetch_benchmarks()

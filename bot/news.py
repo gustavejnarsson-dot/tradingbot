@@ -35,8 +35,9 @@ MIN_DECAY = 0.05            # drop signals whose decay factor fell below this
 NEW_WEIGHT = 1.0            # weight of a fresh signal when merging
 OLD_WEIGHT = 0.5            # base weight of the (decayed) existing signal
 PER_TICKER_CAP = 4          # max items per ticker in the first pass of a batch
-MAX_PENDING = 150
+MAX_PENDING = 100           # queue cap (the routine analyses the whole queue in one go)
 FETCH_EVERY_MINUTES = 30
+DUP_JACCARD = 0.6           # titles sharing this much of their words are the same story
 
 # Verified working 2026-12-04 (dead ones dropped: Reuters, Yahoo rssindex, Placera,
 # Affärsvärlden, Omni, SvD, Cision, Nasdaq; WSJ/MarketWatch-pulse feeds are stale).
@@ -274,7 +275,9 @@ def fetch_headlines(now: datetime) -> tuple[list[dict], dict[str, int]]:
 
 
 def _select_batch(new_items: list[dict], limit: int) -> list[dict]:
-    """Newest first, but cap items per hinted ticker so one name cannot hog the batch."""
+    """Better publishers and newest first, but cap items per hinted ticker so one name
+    cannot hog the batch."""
+    new_items = sorted(new_items, key=lambda x: (_tier(x), -_ts(x.get("published"))))
     chosen, per = [], {}
     for it in new_items:
         key = it["hint"][0] if it["hint"] else "_macro"
@@ -290,6 +293,160 @@ def _select_batch(new_items: list[dict], limit: int) -> list[dict]:
         if it["id"] not in ids:
             chosen.append(it)
     return chosen
+
+
+# --------------------------------------------------------------------------- relevance filter
+# Cheap heuristics that keep the routine's input small: drop listicles / valuation spam,
+# items that mention neither a listed instrument nor anything macro, and near-duplicate
+# stories from several publishers.
+
+_NOISE_RE = re.compile("|".join([
+    r"\bzacks (rank|analyst blog)\b", r"\bstrong (buy|sell) stocks\b", r"\b(bull|bear) of the day\b",
+    r"\btop analyst reports\b", r"\b(is|are) (it|they|\w+( \w+)? stocks?) (a )?(buy|sell)\b",
+    r"\bbuy,? sell,? or hold\b", r"\bshould you (buy|sell)\b", r"\bbetter buy\b",
+    r"\btoo late to buy\b", r"\bcheap enough to buy\b", r"\btime to buy\b",
+    r"\bstocks? to (buy|watch|own|hold)\b", r"^prediction:", r"\bcould (soar|double|triple)\b",
+    r"\bonce-in-a-\w+\b", r"\$[\d,.]+k? investment\b", r"\b(millionaire|retire(ment|e)?|social security)\b",
+    r"\bdividend (stocks|etfs?)\b", r"\bhigh-yield\b",
+    r"\b(\d+|two|three|four|five|six|seven|eight|nine|ten) [\w&\-' ]{0,30}(stocks|etfs|shares)\b",
+    r"\b(undervalued|overvalued|fair value|intrinsic value|discount to cash flow)\b",
+    r"\bbased on future cash flow\b", r"\bnarrative\b", r"\bearnings call transcript\b",
+    r"\b(she|her|he's|i'm|my|i prefer)\b", r"\b\d{2}-year-old\b", r"\bstocking-stuffer\b",
+    r"\bdividend yield\b", r"\bwhat (changed|is driving)\b", r"\bdoes the chart agree\b", r"\bscare you\b",
+]), re.I)
+
+_MACRO_RE = re.compile("|".join([
+    r"\bfed\b", r"\bfomc\b", r"\bpowell\b", r"\becb\b", r"\blagarde\b", r"\briksbank", r"\bcentral bank",
+    r"\binterest rates?\b", r"\brate (cut|hike)s?\b", r"\binflation\b", r"\bcpi\b", r"\bpce\b", r"\bppi\b",
+    r"\bjobs?\b", r"\bpayrolls?\b", r"\bunemployment\b", r"\bjobless\b", r"\blayoffs?\b", r"\bgdp\b",
+    r"\brecession\b", r"\bpmi\b", r"\bretail sales\b", r"\byields?\b", r"\btreasur(y|ies)\b", r"\bbonds?\b",
+    r"\btariffs?\b", r"\btrade (war|deal|talks)\b", r"\bsanctions?\b", r"\bstock market\b", r"\bwall street\b",
+    r"\bs&p\b", r"\bnasdaq\b", r"\bdow\b", r"\bstoxx\b", r"\bftse\b", r"\bdax\b", r"\bomx", r"\bfutures\b",
+    r"\bsell-?off\b", r"\b(stocks|markets|equities|shares) (rise|fall|rally|slide|tumble|drop|climb|gain|sink|jump|open|close|end)",
+    r"\bmarket (sell-?off|rally|turmoil|crash|rout)\b", r"\bglobal markets\b",
+    r"\bbitcoin\b", r"\bcrypto", r"\bchina\b", r"\btrump\b", r"\bwar\b", r"\bukraine\b", r"\brussia\b",
+    r"\bisrael\b", r"\biran\b", r"\bopec\b", r"\boil\b", r"\bcrude\b", r"\bbrent\b", r"\bwti\b",
+    r"\bnatural gas\b", r"\blng\b", r"\bgold\b", r"\bsilver\b", r"\bcopper\b", r"\bplatinum\b",
+    r"(?<!-)\bdollar\b", r"\beuro\b", r"\bsterling\b", r"\bpound\b", r"\byen\b", r"\bkrona\b", r"\bcurrenc",
+    r"\bsemiconductors?\b", r"\bchips?\b", r"\bchipmakers?\b", r"\bai (stocks|bubble|spending|capex)\b",
+    r"\bbanks\b", r"\bdefen[cs]e (stocks|spending)\b", r"\bshutdown\b", r"\bdeficit\b", r"\belection\b",
+    # Swedish
+    r"\bräntan?\b", r"\bstyrräntan?\b", r"\bkpi\b", r"\bbörsen\b", r"\bstockholmsbörsen\b", r"\bkronan\b",
+    r"\bjobb", r"\binflationen\b", r"\bkonjunktur", r"\barbetslöshet", r"\bolj", r"\bhormuz",
+    r"\bbessent\b", r"\btullar\b", r"\bränte",
+]), re.I)
+
+# extra names per ticker (the instrument name and the bare ticker symbol are always used)
+_ALIASES = {
+    "ATCO-A.ST": ["Atlas Copco"], "INVE-B.ST": ["Investor AB"], "EVO.ST": ["Evolution AB", "Evolution Gaming"],
+    "HM-B.ST": ["H&M", "Hennes"], "SBB-B.ST": ["SBB", "Samhällsbyggnadsbolaget"], "NHY.OL": ["Norsk Hydro"],
+    "KOG.OL": ["Kongsberg"], "NOVO-B.CO": ["Novo Nordisk", "Novo", "Wegovy", "Ozempic"],
+    "MAERSK-B.CO": ["Maersk"], "DTE.DE": ["Deutsche Telekom", "T-Mobile"], "TTE.PA": ["TotalEnergies"],
+    "SU.PA": ["Schneider Electric"], "MC.PA": ["LVMH"], "GOOGL": ["Alphabet", "Google", "Waymo"],
+    "AMZN": ["Amazon", "AWS"], "TSLA": ["Tesla", "Musk"], "NVDA": ["Nvidia", "Jensen Huang", "Huang"],
+    "MSTR": ["MicroStrategy", "Saylor"], "SMCI": ["Super Micro", "Supermicro"], "JPM": ["JPMorgan", "JP Morgan",
+    "J.P. Morgan", "Jamie Dimon"], "LLY": ["Eli Lilly", "Lilly", "Zepbound", "Mounjaro"], "XOM": ["Exxon", "ExxonMobil"],
+    "ARM": ["Arm Holdings"], "META": ["Meta Platforms", "Facebook", "Instagram", "Zuckerberg"],
+    "AAPL": ["Apple", "iPhone"], "MSFT": ["Microsoft", "OpenAI"], "MU": ["Micron"], "COIN": ["Coinbase"],
+    "HOOD": ["Robinhood"], "RKLB": ["Rocket Lab"], "CRWD": ["CrowdStrike"], "SHOP": ["Shopify"],
+    "AVGO": ["Broadcom"], "NFLX": ["Netflix"], "PLTR": ["Palantir"], "UBER": ["Uber"], "AMD": ["AMD"],
+}
+_GENERIC_NAMES = {"Investor", "Evolution", "Strategy (MSTR)", "Arm Holdings", "Volvo"}
+
+
+def _build_alias_res() -> tuple[re.Pattern, re.Pattern]:
+    """(company names, case-insensitive; bare ticker symbols, case-sensitive)."""
+    names, symbols = {"Volvo"}, set()
+    for t, inst in INSTRUMENTS.items():
+        if inst["type"] == "stock" and inst["name"] not in _GENERIC_NAMES:
+            names.add(re.escape(inst["name"]))
+        names.update(re.escape(a) for a in _ALIASES.get(t, []))
+        base = t.split(".")[0].split("=")[0]
+        if inst["type"] != "cfd" and len(base) >= 3:
+            symbols.update({re.escape(base), re.escape(base.split("-")[0]) if len(base.split("-")[0]) >= 3 else ""})
+    symbols.discard("")
+    symbols.update({"Arm", "Meta"})  # short names that are only safe case-sensitively
+
+    def rx(words, flags=0):
+        return re.compile(r"(?<![\w&])(" + "|".join(sorted(words, key=len, reverse=True)) + r")(?![\w&])", flags)
+    return rx(names, re.I), rx(symbols)
+
+
+_NAME_RE, _SYMBOL_RE = _build_alias_res()
+_STOP = set("a an the and or of to in on for at by with from as is are be its it this that after "
+            "amid over new says say said will could may why how what stock stocks shares".split())
+_LOW_TIER = {"motley fool", "zacks", "simply wall st.", "24/7 wall st.", "tikr", "trefis", "gurufocus.com",
+             "marketbeat", "benzinga", "stocktwits", "investorplace", "insider monkey", "benzinga predictions"}
+_HIGH_TIER = {"reuters", "bloomberg", "the wall street journal", "barrons.com", "financial times", "ft markets",
+              "cnbc", "cnbc top news", "cnbc markets", "cnbc europe", "cnbc tech", "marketwatch",
+              "dagens industri", "mt newswires", "investing.com", "investing.com stocks",
+              "investing.com economy", "federal reserve", "ecb", "riksbanken", "investor's business daily",
+              "associated press finance", "seeking alpha"}
+_CENTRAL_BANKS = {"Federal Reserve", "ECB", "Riksbanken"}
+
+
+def _tier(it: dict) -> int:
+    pub = (it.get("publisher") or "").lower()
+    return 0 if pub in _HIGH_TIER else 2 if pub in _LOW_TIER else 1
+
+
+def _text(it: dict) -> str:
+    return f"{it.get('title', '')} {it.get('summary', '')}"
+
+
+def is_noise(it: dict) -> bool:
+    """True for listicles / valuation spam / personal finance pieces (title-based)."""
+    return bool(_NOISE_RE.search(it.get("title", "")))
+
+
+def is_relevant(it: dict) -> bool:
+    """Mentions a listed instrument or something macro (title + summary), or comes from a
+    central bank feed."""
+    if it.get("source") in _CENTRAL_BANKS or it.get("publisher") in _CENTRAL_BANKS:
+        return True
+    # low-quality publishers pad summaries with boilerplate, so only their title counts
+    text = it.get("title", "") if _tier(it) == 2 else _text(it)
+    return bool(_NAME_RE.search(text) or _SYMBOL_RE.search(text) or _MACRO_RE.search(text))
+
+
+def _words(title: str) -> set[str]:
+    return {w for w in _norm_title(title).split() if w not in _STOP and len(w) > 1}
+
+
+def filter_items(items: list[dict]) -> tuple[list[dict], dict[str, int]]:
+    """Drop noise, irrelevant items and near-duplicate stories (keeping the best publisher
+    and merging hints). Returns (kept, counts of what was dropped)."""
+    dropped = {"noise": 0, "irrelevant": 0, "duplicate": 0}
+    cands = []
+    for it in items:
+        if is_noise(it):
+            dropped["noise"] += 1
+        elif not is_relevant(it):
+            dropped["irrelevant"] += 1
+        else:
+            cands.append(it)
+    cands.sort(key=lambda x: (_tier(x), -_ts(x.get("published"))))
+    kept: list[tuple[set[str], dict]] = []
+    for it in cands:
+        w = _words(it.get("title", ""))
+        dup = None
+        for kw, k in kept:
+            inter = len(w & kw)
+            if inter >= 4 and inter / max(1, len(w | kw)) >= DUP_JACCARD:
+                dup = k
+                break
+        if dup is not None:
+            hints = dup.setdefault("hint", [])
+            hints.extend(h for h in it.get("hint") or [] if h not in hints)
+            dropped["duplicate"] += 1
+        else:
+            kept.append((w, it))
+    return [k for _, k in kept], dropped
+
+
+def _ts(val) -> float:
+    t = _parse_time(val)
+    return t.timestamp() if t else 0.0
 
 
 # --------------------------------------------------------------------------- pending queue
@@ -344,13 +501,14 @@ def refresh_pending(now: datetime, state: dict) -> dict:
         by_id[it["id"]] = {k: it[k] for k in ("id", "title", "summary", "link", "publisher",
                                               "published", "source", "hint")}
         added += 1
-    ordered = sorted(by_id.values(), key=lambda x: x.get("published") or "", reverse=True)
-    kept = _select_batch(ordered, MAX_PENDING)
+    useful, dropped = filter_items(list(by_id.values()))
+    kept = _select_batch(useful, MAX_PENDING)
     kept.sort(key=lambda x: x.get("published") or "", reverse=True)
     out = {"last_fetch": now.isoformat(), "items": kept}
     _save_json(PENDING_PATH, out)
     log("news: headlines " + ", ".join(f"{k}={v}" for k, v in sorted(counts.items()))
-        + f" -> {len(items)} unique, {added} new, {len(kept)} pending")
+        + f" -> {len(items)} unique, {added} new; dropped "
+        + ", ".join(f"{v} {k}" for k, v in dropped.items()) + f"; {len(kept)} pending")
     return out
 
 
@@ -566,23 +724,40 @@ def update_news(cfg: dict, now: datetime) -> dict:
 
 # --------------------------------------------------------------------------- CLI
 
+def pending_items(limit: int = MAX_PENDING) -> list[dict]:
+    """Pending items still worth analysing: not yet in news.json, filtered, capped."""
+    done = _analyzed_ids(_load_state())
+    items = [i for i in _load_pending()["items"] if isinstance(i, dict) and i.get("id")
+             and i["id"] not in done]
+    items, _ = filter_items(items)
+    items = _select_batch(items, limit)
+    items.sort(key=lambda x: x.get("published") or "", reverse=True)
+    return items
+
+
 def _print_pending() -> None:
     p = _load_pending()
-    items = p["items"]
-    print(f"# {len(items)} pending headlines (last fetch {p.get('last_fetch')})")
-    print("# id | hint tickers | published (UTC) | publisher | title || summary")
+    items = pending_items()
+    print(f"# {len(items)} pending headlines (last fetch {(p.get('last_fetch') or '-')[:16]} UTC)")
+    if not items:
+        return
+    print("# id|hints|published UTC|publisher|title || summary")
     for i in items:
         summ = (i.get("summary") or "")
-        if summ and _norm_title(summ) != _norm_title(i.get("title", "")):
-            summ = " || " + summ[:160]
+        title = i.get("title", "")
+        if summ and not _norm_title(summ).startswith(_norm_title(title)[:40]):
+            summ = " || " + summ[:140]
         else:
             summ = ""
-        print(f"{i.get('id')} | {','.join(i.get('hint') or []) or '-'} | "
-              f"{(i.get('published') or '')[:16]} | {i.get('publisher', '')} | {i.get('title', '')}{summ}")
-    if items:
-        print("\n# instruments: ticker | name | market (lev_etf = leveraged ETF; negative factor = inverse)")
-        for t, i in INSTRUMENTS.items():
-            print(f"{t} | {i['name']} | {i['market']}{' | lev_etf' if i['type'] == 'lev_etf' else ''}")
+        print(f"{i.get('id')}|{','.join(i.get('hint') or []) or '-'}|"
+              f"{(i.get('published') or '')[5:16].replace('T', ' ')}|{i.get('publisher', '')}|{title}{summ}")
+    print("\n# instruments (ticker=name; * = leveraged ETF, inverse ETFs have a minus sign)")
+    by_mkt: dict[str, list[str]] = {}
+    for t, i in INSTRUMENTS.items():
+        by_mkt.setdefault(i["market"], []).append(
+            f"{t}={i['name']}{'*' if i['type'] == 'lev_etf' else ''}")
+    for m, lst in by_mkt.items():
+        print(f"{m}: " + ", ".join(lst))
 
 
 def main(argv: list[str] | None = None) -> int:

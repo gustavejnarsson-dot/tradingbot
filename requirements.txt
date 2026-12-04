@@ -1,4 +1,7 @@
-yfinance
-pandas
-feedparser
+# Lower bounds = versions verified locally; upper bounds block untested major releases.
+# yfinance is deliberately not pinned exactly: Yahoo changes its API often and fixes ship in minor releases.
+yfinance>=1.8,<2
+pandas>=2.2,<4
+numpy>=2.0,<3
+feedparser>=6.0,<7
 certifi

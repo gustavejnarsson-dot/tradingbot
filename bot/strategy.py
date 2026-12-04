@@ -1,18 +1,76 @@
-"""Signal scoring and the trading cycle (exits, then entries). Deterministic, no network."""
+"""Signal scoring and the trading cycle (exits, then entries). Deterministic, no network.
+
+Design (validated with bot/backtest.py, see BACKTEST.md):
+- Price-based core score = trend + volatility-normalised momentum (last few days skipped),
+  blended with a cross-sectional momentum rank. News and macro (LLM routine) only *tilt*
+  the core score; an entry needs the price core to agree on its own (`core_min`).
+- Position size from a per-position risk budget: equity * risk_per_position_pct /
+  (stop_atr * ATR%), capped per position. Volatile names get small positions, quiet ones
+  larger, so every position risks roughly the same amount.
+- ATR-based hard stop and trailing stop (fixed-% fallback for positions without ATR).
+- Market regime from breadth (share of stocks above their 200-day average): in a weak
+  market new longs are smaller and leveraged longs are not opened.
+- Portfolio drawdown brake: after a drawdown from the equity peak new positions are smaller.
+- Concentration: max positions per correlated group, never long and short the same group.
+- Anti-churn: cooldown before re-entering a ticker, max new entries per cycle, no entries
+  close to a market's open/close, leveraged ETFs have a max holding time.
+Every rule is switched by config.json["strategy"]; missing keys fall back to defaults so an
+older config / state keeps working.
+"""
 from __future__ import annotations
 
 import math
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
 
-from bot.universe import INSTRUMENTS
+from bot.universe import INSTRUMENTS, MARKETS
 
 # Inverse leveraged ETFs (short exposure); the macro view is flipped for them.
 INVERSE = {t for t, i in INSTRUMENTS.items() if i["type"] == "lev_etf" and "-" in i["name"]}
 
-DEFAULT_WEIGHTS = {"trend": 0.30, "momentum": 0.30, "news": 0.30, "macro": 0.10}
+DEFAULT_WEIGHTS = {"trend": 0.5, "momentum": 0.5, "news": 0.2, "macro": 0.05}
+
+# Highly correlated clusters: at most `max_per_group` positions each and never both
+# directions at once (a long inverse ETF counts as short exposure).
+GROUPS = {
+    "halvledare": ["NVDA", "AMD", "AVGO", "MU", "ARM", "SMCI", "ASML.AS", "IFX.DE", "SOXL", "SOXS"],
+    "usa_index_hävstång": ["TQQQ", "SQQQ", "UPRO", "SPXU"],
+    "krypto": ["COIN", "MSTR", "HOOD"],
+    "olja": ["CL=F", "BZ=F", "EQNR.OL", "TTE.PA", "XOM"],
+    "ädelmetaller": ["GC=F", "SI=F", "PL=F"],
+    "nordiska_banker": ["NDA-SE.ST", "SEB-A.ST", "SHB-A.ST", "SWED-A.ST", "DNB.OL"],
+    "försvar": ["SAAB-B.ST", "RHM.DE", "KOG.OL"],
+    "usd_valuta": ["EURUSD=X", "GBPUSD=X", "AUDUSD=X", "USDSEK=X"],
+}
+GROUP_OF = {t: g for g, ts in GROUPS.items() for t in ts}
+
+DEFAULTS = {
+    # sizing
+    "max_positions": 6, "position_size_pct": 20, "lev_etf_size_pct": 10,
+    "max_gross_exposure_pct": 150, "risk_per_position_pct": None, "max_position_pct": None,
+    # entries / exits
+    "allow_short": True, "entry_score": 0.55, "short_entry_score": -0.55, "exit_score": 0.0,
+    "core_min": 0.0, "min_hold_hours": 20,
+    "stop_loss_pct": 7, "trailing_stop_pct": 10, "stop_atr": None, "trail_atr": None,
+    # regime / risk
+    "regime_breadth": None, "regime_long_scale": 0.5, "short_stocks": "always",
+    "drawdown_brake_pct": None, "drawdown_scale": 0.5,
+    # concentration / churn
+    "allowed_types": None, "short_commodities": True,  # e.g. ["stock", "lev_etf"]; None = all
+    "max_per_group": None, "cooldown_hours": 0, "max_entries_per_cycle": None,
+    "entry_buffer_min": 0, "lev_etf_max_hold_days": None,
+    # scoring
+    "mom_skip_days": 0, "rsi_dampen": True, "xs_rank_weight": 0.3,
+}
+
+
+def params(cfg: dict | None) -> dict:
+    s = dict(DEFAULTS)
+    s.update((cfg or {}).get("strategy", {}) or {})
+    return s
 
 
 def _f(x) -> float:
@@ -43,19 +101,39 @@ def _trend(r) -> float:
     ]), -1, 1))
 
 
-def _momentum_raw(r) -> float:
+def _long_trend(r) -> float:
+    """Slow trend: distance above the 200-day average and proximity to the 52-week high
+    (the two most robust trend signals in the backtest; fixed scales, not tuned)."""
+    p, s200, d52 = _f(r.get("price")), _f(r.get("sma200")), _f(r.get("dist_52w_high"))
+    k = 0.10
+    a = math.tanh((p / s200 - 1) / k) if p > 0 and s200 > 0 else math.nan
+    b = math.tanh((d52 + k) / k) if not math.isnan(d52) else math.nan
+    return float(np.clip(_wavg([(a, 0.5), (b, 0.5)]), -1, 1))
+
+
+def _momentum_raw(r, skip: int = 0) -> float:
+    """Volatility-normalised momentum. With skip=5 the last week is excluded from the
+    20/60-day returns (short-term reversal noise) and the 5-day term is dropped."""
     vol = _f(r.get("vol20"))
     if math.isnan(vol) or vol <= 0:
         vol = 0.40
     vol = max(vol, 0.05)
+    m5 = _f(r.get("mom5"))
     parts = []
-    for col, days, w in (("mom5", 5, 0.2), ("mom20", 20, 0.4), ("mom60", 60, 0.4)):
+    terms = (("mom5", 5, 0.2), ("mom20", 20, 0.4), ("mom60", 60, 0.4))
+    for col, days, w in terms:
         m = _f(r.get(col))
+        if skip:
+            if col == "mom5":
+                continue
+            if not math.isnan(m5) and not math.isnan(m) and m5 > -1:
+                m = (1 + m) / (1 + m5) - 1
+                days -= 5
         z = m / (vol * math.sqrt(days / 252)) if not math.isnan(m) else math.nan
         parts.append((z, w))
     raw = math.tanh(_wavg(parts) / 1.5)
-    vr, m5 = _f(r.get("vol_ratio")), _f(r.get("mom5"))
-    if not math.isnan(vr):
+    vr = _f(r.get("vol_ratio"))
+    if not math.isnan(vr) and not skip:
         if vr >= 1.5 and not math.isnan(m5) and np.sign(m5) == np.sign(raw):
             raw *= 1.2  # volume confirms the move
         elif vr < 0.7:
@@ -63,30 +141,38 @@ def _momentum_raw(r) -> float:
     return float(np.clip(raw, -1, 1))
 
 
-def score_instruments(ind: pd.DataFrame, news: dict) -> pd.DataFrame:
-    """Score every ticker in `ind` on -1..1. Columns: score, trend, momentum, news, macro, reason."""
-    from bot.config import load_config
-    try:
-        weights = load_config()["strategy"]["weights"]
-    except Exception:
-        weights = DEFAULT_WEIGHTS
+def score_instruments(ind: pd.DataFrame, news: dict, cfg: dict | None = None) -> pd.DataFrame:
+    """Score every ticker in `ind` on -1..1.
+    Columns: score, trend, momentum, news, macro, reason (+ core = price-only score)."""
+    if cfg is None:
+        from bot.config import load_config
+        try:
+            cfg = load_config()
+        except Exception:
+            cfg = {}
+    s = params(cfg)
+    weights = {**DEFAULT_WEIGHTS, **(s.get("weights") or {})}
     news = news or {}
     signals = news.get("signals", {}) or {}
     macro = _f((news.get("macro") or {}).get("score"))
     macro = 0.0 if math.isnan(macro) else float(np.clip(macro, -1, 1))
 
-    cols = ["score", "trend", "momentum", "news", "macro", "reason"]
+    cols = ["score", "trend", "momentum", "news", "macro", "reason", "core"]
     if ind is None or ind.empty:
         return pd.DataFrame(columns=cols)
 
+    skip = int(s.get("mom_skip_days") or 0)
     trend = {t: _trend(r) for t, r in ind.iterrows()}
-    mom_raw = pd.Series({t: _momentum_raw(r) for t, r in ind.iterrows()}, dtype=float)
-    if len(mom_raw) >= 5:  # blend in cross-sectional rank (-1..1)
+    mom_raw = pd.Series({t: _momentum_raw(r, skip) for t, r in ind.iterrows()}, dtype=float)
+    xw = float(s.get("xs_rank_weight", 0.3))
+    if len(mom_raw) >= 5 and xw > 0:  # blend in cross-sectional rank (-1..1)
         rank = (mom_raw.rank(pct=True) - 0.5) * 2
-        mom = (0.7 * mom_raw + 0.3 * rank).clip(-1, 1)
+        mom = ((1 - xw) * mom_raw + xw * rank).clip(-1, 1)
     else:
         mom = mom_raw
 
+    wt, wm, wl = weights.get("trend", 0.5), weights.get("momentum", 0.5), weights.get("long_trend", 0.0)
+    wn, wmac = weights.get("news", 0.2), weights.get("macro", 0.05)
     rows = {}
     for t, r in ind.iterrows():
         sig = signals.get(t) or {}
@@ -95,20 +181,23 @@ def score_instruments(ind: pd.DataFrame, news: dict) -> pd.DataFrame:
         mc = -macro if t in INVERSE else macro
         if INSTRUMENTS.get(t, {}).get("type") == "cfd":
             mc = 0.0  # risk-on/off has no fixed sign for FX pairs and commodities (gold is a haven)
-        comp = {"trend": trend[t], "momentum": float(mom[t]), "news": ns, "macro": mc}
-        score = sum(weights.get(k, 0) * v for k, v in comp.items())
-        if not sig:  # no news on this ticker: don't let the missing component drag the score to 0
-            score /= max(1e-9, 1 - weights.get("news", 0))
+        lt = _long_trend(r) if wl else 0.0
+        core = (wt * trend[t] + wm * float(mom[t]) + wl * lt) / max(wt + wm + wl, 1e-9)
         rsi = _f(r.get("rsi14"))
         note = ""
-        if score > 0 and rsi > 80:
-            score *= 0.6
-            note = f"överköpt (RSI {rsi:.0f})"
-        elif score < 0 and rsi < 20:
-            score *= 0.6
-            note = f"översåld (RSI {rsi:.0f})"
-        score = float(np.clip(score, -1, 1))
-        rows[t] = {**comp, "score": score, "reason": _reason(comp, weights, note)}
+        if s.get("rsi_dampen", True):
+            if core > 0 and rsi > 80:
+                core *= 0.6
+                note = f"överköpt (RSI {rsi:.0f})"
+            elif core < 0 and rsi < 20:
+                core *= 0.6
+                note = f"översåld (RSI {rsi:.0f})"
+        core = float(np.clip(core, -1, 1))
+        score = float(np.clip(core + wn * ns + wmac * mc, -1, 1))  # news/macro tilt the core
+        tr_disp = (wt * trend[t] + wl * lt) / (wt + wl) if wt + wl > 0 else trend[t]  # shown trend incl. slow part
+        comp = {"trend": float(tr_disp), "momentum": float(mom[t]), "news": ns, "macro": mc}
+        rows[t] = {**comp, "score": score, "core": core,
+                   "reason": _reason(comp, {"trend": wt + wl, "momentum": wm, "news": wn, "macro": wmac}, note)}
     return pd.DataFrame.from_dict(rows, orient="index")[cols]
 
 
@@ -131,7 +220,11 @@ def _reason(comp: dict, weights: dict, note: str) -> str:
     return text[0].upper() + text[1:]
 
 
-# ---------------------------------------------------------------------- trading cycle
+# ---------------------------------------------------------------------- helpers
+
+def _utc(now: datetime) -> datetime:
+    return now if now.tzinfo else now.replace(tzinfo=timezone.utc)
+
 
 def _hours_since(ts: str | None, now: datetime) -> float:
     if not ts:
@@ -139,39 +232,128 @@ def _hours_since(ts: str | None, now: datetime) -> float:
     t = datetime.fromisoformat(ts)
     if t.tzinfo is None:
         t = t.replace(tzinfo=timezone.utc)
-    n = now if now.tzinfo else now.replace(tzinfo=timezone.utc)
-    return (n - t).total_seconds() / 3600
+    return (_utc(now) - t).total_seconds() / 3600
 
 
-def _exit_reason(pos: dict, price: float, score: float, held_h: float, s: dict) -> str | None:
-    entry = pos["entry_price"]
-    stop, trail = s["stop_loss_pct"] / 100, s["trailing_stop_pct"] / 100
-    exit_score, min_hold = s.get("exit_score", 0.0), s.get("min_hold_hours", 0)
-    if pos["qty"] > 0:
-        if price <= entry * (1 - stop):
-            return f"Stop loss ({price / entry - 1:+.1%})"
-        peak = pos.get("peak", entry)
-        if price <= peak * (1 - trail):
-            return f"Trailing stop ({price / peak - 1:+.1%} från topp)"
-        if held_h >= min_hold and not math.isnan(score) and score < exit_score:
-            return f"Signalen vände (score {score:+.2f})"
+def _pos_atr(pos: dict, atr_pct: float) -> float:
+    """ATR (fraction of price) used for a position's stops: the value stored at entry,
+    else the current one (positions opened before ATR stops existed)."""
+    a = _f(pos.get("entry_atr_pct"))
+    if math.isnan(a) or a <= 0:
+        a = _f(atr_pct)
+    return a if a > 0 else math.nan
+
+
+def stop_level(pos: dict, s: dict, atr_pct: float = math.nan) -> tuple[float, str]:
+    """Effective stop price (local currency) = the tighter of the hard stop and the trailing
+    stop, plus its kind ("stop"/"trail"). ATR based when configured and ATR is known,
+    otherwise fixed percentages."""
+    s = {**DEFAULTS, **s}
+    entry = float(pos["entry_price"])
+    a = _pos_atr(pos, atr_pct)
+    if s.get("stop_atr") and not math.isnan(a):
+        stop_d = s["stop_atr"] * a
+        trail_d = (s.get("trail_atr") or s["stop_atr"]) * a
     else:
-        if price >= entry * (1 + stop):
-            return f"Stop loss blankning ({price / entry - 1:+.1%})"
-        trough = pos.get("trough", entry)
-        if price >= trough * (1 + trail):
-            return f"Trailing stop blankning ({price / trough - 1:+.1%} från botten)"
-        if held_h >= min_hold and not math.isnan(score) and score > -exit_score:
+        stop_d, trail_d = s["stop_loss_pct"] / 100, s["trailing_stop_pct"] / 100
+    if pos["qty"] > 0:
+        hard = entry * (1 - stop_d)
+        trail = float(pos.get("peak", entry)) * (1 - trail_d)
+        return (hard, "stop") if hard >= trail else (trail, "trail")
+    hard = entry * (1 + stop_d)
+    trail = float(pos.get("trough", entry)) * (1 + trail_d)
+    return (hard, "stop") if hard <= trail else (trail, "trail")
+
+
+def _exit_reason(pos: dict, price: float, score: float, held_h: float, s: dict,
+                 atr_pct: float = math.nan, ticker: str = "") -> str | None:
+    s = {**DEFAULTS, **s}
+    entry = pos["entry_price"]
+    lvl, kind = stop_level(pos, s, atr_pct)
+    exit_score, min_hold = s.get("exit_score", 0.0), s.get("min_hold_hours", 0)
+    long = pos["qty"] > 0
+    if (long and price <= lvl) or (not long and price >= lvl):
+        if kind == "stop":
+            return f"Stop loss{'' if long else ' blankning'} ({price / entry - 1:+.1%})"
+        ref = pos.get("peak", entry) if long else pos.get("trough", entry)
+        return (f"Trailing stop{'' if long else ' blankning'} ({price / ref - 1:+.1%} "
+                f"från {'topp' if long else 'botten'})")
+    if held_h >= min_hold and not math.isnan(score):
+        if (long and score < exit_score) or (not long and score > -exit_score):
             return f"Signalen vände (score {score:+.2f})"
+    max_days = s.get("lev_etf_max_hold_days")
+    if max_days and INSTRUMENTS.get(ticker, {}).get("type") == "lev_etf" and held_h >= max_days * 24:
+        return f"Max innehavstid hävstångs-ETF ({held_h / 24:.0f} d)"
     return None
 
 
+def market_breadth(ind: pd.DataFrame) -> float:
+    """Share of stocks trading above their 200-day average (NaN if too few)."""
+    if ind is None or ind.empty or "sma200" not in ind:
+        return math.nan
+    stocks = [t for t in ind.index if INSTRUMENTS.get(t, {}).get("type") == "stock"]
+    sub = ind.loc[stocks, ["price", "sma200"]].dropna()
+    sub = sub[(sub["price"] > 0) & (sub["sma200"] > 0)]
+    if len(sub) < 10:
+        return math.nan
+    return float((sub["price"] > sub["sma200"]).mean())
+
+
+def _short_ok(typ: str, mode: str | None, weak: bool) -> bool:
+    """Stocks have a structural upward drift, so single-stock shorts can be limited to weak
+    markets ("weak") or disabled ("never"). CFDs (FX, commodities) can always be shorted."""
+    if typ != "stock":
+        return True
+    mode = mode or "always"
+    return mode == "always" or (mode == "weak" and weak)
+
+
+def _direction(ticker: str, qty_sign: int) -> int:
+    """Economic direction: a long inverse ETF is short exposure."""
+    return -qty_sign if ticker in INVERSE else qty_sign
+
+
+def _session_ok(market: str, now: datetime, buffer_min: float) -> bool:
+    """False within `buffer_min` minutes of the market's open or close."""
+    if not buffer_min:
+        return True
+    m = MARKETS.get(market)
+    if not m:
+        return True
+    local = _utc(now).astimezone(ZoneInfo(m["tz"]))
+    o = datetime.combine(local.date(), datetime.strptime(m["open"], "%H:%M").time(), local.tzinfo)
+    c = datetime.combine(local.date(), datetime.strptime(m["close"], "%H:%M").time(), local.tzinfo)
+    b = timedelta(minutes=buffer_min)
+    return o + b <= local <= c - b
+
+
+def update_state(pf, prices, fx, now: datetime, cfg: dict) -> float:
+    """Track the equity peak (drawdown brake) and expire old cooldowns. Returns equity."""
+    eq = pf.equity_sek(prices, fx)
+    if not getattr(pf, "peak_equity_sek", None) or eq > pf.peak_equity_sek:
+        pf.peak_equity_sek = eq
+    cd = float(params(cfg).get("cooldown_hours") or 0)
+    pf.recent_exits = {t: ts for t, ts in (getattr(pf, "recent_exits", None) or {}).items()
+                       if _hours_since(ts, now) < max(cd, 0)}
+    return eq
+
+
+def note_exit(pf, ticker: str, now: datetime) -> None:
+    if getattr(pf, "recent_exits", None) is None:
+        pf.recent_exits = {}
+    pf.recent_exits[ticker] = _utc(now).isoformat(timespec="seconds")
+
+
+# ---------------------------------------------------------------------- trading cycle
+
 def run_cycle(pf, ind: pd.DataFrame, scores: pd.DataFrame, fx: dict, open_mkts: set[str],
               cfg: dict, now: datetime) -> list[dict]:
-    """Exits (stops, score flip) then entries. Returns executed trade dicts."""
-    s = cfg["strategy"]
+    """Exits (stops, score flip, max hold) then entries. Returns executed trade dicts."""
+    s = params(cfg)
     prices = ind["price"] if ind is not None and "price" in ind else pd.Series(dtype=float)
+    atrs = ind["atr_pct"] if ind is not None and "atr_pct" in ind else pd.Series(dtype=float)
     score_s = scores["score"] if scores is not None and "score" in scores else pd.Series(dtype=float)
+    core_s = scores["core"] if scores is not None and "core" in scores else score_s
     trades: list[dict] = []
     exited: set[str] = set()
 
@@ -179,10 +361,15 @@ def run_cycle(pf, ind: pd.DataFrame, scores: pd.DataFrame, fx: dict, open_mkts: 
         v = _f(prices.get(t)) if t in prices else math.nan
         return v if v > 0 else math.nan
 
+    def atr(t):
+        v = _f(atrs.get(t)) if t in atrs else math.nan
+        return v if v > 0 else math.nan
+
     def fx_ok(cur):
         return cur == "SEK" or (_f((fx or {}).get(cur)) > 0)
 
     pf.update_marks(prices)
+    equity = update_state(pf, prices, fx, now, cfg)
 
     # ---- exits
     for t in sorted(pf.positions):
@@ -193,11 +380,14 @@ def run_cycle(pf, ind: pd.DataFrame, scores: pd.DataFrame, fx: dict, open_mkts: 
         if math.isnan(p):
             continue
         sc = _f(score_s.get(t)) if t in score_s else math.nan
-        why = _exit_reason(pos, p, sc, _hours_since(pos.get("entry_time"), now), s)
+        why = _exit_reason(pos, p, sc, _hours_since(pos.get("entry_time"), now), s, atr(t), t)
         if why:
             side = "SELL" if pos["qty"] > 0 else "COVER"
             trades.append(pf.trade(side, t, abs(pos["qty"]), p, fx, now, why))
             exited.add(t)
+            note_exit(pf, t, now)
+    for t, pos in pf.positions.items():  # visible stop for the dashboard
+        pos["stop_price"] = round(stop_level(pos, s, atr(t))[0], 6)
 
     # ---- entries
     equity = pf.equity_sek(prices, fx)
@@ -208,38 +398,87 @@ def run_cycle(pf, ind: pd.DataFrame, scores: pd.DataFrame, fx: dict, open_mkts: 
     max_gross = equity * s["max_gross_exposure_pct"] / 100
     reasons = scores["reason"] if "reason" in scores else pd.Series(dtype=str)
 
+    breadth = market_breadth(ind)
+    weak = s.get("regime_breadth") is not None and not math.isnan(breadth) and breadth < s["regime_breadth"]
+    peak = getattr(pf, "peak_equity_sek", None) or equity
+    dd = equity / peak - 1 if peak > 0 else 0.0
+    dd_scale = s["drawdown_scale"] if s.get("drawdown_brake_pct") and dd <= -s["drawdown_brake_pct"] / 100 else 1.0
+    group_cnt: dict[str, int] = {}
+    group_dir: dict[str, int] = {}
+    for t, pos in pf.positions.items():
+        g = GROUP_OF.get(t)
+        if g:
+            group_cnt[g] = group_cnt.get(g, 0) + 1
+            group_dir[g] = _direction(t, 1 if pos["qty"] > 0 else -1)
+    cooldown = getattr(pf, "recent_exits", None) or {}
+    n_new = 0
+
     cands = score_s.dropna()
     cands = cands.reindex(cands.abs().sort_values(ascending=False, kind="mergesort").index)
     for t, sc in cands.items():
         if len(pf.positions) >= s["max_positions"]:
             break
+        if s.get("max_entries_per_cycle") and n_new >= s["max_entries_per_cycle"]:
+            break
         inst = INSTRUMENTS.get(t)
         if inst is None or t in pf.positions or t in exited or inst["market"] not in open_mkts:
             continue
-        if sc >= s["entry_score"]:
+        if t in cooldown and s.get("cooldown_hours"):
+            continue
+        if s.get("allowed_types") and inst["type"] not in s["allowed_types"]:
+            continue
+        core = _f(core_s.get(t)) if t in core_s else sc
+        if sc >= s["entry_score"] and core >= s["core_min"]:
             side = "BUY"
-        elif sc <= s["short_entry_score"] and s.get("allow_short", False) and inst["type"] != "lev_etf":
+        elif (sc <= s["short_entry_score"] and core <= -s["core_min"] and s.get("allow_short", False)
+              and inst["type"] != "lev_etf" and _short_ok(inst["type"], s.get("short_stocks"), weak)
+              and (inst["market"] != "CMD" or s.get("short_commodities", True))):
             side = "SHORT"
         else:
+            continue
+        direction = _direction(t, 1 if side == "BUY" else -1)
+        if weak and side == "BUY" and inst["type"] == "lev_etf" and direction > 0:
+            continue  # no leveraged longs in a weak market
+        g = GROUP_OF.get(t)
+        if g and s.get("max_per_group"):
+            if group_cnt.get(g, 0) >= s["max_per_group"] or group_dir.get(g, direction) != direction:
+                continue
+        if not _session_ok(inst["market"], now, s.get("entry_buffer_min") or 0):
             continue
         p = px(t)
         if math.isnan(p) or not fx_ok(inst["currency"]):
             continue
         rate = 1.0 if inst["currency"] == "SEK" else float(fx[inst["currency"]])
         unit = p * (1 + slip if side == "BUY" else 1 - slip) * rate
-        pct = s["lev_etf_size_pct"] if inst["type"] == "lev_etf" else s["position_size_pct"]
+        cap_pct = s["lev_etf_size_pct"] if inst["type"] == "lev_etf" else (s.get("max_position_pct") or s["position_size_pct"])
+        a = atr(t)
+        if s.get("risk_per_position_pct") and s.get("stop_atr") and not math.isnan(a):
+            pct = min(cap_pct, s["risk_per_position_pct"] / (s["stop_atr"] * a))
+        else:
+            pct = s["lev_etf_size_pct"] if inst["type"] == "lev_etf" else s["position_size_pct"]
+        if weak and direction > 0:
+            pct *= s.get("regime_long_scale", 1.0)
+        pct *= dd_scale
         budget = equity * pct / 100
         budget = min(budget, max_gross - pf.gross_exposure_sek(prices, fx))
         if side == "BUY":
             # keep room for fees (courtage + fx fee, generous bound)
             fee_pct = (costs["foreign_courtage_pct"] + costs["fx_fee_pct"]) / 100
             budget = min(budget, (pf.cash_sek - costs["courtage_min_sek"]) / (1 + fee_pct))
-        if budget <= 0:
-            continue
+        if budget <= 0 or budget < equity * 0.01:
+            continue  # skip dust positions
         # CFDs (FX/commodities) can be traded in fractional units; stocks in whole shares
         qty = round(budget / unit, 4) if inst["type"] == "cfd" else int(budget // unit)
         if qty <= 0 or (inst["type"] != "cfd" and qty < 1):
             continue
         reason = str(reasons.get(t, "")) if t in reasons else ""
         trades.append(pf.trade(side, t, qty, p, fx, now, reason))
+        n_new += 1
+        pos = pf.positions[t]
+        if not math.isnan(a):
+            pos["entry_atr_pct"] = round(a, 6)
+        pos["stop_price"] = round(stop_level(pos, s, a)[0], 6)
+        if g:
+            group_cnt[g] = group_cnt.get(g, 0) + 1
+            group_dir[g] = direction
     return trades

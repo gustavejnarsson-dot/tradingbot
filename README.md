@@ -10,12 +10,17 @@ både långt och kort). Allt körs gratis i molnet:
 | Nyhetsanalys (`NEWS_ROUTINE.md`) | Schemalagd Claude Code-uppgift (din prenumeration) | några gånger per dag |
 | Översikt (`docs/`) | GitHub Pages | uppdateras efter varje körning |
 
-## Strategi (aggressiv)
-Varje instrument får ett betyg −1…+1 av trend (glidande medelvärden), momentum (5/20/60 dagar, volym),
-nyheter (Claudes bedömning) och makroläget. Över +0,55 → köp, under −0,55 → blanka. Max 6 innehav,
-20 % av kapitalet per position (10 % för hävstångs-ETF), upp till 150 % brutto­exponering.
-Stop loss 7 %, trailing stop 10 %. Courtage, valutaväxling, slippage och låneavgift för blankning räknas in.
-Allt ställs in i `config.json`.
+## Strategi (trendföljande, aggressiv men riskstyrd)
+- **Betyg per instrument:** prisbaserad kärna (trend mot 20/50/200-dagars snitt + långsiktig trend och avstånd till årshögsta)
+  plus en lutning från nyheter (Claudes analys, 20 %) och makroläget (5 %). Köp vid betyg ≥ 0,4 om priskärnan ≥ 0,3.
+- **Storlek efter risk:** 3 % av kapitalet riskeras per position (stop på 4,5 × ATR), max 20 % per position, max 8 innehav,
+  upp till 150 % bruttoexponering.
+- **Stopp:** ATR-baserad stop loss och trailing stop.
+- **Blankning:** bara valutapar och inversa ETF:er (blankning av enskilda aktier och råvaror förlorade i testerna).
+- **Skydd:** halverade köp när färre än 40 % av aktierna är över sitt 200-dagars snitt, max 2 innehav per korrelerad grupp
+  (t.ex. halvledare), 72 h karens efter försäljning, inga köp första/sista 30 min av en börsdag.
+- Courtage, valutaväxling, spread, slippage och låneavgift räknas in. Allt ställs in i `config.json`.
+- Historiskt test och resultat: se [BACKTEST.md](BACKTEST.md) (`python -m bot.backtest`).
 
 ## Kommandon
 ```bash
@@ -23,6 +28,8 @@ python -m bot.run --force      # en körning nu (handlar bara på öppna marknad
 python -m bot.news pending     # visa nyheter som väntar på analys
 python -m bot.export           # bygg om docs/data/dashboard.json
 python -m pytest -q            # tester
+python -m bot.backtest         # historiskt test (utan nyheter)
+python -m bot.health summary   # driftstatus
 ```
 
 ## Filer

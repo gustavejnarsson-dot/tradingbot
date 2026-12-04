@@ -37,6 +37,8 @@
       <div class="markets" id="markets" aria-label="Börser"></div>
     </section>
 
+    <section class="health" id="health" aria-label="Botens status"></section>
+
     <div class="period-row">
       <div class="segmented" role="tablist" aria-label="Period" id="periods">
         <button role="tab" data-p="today">Idag</button>
@@ -47,7 +49,7 @@
       <div class="period-note" id="period-note"></div>
     </div>
 
-    <section class="tiles" id="tiles" aria-label="Nyckeltal"></section>
+    <section class="tiles" id="tiles" aria-label="Översikt för perioden"></section>
 
     <section class="card" aria-labelledby="h-equity">
       <div class="card-head">
@@ -58,6 +60,12 @@
         <ul class="legend" id="equity-legend"></ul>
       </div>
       <div class="chart-box tall" id="equity-box"><canvas id="equity-chart" aria-label="Portföljens utveckling jämfört med index"></canvas></div>
+      <ul class="legend marker-legend" id="marker-legend" aria-label="Markeringar"></ul>
+      <div class="dd-head" id="dd-head" hidden>
+        <span>Drawdown <span class="muted wide-only">· fall från högsta värdet</span></span>
+        <b class="tabular" id="dd-now"></b>
+      </div>
+      <div class="chart-box dd" id="dd-box" hidden><canvas aria-label="Drawdown: portföljens fall från sitt högsta värde"></canvas></div>
     </section>
 
     <div class="grid-2">
@@ -92,6 +100,28 @@
       <div id="positions"></div>
     </section>
 
+    <section class="card" aria-labelledby="h-closed">
+      <div class="card-head">
+        <div>
+          <h2 id="h-closed">Stängda affärer</h2>
+          <p class="sub" id="closed-sub">Resultat per avslutad affär, inklusive avgifter</p>
+        </div>
+        <ul class="legend" id="closed-kinds"></ul>
+      </div>
+      <div id="closed"></div>
+      <button class="more" id="closed-more" hidden>Visa fler</button>
+    </section>
+
+    <section class="card" aria-labelledby="h-stats">
+      <div class="card-head">
+        <div>
+          <h2 id="h-stats">Nyckeltal</h2>
+          <p class="sub" id="stats-sub">Sedan start · Sharpe och Sortino är årstakt från dagliga avkastningar</p>
+        </div>
+      </div>
+      <div id="stats"></div>
+    </section>
+
     <div class="grid-2 align-start">
       <section class="card" aria-labelledby="h-trades">
         <div class="card-head">
@@ -116,6 +146,19 @@
         <button class="more" id="news-more" hidden>Visa fler</button>
       </section>
     </div>
+
+    <section class="card" aria-labelledby="h-bt" id="bt-card" hidden>
+      <div class="card-head">
+        <div>
+          <h2 id="h-bt">Historiskt test <span class="pill neu" style="vertical-align:2px;margin-left:4px">Simulering</span></h2>
+          <p class="sub" id="bt-sub"></p>
+        </div>
+        <ul class="legend" id="bt-legend"></ul>
+      </div>
+      <div class="chart-box tall" id="bt-box"><canvas aria-label="Historiskt test: strategin jämfört med index"></canvas></div>
+      <p class="bt-note" id="bt-note"></p>
+      <div id="bt-stats"></div>
+    </section>
 
     <section class="card" aria-labelledby="h-sig">
       <div class="card-head">

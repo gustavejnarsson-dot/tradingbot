@@ -250,8 +250,9 @@ def test_score_instruments():
     }, index=["NVDA", "TSLA", "AAPL", "AMD", "MSFT"])
     news = {"signals": {"NVDA": {"score": 0.8, "confidence": 0.9, "summary": ""}},
             "macro": {"score": 0.5, "summary": ""}}
-    sc = strategy.score_instruments(ind, news)
-    assert list(sc.columns) == ["score", "trend", "momentum", "news", "macro", "reason"]
+    cfg = make_cfg(rsi_dampen=True)
+    sc = strategy.score_instruments(ind, news, cfg)
+    assert list(sc.columns) == ["score", "trend", "momentum", "news", "macro", "reason", "core"]
     for c in ["score", "trend", "momentum", "news", "macro"]:
         assert sc[c].between(-1, 1).all()
     assert sc.loc["NVDA", "score"] > 0.55
@@ -262,7 +263,7 @@ def test_score_instruments():
     assert "nyheter" in sc.loc["NVDA", "reason"]
     assert sc.loc["MSFT", "trend"] == 0  # NaN-safe
     # inverse ETF gets flipped macro
-    sq = strategy.score_instruments(ind_for({"SQQQ": 10.0}), news)
+    sq = strategy.score_instruments(ind_for({"SQQQ": 10.0}), news, cfg)
     assert sq.loc["SQQQ", "macro"] == -0.5
     # deterministic
-    pd.testing.assert_frame_equal(sc, strategy.score_instruments(ind, news))
+    pd.testing.assert_frame_equal(sc, strategy.score_instruments(ind, news, cfg))

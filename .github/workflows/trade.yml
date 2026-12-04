@@ -2,8 +2,11 @@ name: Trading cycle
 
 on:
   schedule:
-    # every 30 min, weekdays 07:00–21:30 UTC (covers Nordic, European and US hours)
-    - cron: "5,35 7-21 * * 1-5"
+    # Every 15 min on weekdays 07:00–21:50 UTC. GitHub delays scheduled runs and drops some
+    # under load; the "due" gate below skips a tick if a cycle succeeded < 25 min ago, so the
+    # cadence stays ~30 min while a dropped or failed tick is made up 15 min later.
+    # (The watchdog workflow also dispatches a run if cycles stop for > 1 h.)
+    - cron: "5,20,35,50 7-21 * * 1-5"
   workflow_dispatch:
     inputs:
       force:
@@ -13,38 +16,86 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
+# One cycle at a time; never cancel a running cycle (it may be mid-commit).
 concurrency:
   group: trading
   cancel-in-progress: false
 
+env:
+  ALERT_TITLE: "Tradingboten: körning misslyckades"
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+
 jobs:
   trade:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Latest main, not the SHA the run was queued for: a run that waited in the
+          # concurrency queue must start from the state the previous cycle pushed.
+          ref: main
+
+      - name: Skip if a cycle just ran
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            python3 -m bot.health due 25 | tee -a "$GITHUB_OUTPUT"
+          else
+            echo "due=true" | tee -a "$GITHUB_OUTPUT"
+          fi
 
       - uses: actions/setup-python@v5
+        if: steps.gate.outputs.due == 'true'
         with:
           python-version: "3.12"
           cache: pip
 
-      - run: pip install -r requirements.txt
+      - name: Install dependencies
+        if: steps.gate.outputs.due == 'true'
+        timeout-minutes: 8
+        run: pip install --retries 5 --timeout 30 -r requirements.txt
 
       - name: Run trading cycle
+        id: cycle
+        if: steps.gate.outputs.due == 'true'
+        timeout-minutes: 15
         run: python -m bot.run ${{ inputs.force && '--force' || '' }}
 
+      - name: Trim bot.log
+        if: always() && steps.gate.outputs.due == 'true'
+        run: python3 -m bot.health trim-log 2000
+
       - name: Commit state and dashboard
-        if: always()
+        id: commit
+        if: always() && steps.gate.outputs.due == 'true'
+        timeout-minutes: 5
+        run: bash scripts/commit_push.sh "Trading cycle $(date -u +'%Y-%m-%d %H:%M') UTC"
+
+      - name: Open or update alert issue
+        if: failure() && steps.gate.outputs.due == 'true'
         run: |
-          git config user.name "trading-bot"
-          git config user.email "trading-bot@users.noreply.github.com"
-          git add data docs/data
-          if git diff --cached --quiet; then
-            echo "No changes"
-          else
-            git commit -m "Trading cycle $(date -u +'%Y-%m-%d %H:%M') UTC"
-            git pull --rebase
-            git push
-          fi
+          {
+            echo "Körning [#${{ github.run_number }}](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}) misslyckades $(date -u +'%Y-%m-%d %H:%M') UTC."
+            echo
+            echo "- Handelscykel: \`${{ steps.cycle.outcome }}\`"
+            echo "- Commit/push: \`${{ steps.commit.outcome }}\`"
+            echo
+            echo "Senaste raderna i \`data/bot.log\`:"
+            echo
+            echo '```'
+            tail -n 60 data/bot.log 2>/dev/null || echo "(ingen logg)"
+            echo '```'
+            echo
+            echo "_Ärendet stängs automatiskt när nästa körning lyckas._"
+          } > "$RUNNER_TEMP/alert.md"
+          bash scripts/gh_issue.sh open "$ALERT_TITLE" "$RUNNER_TEMP/alert.md"
+
+      - name: Close alert issue
+        if: success() && steps.gate.outputs.due == 'true'
+        run: |
+          bash scripts/gh_issue.sh close "$ALERT_TITLE" \
+            "Löst: körning [#${{ github.run_number }}](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}) lyckades $(date -u +'%Y-%m-%d %H:%M') UTC."
