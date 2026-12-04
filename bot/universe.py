@@ -12,10 +12,14 @@ MARKETS = {
     "FR": {"name": "Paris", "tz": "Europe/Paris", "open": "09:05", "close": "17:25", "currency": "EUR"},
     "NL": {"name": "Amsterdam", "tz": "Europe/Amsterdam", "open": "09:05", "close": "17:25", "currency": "EUR"},
     "US": {"name": "New York", "tz": "America/New_York", "open": "09:35", "close": "15:55", "currency": "USD"},
+    # FX and commodity futures trade nearly around the clock on weekdays (traded as CFDs)
+    "FX": {"name": "Valuta", "tz": "UTC", "open": "00:05", "close": "21:55", "currency": "USD"},
+    "CMD": {"name": "Råvaror", "tz": "UTC", "open": "00:05", "close": "21:55", "currency": "USD"},
 }
 
 REGIONS = {"SE": "Norden", "NO": "Norden", "DK": "Norden", "FI": "Norden",
-           "DE": "Europa", "FR": "Europa", "NL": "Europa", "US": "USA"}
+           "DE": "Europa", "FR": "Europa", "NL": "Europa", "US": "USA",
+           "FX": "Valuta", "CMD": "Råvaror"}
 
 BENCHMARKS = {
     "OMXS30": "^OMX",
@@ -25,7 +29,7 @@ BENCHMARKS = {
 
 FX_TICKERS = {"USD": "USDSEK=X", "EUR": "EURSEK=X", "NOK": "NOKSEK=X", "DKK": "DKKSEK=X"}
 
-# (ticker, name, market, type)   type: "stock" | "lev_etf"
+# (ticker, name, market, type[, currency])   type: "stock" | "lev_etf" | "cfd"
 _RAW = [
     # Sverige
     ("ABB.ST", "ABB", "SE", "stock"), ("ADDT-B.ST", "Addtech", "SE", "stock"),
@@ -74,12 +78,21 @@ _RAW = [
     ("TQQQ", "Nasdaq 100 3x", "US", "lev_etf"), ("SQQQ", "Nasdaq 100 -3x", "US", "lev_etf"),
     ("SOXL", "Halvledare 3x", "US", "lev_etf"), ("SOXS", "Halvledare -3x", "US", "lev_etf"),
     ("UPRO", "S&P 500 3x", "US", "lev_etf"), ("SPXU", "S&P 500 -3x", "US", "lev_etf"),
+    # Valuta (pris i quote-valutan, 1 st = 1 enhet basvaluta)
+    ("EURUSD=X", "EUR/USD", "FX", "cfd"), ("GBPUSD=X", "GBP/USD", "FX", "cfd"),
+    ("AUDUSD=X", "AUD/USD", "FX", "cfd"),
+    ("USDSEK=X", "USD/SEK", "FX", "cfd", "SEK"), ("EURSEK=X", "EUR/SEK", "FX", "cfd", "SEK"),
+    # Råvaror (terminer, USD per enhet)
+    ("GC=F", "Guld", "CMD", "cfd"), ("SI=F", "Silver", "CMD", "cfd"),
+    ("PL=F", "Platina", "CMD", "cfd"), ("HG=F", "Koppar", "CMD", "cfd"),
+    ("CL=F", "Råolja WTI", "CMD", "cfd"), ("BZ=F", "Råolja Brent", "CMD", "cfd"),
+    ("NG=F", "Naturgas", "CMD", "cfd"),
 ]
 
 INSTRUMENTS = {
     t: {"ticker": t, "name": n, "market": m, "type": typ,
-        "currency": MARKETS[m]["currency"], "region": REGIONS[m]}
-    for t, n, m, typ in _RAW
+        "currency": rest[0] if rest else MARKETS[m]["currency"], "region": REGIONS[m]}
+    for t, n, m, typ, *rest in _RAW
 }
 
 

@@ -317,7 +317,7 @@ def build(now: datetime | None = None, data_dir: Path = DATA_DIR,
     reg: dict[str, float] = {}
     for p in positions:
         reg[p["region"]] = reg.get(p["region"], 0) + abs(p["value_sek"] or 0)
-    order = ["Norden", "Europa", "USA"]
+    order = ["Norden", "Europa", "USA", "Valuta", "Råvaror"]
     region_alloc = [{"name": k, "value_sek": _r(v), "pct": _r(v / equity * 100 if equity else 0)}
                     for k, v in sorted(reg.items(), key=lambda kv: (order.index(kv[0]) if kv[0] in order else 9))]
     side_alloc = [{"name": "Lång", "value_sek": _r(long_sek), "pct": _r(long_sek / equity * 100 if equity else 0)},

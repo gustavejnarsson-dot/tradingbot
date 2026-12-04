@@ -93,6 +93,8 @@ def score_instruments(ind: pd.DataFrame, news: dict) -> pd.DataFrame:
         ns = _f(sig.get("score")) * _f(sig.get("confidence", 1.0))
         ns = 0.0 if math.isnan(ns) else float(np.clip(ns, -1, 1))
         mc = -macro if t in INVERSE else macro
+        if INSTRUMENTS.get(t, {}).get("type") == "cfd":
+            mc = 0.0  # risk-on/off has no fixed sign for FX pairs and commodities (gold is a haven)
         comp = {"trend": trend[t], "momentum": float(mom[t]), "news": ns, "macro": mc}
         score = sum(weights.get(k, 0) * v for k, v in comp.items())
         if not sig:  # no news on this ticker: don't let the missing component drag the score to 0
@@ -232,8 +234,11 @@ def run_cycle(pf, ind: pd.DataFrame, scores: pd.DataFrame, fx: dict, open_mkts: 
             # keep room for fees (courtage + fx fee, generous bound)
             fee_pct = (costs["foreign_courtage_pct"] + costs["fx_fee_pct"]) / 100
             budget = min(budget, (pf.cash_sek - costs["courtage_min_sek"]) / (1 + fee_pct))
-        qty = int(budget // unit) if budget > 0 else 0
-        if qty < 1:
+        if budget <= 0:
+            continue
+        # CFDs (FX/commodities) can be traded in fractional units; stocks in whole shares
+        qty = round(budget / unit, 4) if inst["type"] == "cfd" else int(budget // unit)
+        if qty <= 0 or (inst["type"] != "cfd" and qty < 1):
             continue
         reason = str(reasons.get(t, "")) if t in reasons else ""
         trades.append(pf.trade(side, t, qty, p, fx, now, reason))

@@ -18,6 +18,7 @@ from bot import config as _config
 from bot.universe import INSTRUMENTS
 
 NORDIC = {"SE", "NO", "DK", "FI"}
+CFD_MARKETS = {"FX", "CMD"}
 TRADE_COLUMNS = ["time", "side", "ticker", "name", "market", "qty", "price", "currency",
                  "fx", "value_sek", "fee_sek", "pnl_sek", "reason"]
 
@@ -132,6 +133,8 @@ class Portfolio:
     # ------------------------------------------------------------------ costs
     def fee_sek(self, market: str, currency: str, value_sek: float) -> float:
         c = self.cfg["costs"]
+        if market in CFD_MARKETS:  # FX and commodities trade as CFDs: spread only, no courtage
+            return abs(value_sek) * c.get("cfd_spread_pct", 0.05) / 100
         pct = c["nordic_courtage_pct"] if market in NORDIC else c["foreign_courtage_pct"]
         fee = max(float(c["courtage_min_sek"]), abs(value_sek) * pct / 100)
         if currency != "SEK":
@@ -151,7 +154,9 @@ class Portfolio:
         (fully or partly) an existing long/short. Returns the trade dict.
         """
         side = side.upper()
-        qty = int(qty)
+        qty = round(float(qty), 4)  # fractional units allowed for FX/commodity CFDs
+        if qty == int(qty):
+            qty = int(qty)
         if qty <= 0:
             raise ValueError("qty måste vara > 0")
         if not _valid(price):

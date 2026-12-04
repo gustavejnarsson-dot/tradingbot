@@ -8,7 +8,7 @@
   const PERIOD_KEYS = ["today", "week", "month", "total"];
   const PERIOD_TEXT = { today: "idag", week: "denna vecka", month: "denna månad", total: "totalt" };
   const SERIES_VARS = ["--s1", "--s2", "--s3", "--s4"];
-  const REGION_VARS = { Norden: "--s1", Europa: "--s2", USA: "--s3" };
+  const REGION_VARS = { Norden: "--s1", Europa: "--s2", USA: "--s3", Valuta: "--s4", "Råvaror": "--s5" };
 
   let data = null;
   let period = "total";
@@ -19,6 +19,7 @@
 
   // ------------------------------------------------------------ formatting
   const nf0 = new Intl.NumberFormat("sv-SE", { maximumFractionDigits: 0 });
+  const nfq = new Intl.NumberFormat("sv-SE", { maximumFractionDigits: 2 });
   const nf2 = new Intl.NumberFormat("sv-SE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const nfp = new Intl.NumberFormat("sv-SE", { minimumFractionDigits: 2, maximumFractionDigits: 2, signDisplay: "exceptZero" });
   const nfs0 = new Intl.NumberFormat("sv-SE", { maximumFractionDigits: 0, signDisplay: "exceptZero" });
@@ -425,7 +426,7 @@
           p.type === "lev_etf" ? h("span", { class: "pill lev" }, "Hävstång") : null),
         h("div", { class: "inst-meta" },
           h("span", { class: "pill " + (p.side === "short" ? "short" : "long"), style: "margin-right:6px" }, sideLabel(p.side)),
-          `${p.ticker} · ${Math.abs(p.qty)} st · ${when(p.entry_time)}`),
+          `${p.ticker} · ${nfq.format(Math.abs(p.qty))} st · ${when(p.entry_time)}`),
         p.reason ? h("div", { class: "reason" }, p.reason) : null),
       h("td", { class: "c-px num r" }, h("div", null, price(p.last_price, p.currency)),
         h("div", { class: "inst-meta" }, "in ", price(p.entry_price, ""))),
@@ -468,7 +469,7 @@
             ? h("span", { class: "feed-right " + cls(t.pnl_sek) }, krS(t.pnl_sek))
             : h("span", { class: "feed-right muted", style: "font-weight:500" }, kr(t.value_sek))),
         h("div", { class: "feed-meta" },
-          `${when(t.time)} · ${nf0.format(Math.abs(t.qty || 0))} st à ${price(t.price, t.currency)}` +
+          `${when(t.time)} · ${nfq.format(Math.abs(t.qty || 0))} st à ${price(t.price, t.currency)}` +
           (t.pnl_sek != null ? ` · ${kr(t.value_sek)}` : "") + ` · avgift ${nf2.format(t.fee_sek || 0)}${NBSP}kr`),
         t.reason ? h("div", { class: "feed-text" }, t.reason) : null);
     }));

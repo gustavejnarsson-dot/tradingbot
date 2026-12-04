@@ -1,6 +1,7 @@
 # Tradingboten – papperhandel med riktiga kurser
 
-Handlar med fiktiva 100 000 kr på riktiga kurser i Norden, Europa och USA (aktier + hävstångs-ETF:er,
+Handlar med fiktiva 100 000 kr på riktiga kurser i Norden, Europa och USA (aktier, hävstångs-ETF:er,
+valutapar och råvaror som CFD:er,
 både långt och kort). Allt körs gratis i molnet:
 
 | Del | Var | Hur ofta |
