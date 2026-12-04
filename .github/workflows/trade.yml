@@ -13,6 +13,10 @@ on:
         description: "Run even if all markets are closed (no trades)"
         type: boolean
         default: false
+      gated:
+        description: "Skip if a cycle succeeded in the last 25 min (used by backup triggers)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -42,7 +46,7 @@ jobs:
       - name: Skip if a cycle just ran
         id: gate
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ]; then
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.gated }}" = "true" ]; then
             python3 -m bot.health due 25 | tee -a "$GITHUB_OUTPUT"
           else
             echo "due=true" | tee -a "$GITHUB_OUTPUT"
