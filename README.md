@@ -13,7 +13,7 @@ både långt och kort). Allt körs gratis i molnet:
 ## Strategi (trendföljande, aggressiv men riskstyrd)
 - **Betyg per instrument:** prisbaserad kärna (trend mot 20/50/200-dagars snitt + långsiktig trend och avstånd till årshögsta)
   plus en lutning från nyheter (Claudes analys, 20 %) och makroläget (5 %). Köp vid betyg ≥ 0,4 om priskärnan ≥ 0,3.
-- **Storlek efter risk:** 3 % av kapitalet riskeras per position (stop på 4,5 × ATR), max 20 % per position, max 8 innehav,
+- **Storlek efter risk (high risk, high reward):** 4,5 % av kapitalet riskeras per position (stop på 4,5 × ATR), max 30 % per position, max 6 innehav,
   upp till 150 % bruttoexponering.
 - **Stopp:** ATR-baserad stop loss och trailing stop.
 - **Blankning:** bara valutapar och inversa ETF:er (blankning av enskilda aktier och råvaror förlorade i testerna).
