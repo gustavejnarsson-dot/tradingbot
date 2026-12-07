@@ -1,8 +1,8 @@
 {
- "time": "2026-12-07T16:59:13+00:00",
- "equity_sek": 98465.61,
+ "time": "2026-12-07T17:29:19+00:00",
+ "equity_sek": 98445.68,
  "cash_sek": 269.68,
- "long_sek": 98195.93,
+ "long_sek": 98175.99,
  "short_sek": 0.0,
  "positions": [
   {
@@ -15,11 +15,11 @@
    "entry_price": 98.8494,
    "last_price": 99.0,
    "currency": "DKK",
-   "value_sek": 29979.0,
-   "pnl_sek": 35.62,
+   "value_sek": 29971.0,
+   "pnl_sek": 27.62,
    "fee_sek": 119.77,
-   "pnl_pct": 0.12,
-   "weight_pct": 30.45,
+   "pnl_pct": 0.09,
+   "weight_pct": 30.44,
    "entry_time": "2026-12-07T08:50:43+00:00",
    "reason": "Stark upptrend (+0.93), svagt makro (-0.16), positivt momentum (+0.84)"
   },
@@ -51,10 +51,10 @@
    "entry_price": 1102.551,
    "last_price": 1092.5,
    "currency": "EUR",
-   "value_sek": 24517.43,
-   "pnl_sek": -222.63,
+   "value_sek": 24510.02,
+   "pnl_sek": -230.03,
    "fee_sek": 100.85,
-   "pnl_pct": -0.9,
+   "pnl_pct": -0.93,
    "weight_pct": 24.9,
    "entry_time": "2026-12-07T08:50:43+00:00",
    "reason": "Stark upptrend (+0.92), svagt makro (-0.16), positivt momentum (+0.16)"
@@ -69,10 +69,10 @@
    "entry_price": 310.6552,
    "last_price": 307.0,
    "currency": "EUR",
-   "value_sek": 13779.13,
-   "pnl_sek": -148.71,
+   "value_sek": 13774.97,
+   "pnl_sek": -152.88,
    "fee_sek": 73.82,
-   "pnl_pct": -1.07,
+   "pnl_pct": -1.1,
    "weight_pct": 13.99,
    "entry_time": "2026-12-07T09:28:12+00:00",
    "reason": "Stark upptrend (+0.92), svagt makro (-0.16), positivt momentum (+0.90)"
@@ -87,20 +87,20 @@
    "entry_price": 107.1535,
    "last_price": 107.2,
    "currency": "EUR",
-   "value_sek": 1202.87,
-   "pnl_sek": 1.84,
+   "value_sek": 1202.51,
+   "pnl_sek": 1.48,
    "fee_sek": 42.0,
-   "pnl_pct": 0.15,
+   "pnl_pct": 0.12,
    "weight_pct": 1.22,
    "entry_time": "2026-12-07T09:28:12+00:00",
    "reason": "Stark upptrend (+0.92), svagt makro (-0.16), positivt momentum (+0.54)"
   }
  ],
  "fx": {
-  "USD": 10.325949668884277,
-  "EUR": 11.220789909362793,
-  "NOK": 1.043779969215393,
-  "DKK": 1.4990999698638916,
-  "CHF": 12.112930297851562
+  "USD": 10.324250221252441,
+  "EUR": 11.217399597167969,
+  "NOK": 1.0428500175476074,
+  "DKK": 1.4987000226974487,
+  "CHF": 12.107780456542969
  }
 }
