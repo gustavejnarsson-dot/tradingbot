@@ -1,5 +1,5 @@
 {
- "time": "2026-12-07T12:58:38+00:00",
+ "time": "2026-12-07T13:28:37+00:00",
  "open_markets": [
   "BE",
   "CH",
@@ -17,70 +17,37 @@
  ],
  "top": [
   {
-   "ticker": "TQQQ",
-   "name": "Nasdaq 100 3x",
-   "market": "US",
-   "score": -1.0,
-   "trend": -0.985,
-   "momentum": -0.254,
-   "news": -0.103,
-   "macro": -0.181,
-   "reason": "Nedtrend (-0.99), negativa nyheter (-0.10), svagt makro (-0.18)"
-  },
-  {
    "ticker": "SOXL",
    "name": "Halvledare 3x",
    "market": "US",
    "score": -1.0,
    "trend": -1.0,
    "momentum": -0.279,
-   "news": -0.077,
-   "macro": -0.181,
-   "reason": "Nedtrend (-1.00), svagt makro (-0.18)"
+   "news": -0.087,
+   "macro": -0.162,
+   "reason": "Nedtrend (-1.00), svagt makro (-0.16)"
   },
   {
-   "ticker": "COIN",
-   "name": "Coinbase",
+   "ticker": "TQQQ",
+   "name": "Nasdaq 100 3x",
    "market": "US",
    "score": -1.0,
-   "trend": -1.0,
-   "momentum": -0.752,
-   "news": -0.062,
-   "macro": -0.181,
-   "reason": "Nedtrend (-1.00), svagt makro (-0.18)"
-  },
-  {
-   "ticker": "AMAT",
-   "name": "Applied Materials",
-   "market": "US",
-   "score": -1.0,
-   "trend": -0.994,
-   "momentum": -0.232,
-   "news": 0.0,
-   "macro": -0.181,
-   "reason": "Nedtrend (-0.99), svagt makro (-0.18), negativt momentum (-0.23)"
-  },
-  {
-   "ticker": "ARM",
-   "name": "Arm Holdings",
-   "market": "US",
-   "score": -1.0,
-   "trend": -0.998,
-   "momentum": -0.194,
-   "news": -0.083,
-   "macro": -0.181,
-   "reason": "Nedtrend (-1.00), svagt makro (-0.18)"
+   "trend": -0.985,
+   "momentum": -0.254,
+   "news": -0.059,
+   "macro": -0.162,
+   "reason": "Nedtrend (-0.99), svagt makro (-0.16)"
   },
   {
    "ticker": "VOLCAR-B.ST",
    "name": "Volvo Car ser. B",
    "market": "SE",
    "score": -1.0,
-   "trend": -0.995,
-   "momentum": -0.92,
+   "trend": -0.996,
+   "momentum": -0.925,
    "news": 0.0,
-   "macro": -0.181,
-   "reason": "Nedtrend (-0.99), svagt makro (-0.18), negativt momentum (-0.92)"
+   "macro": -0.162,
+   "reason": "Nedtrend (-1.00), svagt makro (-0.16), negativt momentum (-0.92)"
   },
   {
    "ticker": "NVDA",
@@ -89,9 +56,9 @@
    "score": -1.0,
    "trend": -0.998,
    "momentum": -0.393,
-   "news": -0.145,
-   "macro": -0.181,
-   "reason": "Nedtrend (-1.00), negativa nyheter (-0.14), svagt makro (-0.18)"
+   "news": -0.17,
+   "macro": -0.162,
+   "reason": "Nedtrend (-1.00), negativa nyheter (-0.17), svagt makro (-0.16)"
   },
   {
    "ticker": "MSTR",
@@ -100,20 +67,20 @@
    "score": -1.0,
    "trend": -1.0,
    "momentum": -0.746,
-   "news": -0.111,
-   "macro": -0.181,
-   "reason": "Nedtrend (-1.00), negativa nyheter (-0.11), svagt makro (-0.18)"
+   "news": -0.07,
+   "macro": -0.162,
+   "reason": "Nedtrend (-1.00), svagt makro (-0.16)"
   },
   {
-   "ticker": "ORCL",
-   "name": "Oracle",
+   "ticker": "LRCX",
+   "name": "Lam Research",
    "market": "US",
    "score": -1.0,
-   "trend": -0.997,
-   "momentum": -0.432,
-   "news": -0.187,
-   "macro": -0.181,
-   "reason": "Nedtrend (-1.00), negativa nyheter (-0.19), svagt makro (-0.18)"
+   "trend": -0.991,
+   "momentum": -0.228,
+   "news": -0.02,
+   "macro": -0.162,
+   "reason": "Nedtrend (-0.99), svagt makro (-0.16)"
   },
   {
    "ticker": "NOW",
@@ -123,338 +90,371 @@
    "trend": -0.995,
    "momentum": -0.757,
    "news": 0.0,
-   "macro": -0.181,
-   "reason": "Nedtrend (-0.99), svagt makro (-0.18), negativt momentum (-0.76)"
+   "macro": -0.162,
+   "reason": "Nedtrend (-0.99), svagt makro (-0.16), negativt momentum (-0.76)"
+  },
+  {
+   "ticker": "AMAT",
+   "name": "Applied Materials",
+   "market": "US",
+   "score": -1.0,
+   "trend": -0.994,
+   "momentum": -0.232,
+   "news": -0.03,
+   "macro": -0.162,
+   "reason": "Nedtrend (-0.99), svagt makro (-0.16)"
+  },
+  {
+   "ticker": "ORCL",
+   "name": "Oracle",
+   "market": "US",
+   "score": -1.0,
+   "trend": -0.997,
+   "momentum": -0.432,
+   "news": -0.128,
+   "macro": -0.162,
+   "reason": "Nedtrend (-1.00), negativa nyheter (-0.13), svagt makro (-0.16)"
+  },
+  {
+   "ticker": "ARM",
+   "name": "Arm Holdings",
+   "market": "US",
+   "score": -1.0,
+   "trend": -0.998,
+   "momentum": -0.194,
+   "news": -0.055,
+   "macro": -0.162,
+   "reason": "Nedtrend (-1.00), svagt makro (-0.16)"
+  },
+  {
+   "ticker": "COIN",
+   "name": "Coinbase",
+   "market": "US",
+   "score": -1.0,
+   "trend": -1.0,
+   "momentum": -0.752,
+   "news": -0.048,
+   "macro": -0.162,
+   "reason": "Nedtrend (-1.00), svagt makro (-0.16)"
   },
   {
    "ticker": "STLAM.MI",
    "name": "Stellantis",
    "market": "IT",
    "score": -0.999,
-   "trend": -0.99,
+   "trend": -0.991,
    "momentum": -0.663,
    "news": 0.0,
-   "macro": -0.181,
-   "reason": "Nedtrend (-0.99), svagt makro (-0.18), negativt momentum (-0.66)"
-  },
-  {
-   "ticker": "SMCI",
-   "name": "Super Micro",
-   "market": "US",
-   "score": -0.998,
-   "trend": -0.97,
-   "momentum": -0.478,
-   "news": -0.091,
-   "macro": -0.181,
-   "reason": "Nedtrend (-0.97), svagt makro (-0.18)"
-  },
-  {
-   "ticker": "LRCX",
-   "name": "Lam Research",
-   "market": "US",
-   "score": -0.998,
-   "trend": -0.991,
-   "momentum": -0.228,
-   "news": 0.012,
-   "macro": -0.181,
-   "reason": "Nedtrend (-0.99), svagt makro (-0.18)"
+   "macro": -0.162,
+   "reason": "Nedtrend (-0.99), svagt makro (-0.16), negativt momentum (-0.66)"
   },
   {
    "ticker": "ASM.AS",
    "name": "ASM International",
    "market": "NL",
-   "score": -0.994,
-   "trend": -0.985,
-   "momentum": -0.325,
+   "score": -0.995,
+   "trend": -0.987,
+   "momentum": -0.323,
    "news": 0.0,
-   "macro": -0.181,
-   "reason": "Nedtrend (-0.99), svagt makro (-0.18), negativt momentum (-0.32)"
-  },
-  {
-   "ticker": "HOOD",
-   "name": "Robinhood",
-   "market": "US",
-   "score": -0.993,
-   "trend": -0.986,
-   "momentum": -0.644,
-   "news": 0.01,
-   "macro": -0.181,
-   "reason": "Nedtrend (-0.99), svagt makro (-0.18)"
-  },
-  {
-   "ticker": "VWS.CO",
-   "name": "Vestas",
-   "market": "DK",
-   "score": -0.991,
-   "trend": -0.934,
-   "momentum": -0.576,
-   "news": -0.241,
-   "macro": -0.181,
-   "reason": "Nedtrend (-0.93), negativa nyheter (-0.24), svagt makro (-0.18)"
+   "macro": -0.162,
+   "reason": "Nedtrend (-0.99), svagt makro (-0.16), negativt momentum (-0.32)"
   },
   {
    "ticker": "BESI.AS",
    "name": "Besi",
    "market": "NL",
-   "score": -0.989,
-   "trend": -0.98,
+   "score": -0.993,
+   "trend": -0.985,
    "momentum": -0.302,
    "news": 0.0,
-   "macro": -0.181,
-   "reason": "Nedtrend (-0.98), svagt makro (-0.18), negativt momentum (-0.30)"
+   "macro": -0.162,
+   "reason": "Nedtrend (-0.98), svagt makro (-0.16), negativt momentum (-0.30)"
   },
   {
-   "ticker": "VACN.SW",
-   "name": "VAT",
-   "market": "CH",
-   "score": -0.976,
-   "trend": -0.966,
-   "momentum": -0.428,
-   "news": 0.0,
-   "macro": -0.181,
-   "reason": "Nedtrend (-0.97), svagt makro (-0.18), negativt momentum (-0.43)"
-  },
-  {
-   "ticker": "NFLX",
-   "name": "Netflix",
+   "ticker": "SMCI",
+   "name": "Super Micro",
    "market": "US",
-   "score": -0.975,
-   "trend": -0.966,
-   "momentum": -0.726,
-   "news": 0.0,
-   "macro": -0.181,
-   "reason": "Nedtrend (-0.97), svagt makro (-0.18), negativt momentum (-0.73)"
+   "score": -0.992,
+   "trend": -0.97,
+   "momentum": -0.479,
+   "news": -0.07,
+   "macro": -0.162,
+   "reason": "Nedtrend (-0.97), svagt makro (-0.16)"
+  },
+  {
+   "ticker": "HOOD",
+   "name": "Robinhood",
+   "market": "US",
+   "score": -0.992,
+   "trend": -0.986,
+   "momentum": -0.644,
+   "news": 0.01,
+   "macro": -0.162,
+   "reason": "Nedtrend (-0.99), svagt makro (-0.16)"
+  },
+  {
+   "ticker": "VWS.CO",
+   "name": "Vestas",
+   "market": "DK",
+   "score": -0.992,
+   "trend": -0.936,
+   "momentum": -0.573,
+   "news": -0.239,
+   "macro": -0.162,
+   "reason": "Nedtrend (-0.94), negativa nyheter (-0.24), svagt makro (-0.16)"
   },
   {
    "ticker": "IFX.DE",
    "name": "Infineon",
    "market": "DE",
-   "score": -0.971,
-   "trend": -0.956,
-   "momentum": -0.41,
+   "score": -0.98,
+   "trend": -0.966,
+   "momentum": -0.409,
    "news": -0.029,
-   "macro": -0.181,
-   "reason": "Nedtrend (-0.96), svagt makro (-0.18)"
+   "macro": -0.162,
+   "reason": "Nedtrend (-0.97), svagt makro (-0.16)"
+  },
+  {
+   "ticker": "VACN.SW",
+   "name": "VAT",
+   "market": "CH",
+   "score": -0.978,
+   "trend": -0.97,
+   "momentum": -0.427,
+   "news": 0.0,
+   "macro": -0.162,
+   "reason": "Nedtrend (-0.97), svagt makro (-0.16), negativt momentum (-0.43)"
+  },
+  {
+   "ticker": "NFLX",
+   "name": "Netflix",
+   "market": "US",
+   "score": -0.974,
+   "trend": -0.966,
+   "momentum": -0.725,
+   "news": 0.0,
+   "macro": -0.162,
+   "reason": "Nedtrend (-0.97), svagt makro (-0.16), negativt momentum (-0.73)"
   },
   {
    "ticker": "TOM.OL",
    "name": "Tomra",
    "market": "NO",
-   "score": -0.958,
+   "score": -0.957,
    "trend": -0.949,
    "momentum": -0.759,
    "news": 0.0,
-   "macro": -0.181,
-   "reason": "Nedtrend (-0.95), svagt makro (-0.18), negativt momentum (-0.76)"
-  },
-  {
-   "ticker": "INTU",
-   "name": "Intuit",
-   "market": "US",
-   "score": -0.952,
-   "trend": -0.914,
-   "momentum": -0.701,
-   "news": -0.144,
-   "macro": -0.181,
-   "reason": "Nedtrend (-0.91), negativa nyheter (-0.14), svagt makro (-0.18)"
+   "macro": -0.162,
+   "reason": "Nedtrend (-0.95), svagt makro (-0.16), negativt momentum (-0.76)"
   },
   {
    "ticker": "OUT1V.HE",
    "name": "Outokumpu",
    "market": "FI",
-   "score": -0.951,
-   "trend": -0.942,
+   "score": -0.953,
+   "trend": -0.945,
    "momentum": -0.772,
    "news": 0.0,
-   "macro": -0.181,
-   "reason": "Nedtrend (-0.94), svagt makro (-0.18), negativt momentum (-0.77)"
+   "macro": -0.162,
+   "reason": "Nedtrend (-0.95), svagt makro (-0.16), negativt momentum (-0.77)"
+  },
+  {
+   "ticker": "INTU",
+   "name": "Intuit",
+   "market": "US",
+   "score": -0.951,
+   "trend": -0.914,
+   "momentum": -0.7,
+   "news": -0.143,
+   "macro": -0.162,
+   "reason": "Nedtrend (-0.91), negativa nyheter (-0.14), svagt makro (-0.16)"
   },
   {
    "ticker": "PRX.AS",
    "name": "Prosus",
    "market": "NL",
-   "score": -0.948,
+   "score": -0.947,
    "trend": -0.939,
-   "momentum": -0.707,
+   "momentum": -0.706,
    "news": 0.0,
-   "macro": -0.181,
-   "reason": "Nedtrend (-0.94), svagt makro (-0.18), negativt momentum (-0.71)"
+   "macro": -0.162,
+   "reason": "Nedtrend (-0.94), svagt makro (-0.16), negativt momentum (-0.71)"
   },
   {
    "ticker": "NESTE.HE",
    "name": "Neste",
    "market": "FI",
    "score": -0.947,
-   "trend": -0.938,
+   "trend": -0.939,
    "momentum": -0.827,
    "news": 0.0,
-   "macro": -0.181,
-   "reason": "Nedtrend (-0.94), svagt makro (-0.18), negativt momentum (-0.83)"
+   "macro": -0.162,
+   "reason": "Nedtrend (-0.94), svagt makro (-0.16), negativt momentum (-0.83)"
   },
   {
    "ticker": "CBK.DE",
    "name": "Commerzbank",
    "market": "DE",
-   "score": -0.938,
-   "trend": -0.929,
-   "momentum": -0.951,
+   "score": -0.939,
+   "trend": -0.931,
+   "momentum": -0.95,
    "news": 0.0,
-   "macro": -0.181,
-   "reason": "Nedtrend (-0.93), svagt makro (-0.18), negativt momentum (-0.95)"
-  },
-  {
-   "ticker": "KER.PA",
-   "name": "Kering",
-   "market": "FR",
-   "score": -0.936,
-   "trend": -0.927,
-   "momentum": -0.847,
-   "news": 0.0,
-   "macro": -0.181,
-   "reason": "Nedtrend (-0.93), svagt makro (-0.18), negativt momentum (-0.85)"
+   "macro": -0.162,
+   "reason": "Nedtrend (-0.93), svagt makro (-0.16), negativt momentum (-0.95)"
   },
   {
    "ticker": "MONC.MI",
    "name": "Moncler",
    "market": "IT",
-   "score": -0.936,
-   "trend": -0.927,
+   "score": -0.934,
+   "trend": -0.926,
    "momentum": -0.767,
    "news": 0.0,
-   "macro": -0.181,
-   "reason": "Nedtrend (-0.93), svagt makro (-0.18), negativt momentum (-0.77)"
+   "macro": -0.162,
+   "reason": "Nedtrend (-0.93), svagt makro (-0.16), negativt momentum (-0.77)"
   },
   {
-   "ticker": "PL=F",
-   "name": "Platina",
-   "market": "CMD",
-   "score": -0.931,
-   "trend": -0.931,
-   "momentum": -0.813,
+   "ticker": "KER.PA",
+   "name": "Kering",
+   "market": "FR",
+   "score": -0.933,
+   "trend": -0.925,
+   "momentum": -0.847,
    "news": 0.0,
-   "macro": 0.0,
-   "reason": "Nedtrend (-0.93), negativt momentum (-0.81)"
+   "macro": -0.162,
+   "reason": "Nedtrend (-0.92), svagt makro (-0.16), negativt momentum (-0.85)"
   },
   {
    "ticker": "AMBU-B.CO",
    "name": "Ambu",
    "market": "DK",
-   "score": 0.929,
+   "score": 0.93,
    "trend": 0.938,
    "momentum": 0.842,
    "news": 0.0,
-   "macro": -0.181,
-   "reason": "Stark upptrend (+0.94), svagt makro (-0.18), positivt momentum (+0.84)"
-  },
-  {
-   "ticker": "ON",
-   "name": "ON Semiconductor",
-   "market": "US",
-   "score": -0.922,
-   "trend": -0.913,
-   "momentum": 0.033,
-   "news": 0.0,
-   "macro": -0.181,
-   "reason": "Nedtrend (-0.91), svagt makro (-0.18)"
-  },
-  {
-   "ticker": "REGN",
-   "name": "Regeneron Pharmaceuticals",
-   "market": "US",
-   "score": 0.921,
-   "trend": 0.93,
-   "momentum": 0.823,
-   "news": 0.0,
-   "macro": -0.181,
-   "reason": "Stark upptrend (+0.93), svagt makro (-0.18), positivt momentum (+0.82)"
-  },
-  {
-   "ticker": "ARGX.BR",
-   "name": "Argenx",
-   "market": "BE",
-   "score": 0.912,
-   "trend": 0.921,
-   "momentum": 0.158,
-   "news": 0.0,
-   "macro": -0.181,
-   "reason": "Stark upptrend (+0.92), svagt makro (-0.18), positivt momentum (+0.16)"
-  },
-  {
-   "ticker": "SI=F",
-   "name": "Silver",
-   "market": "CMD",
-   "score": -0.912,
-   "trend": -0.912,
-   "momentum": -0.728,
-   "news": 0.0,
-   "macro": 0.0,
-   "reason": "Nedtrend (-0.91), negativt momentum (-0.73)"
-  },
-  {
-   "ticker": "STMMI.MI",
-   "name": "STMicroelectronics",
-   "market": "IT",
-   "score": -0.911,
-   "trend": -0.902,
-   "momentum": -0.147,
-   "news": 0.0,
-   "macro": -0.181,
-   "reason": "Nedtrend (-0.90), svagt makro (-0.18), negativt momentum (-0.15)"
+   "macro": -0.162,
+   "reason": "Stark upptrend (+0.94), svagt makro (-0.16), positivt momentum (+0.84)"
   },
   {
    "ticker": "ASML.AS",
    "name": "ASML",
    "market": "NL",
-   "score": -0.909,
-   "trend": -0.9,
-   "momentum": -0.372,
-   "news": 0.0,
-   "macro": -0.181,
-   "reason": "Nedtrend (-0.90), svagt makro (-0.18)"
+   "score": -0.929,
+   "trend": -0.915,
+   "momentum": -0.371,
+   "news": -0.029,
+   "macro": -0.162,
+   "reason": "Nedtrend (-0.91), svagt makro (-0.16)"
   },
   {
-   "ticker": "UCB.BR",
-   "name": "UCB",
-   "market": "BE",
-   "score": 0.908,
-   "trend": 0.917,
-   "momentum": 0.895,
+   "ticker": "REGN",
+   "name": "Regeneron Pharmaceuticals",
+   "market": "US",
+   "score": 0.922,
+   "trend": 0.93,
+   "momentum": 0.823,
    "news": 0.0,
-   "macro": -0.181,
-   "reason": "Stark upptrend (+0.92), svagt makro (-0.18), positivt momentum (+0.89)"
+   "macro": -0.162,
+   "reason": "Stark upptrend (+0.93), svagt makro (-0.16), positivt momentum (+0.82)"
+  },
+  {
+   "ticker": "PL=F",
+   "name": "Platina",
+   "market": "CMD",
+   "score": -0.921,
+   "trend": -0.921,
+   "momentum": -0.812,
+   "news": 0.0,
+   "macro": 0.0,
+   "reason": "Nedtrend (-0.92), negativt momentum (-0.81)"
+  },
+  {
+   "ticker": "ON",
+   "name": "ON Semiconductor",
+   "market": "US",
+   "score": -0.921,
+   "trend": -0.913,
+   "momentum": 0.033,
+   "news": 0.0,
+   "macro": -0.162,
+   "reason": "Nedtrend (-0.91), svagt makro (-0.16)"
+  },
+  {
+   "ticker": "STMMI.MI",
+   "name": "STMicroelectronics",
+   "market": "IT",
+   "score": -0.921,
+   "trend": -0.912,
+   "momentum": -0.147,
+   "news": 0.0,
+   "macro": -0.162,
+   "reason": "Nedtrend (-0.91), svagt makro (-0.16), negativt momentum (-0.15)"
+  },
+  {
+   "ticker": "ARGX.BR",
+   "name": "Argenx",
+   "market": "BE",
+   "score": 0.917,
+   "trend": 0.913,
+   "momentum": 0.155,
+   "news": 0.06,
+   "macro": -0.162,
+   "reason": "Stark upptrend (+0.91), svagt makro (-0.16)"
   },
   {
    "ticker": "ORNBV.HE",
    "name": "Orion",
    "market": "FI",
-   "score": 0.906,
-   "trend": 0.915,
+   "score": 0.911,
+   "trend": 0.919,
    "momentum": 0.542,
    "news": 0.0,
-   "macro": -0.181,
-   "reason": "Stark upptrend (+0.92), svagt makro (-0.18), positivt momentum (+0.54)"
+   "macro": -0.162,
+   "reason": "Stark upptrend (+0.92), svagt makro (-0.16), positivt momentum (+0.54)"
+  },
+  {
+   "ticker": "CAMX.ST",
+   "name": "Camurus",
+   "market": "SE",
+   "score": 0.906,
+   "trend": 0.914,
+   "momentum": 0.946,
+   "news": 0.0,
+   "macro": -0.162,
+   "reason": "Stark upptrend (+0.91), svagt makro (-0.16), positivt momentum (+0.95)"
   },
   {
    "ticker": "NKT.CO",
    "name": "NKT",
    "market": "DK",
-   "score": -0.901,
-   "trend": -0.892,
-   "momentum": -0.565,
+   "score": -0.904,
+   "trend": -0.895,
+   "momentum": -0.564,
    "news": 0.0,
-   "macro": -0.181,
-   "reason": "Nedtrend (-0.89), svagt makro (-0.18), negativt momentum (-0.56)"
+   "macro": -0.162,
+   "reason": "Nedtrend (-0.90), svagt makro (-0.16), negativt momentum (-0.56)"
   },
   {
    "ticker": "SKA-B.ST",
    "name": "Skanska",
    "market": "SE",
-   "score": 0.9,
-   "trend": 0.909,
+   "score": 0.903,
+   "trend": 0.911,
    "momentum": 0.784,
    "news": 0.0,
-   "macro": -0.181,
-   "reason": "Stark upptrend (+0.91), svagt makro (-0.18), positivt momentum (+0.78)"
+   "macro": -0.162,
+   "reason": "Stark upptrend (+0.91), svagt makro (-0.16), positivt momentum (+0.78)"
+  },
+  {
+   "ticker": "SI=F",
+   "name": "Silver",
+   "market": "CMD",
+   "score": -0.901,
+   "trend": -0.901,
+   "momentum": -0.727,
+   "news": 0.0,
+   "macro": 0.0,
+   "reason": "Nedtrend (-0.90), negativt momentum (-0.73)"
   }
  ]
 }
