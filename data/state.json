@@ -1,9 +1,9 @@
 {
   "started": "2026-12-07T08:50:43+00:00",
   "starting_capital_sek": 100000.0,
-  "cash_sek": 269.6844,
+  "cash_sek": 29795.6917,
   "last_fee_accrual": "2026-12-07",
-  "fees_paid_sek": 380.7518,
+  "fees_paid_sek": 395.5222,
   "borrow_fees_sek": 0.0,
   "peak_equity_sek": 100000.0,
   "recent_exits": {},
@@ -83,6 +83,21 @@
       "last_price": 107.19999694824219,
       "entry_atr_pct": 0.024819,
       "stop_price": 95.671469
+    },
+    "AUDUSD=X": {
+      "qty": -4348.397,
+      "entry_price": 0.6581720167994499,
+      "entry_fx": 10.321749687194824,
+      "currency": "USD",
+      "market": "FX",
+      "entry_time": "2026-12-07T20:59:53+00:00",
+      "peak": 0.6585012674331665,
+      "trough": 0.6585012674331665,
+      "reason": "Nedtrend (-0.40), negativt momentum (-0.93)",
+      "entry_fee_sek": 14.770388828854209,
+      "last_price": 0.6585012674331665,
+      "entry_atr_pct": 0.008805,
+      "stop_price": 0.68425
     }
   }
 }
