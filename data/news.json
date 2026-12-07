@@ -1,22 +1,22 @@
 {
- "last_analysis": "2026-12-07T13:11:22.054607+00:00",
+ "last_analysis": "2026-12-07T16:11:07.089802+00:00",
  "macro": {
-  "score": -0.1626,
-  "summary": "AI-oro, Nvidia-turbulens, kryptoras och Fed-möte i veckan ger lätt risk-off; stark dollar och svag jobbrapport ökar osäkerheten.",
-  "updated": "2026-12-07T13:11:22.054607+00:00"
+  "score": -0.2555,
+  "summary": "Risk-off drivet av AI-oro, Nvidia-filing, kryptoras och väntad Fed-räntehöjning på onsdag.",
+  "updated": "2026-12-07T16:11:07.089802+00:00"
  },
  "signals": {
   "NVDA": {
-   "score": -0.2843,
-   "confidence": 0.6,
-   "summary": "Nvidia pressas av försenad rapport, utredning, hårdare exportkontroller och Citi-sänkning.",
-   "updated": "2026-12-07T13:11:22.054607+00:00"
+   "score": -0.3663,
+   "confidence": 0.7,
+   "summary": "Försenad 10-Q, utredning, Citi-sänkning och AI-oro pressar Nvidia.",
+   "updated": "2026-12-07T16:11:07.089802+00:00"
   },
   "AMD": {
-   "score": -0.482,
-   "confidence": 0.6,
-   "summary": "AMD föll 9 procent på OpenAI-rapporten; kunden är central för AI-chipefterfrågan.",
-   "updated": "2026-12-04T19:11:01.807825+00:00"
+   "score": -0.333,
+   "confidence": 0.5,
+   "summary": "Chipraset fördjupas och AMD kallas överköpt.",
+   "updated": "2026-12-07T16:11:07.089802+00:00"
   },
   "AVGO": {
    "score": -0.1306,
@@ -25,22 +25,22 @@
    "updated": "2026-12-07T13:11:22.054607+00:00"
   },
   "MU": {
-   "score": -0.3462,
-   "confidence": 0.5,
-   "summary": "Bernstein nedgraderar på väntad topp i DRAM-priser.",
-   "updated": "2026-12-07T13:11:22.054607+00:00"
+   "score": -0.3847,
+   "confidence": 0.6,
+   "summary": "Bernsteins nedgradering och AI-oro slår mot Micron före rapport.",
+   "updated": "2026-12-07T16:11:07.089802+00:00"
   },
   "MSFT": {
-   "score": -0.2415,
-   "confidence": 0.5123,
-   "summary": "Microsoft har stor OpenAI-exponering och pressas av AI-oron.",
-   "updated": "2026-12-04T19:11:01.807825+00:00"
+   "score": -0.1339,
+   "confidence": 0.3,
+   "summary": "OpenAI-oro tynger Microsoft men viss återhämtning.",
+   "updated": "2026-12-07T16:11:07.089802+00:00"
   },
   "ASML.AS": {
-   "score": -0.0733,
+   "score": -0.159,
    "confidence": 0.4,
-   "summary": "Risk från amerikanska MATCH-lagförslaget; Nederländerna lobbar.",
-   "updated": "2026-12-07T13:11:22.054607+00:00"
+   "summary": "Amerikansk lag och chipsvaghet är negativt för ASML.",
+   "updated": "2026-12-07T16:11:07.089802+00:00"
   },
   "IFX.DE": {
    "score": -0.2,
@@ -49,10 +49,10 @@
    "updated": "2026-12-04T16:09:07.249316+00:00"
   },
   "SMCI": {
-   "score": -0.1842,
-   "confidence": 0.383,
-   "summary": "Super Micro exponerat av Nvidia-utredning.",
-   "updated": "2026-12-07T13:11:22.054607+00:00"
+   "score": -0.3055,
+   "confidence": 0.5,
+   "summary": "Taiwan-utredning av serverleveranser till Kina och Nvidia-oro.",
+   "updated": "2026-12-07T16:11:07.089802+00:00"
   },
   "ARM": {
    "score": -0.1452,
@@ -61,40 +61,40 @@
    "updated": "2026-12-07T13:11:22.054607+00:00"
   },
   "SOXL": {
-   "score": -0.2178,
-   "confidence": 0.4,
-   "summary": "Halvledare under press av exportkontroller och AI-oro.",
-   "updated": "2026-12-07T13:11:22.054607+00:00"
+   "score": -0.4218,
+   "confidence": 0.5,
+   "summary": "Bred chipförsäljning slår mot 3x halvledar-ETF.",
+   "updated": "2026-12-07T16:11:07.089802+00:00"
   },
   "SOXS": {
-   "score": 0.2178,
-   "confidence": 0.4,
-   "summary": "Inverterad halvledar-ETF gynnas av svaga halvledare.",
-   "updated": "2026-12-07T13:11:22.054607+00:00"
+   "score": 0.4218,
+   "confidence": 0.5,
+   "summary": "Inverterad halvledar-ETF gynnas av chipraset.",
+   "updated": "2026-12-07T16:11:07.089802+00:00"
   },
   "TQQQ": {
-   "score": -0.1961,
-   "confidence": 0.3,
-   "summary": "Nasdaq-terminer svaga på AI-oro.",
-   "updated": "2026-12-07T13:11:22.054607+00:00"
+   "score": -0.3093,
+   "confidence": 0.4,
+   "summary": "Nasdaq svag på AI-oro.",
+   "updated": "2026-12-07T16:11:07.089802+00:00"
   },
   "SQQQ": {
-   "score": 0.1961,
-   "confidence": 0.3,
-   "summary": "Inverterad Nasdaq-ETF gynnas av svaga terminer.",
-   "updated": "2026-12-07T13:11:22.054607+00:00"
+   "score": 0.3093,
+   "confidence": 0.4,
+   "summary": "Inverterad Nasdaq-ETF gynnas av svag Nasdaq.",
+   "updated": "2026-12-07T16:11:07.089802+00:00"
   },
   "MSTR": {
-   "score": -0.1754,
-   "confidence": 0.4,
-   "summary": "Bitcoin nära lägsta på nära tre år belastar Strategy.",
-   "updated": "2026-12-07T13:11:22.054607+00:00"
+   "score": -0.2655,
+   "confidence": 0.5,
+   "summary": "Bitcoin på 28-månaderslägsta och orealiserade förluster pressar Strategy.",
+   "updated": "2026-12-07T16:11:07.089802+00:00"
   },
   "COIN": {
-   "score": -0.1203,
+   "score": -0.208,
    "confidence": 0.4,
-   "summary": "Kryptoförsvagning belastar Coinbase.",
-   "updated": "2026-12-07T13:11:22.054607+00:00"
+   "summary": "Kryptoraset pressar Coinbase.",
+   "updated": "2026-12-07T16:11:07.089802+00:00"
   },
   "HOOD": {
    "score": 0.0361,
@@ -163,10 +163,10 @@
    "updated": "2026-12-04T19:11:01.807825+00:00"
   },
   "TSLA": {
-   "score": -0.2802,
-   "confidence": 0.7,
-   "summary": "Tesla och SpaceX avbröt fusionssamtalen efter värderingsstrid och aktien faller. Kortsiktig press.",
-   "updated": "2026-12-07T13:11:22.054607+00:00"
+   "score": -0.325,
+   "confidence": 0.6704,
+   "summary": "SpaceX-fusionen avblåst och nedgradering pressar Tesla.",
+   "updated": "2026-12-07T16:11:07.089802+00:00"
   },
   "NOVO-B.CO": {
    "score": 0.3,
@@ -205,10 +205,10 @@
    "updated": "2026-12-04T19:11:01.807825+00:00"
   },
   "ORCL": {
-   "score": -0.2232,
-   "confidence": 0.5745,
-   "summary": "Oracle pressas av AI-skuldoro och OpenAI-intäktsmiss.",
-   "updated": "2026-12-07T13:11:22.054607+00:00"
+   "score": -0.2391,
+   "confidence": 0.5502,
+   "summary": "Kapitalutgiftsoro och AI-svaghet inför rapport 14 dec.",
+   "updated": "2026-12-07T16:11:07.089802+00:00"
   },
   "DELL": {
    "score": -0.35,
@@ -281,9 +281,801 @@
    "confidence": 0.3,
    "summary": "Arbetsstopp i Luleå kan försena bygget.",
    "updated": "2026-12-07T13:11:22.054607+00:00"
+  },
+  "MRVL": {
+   "score": -0.25,
+   "confidence": 0.4,
+   "summary": "AI-oro pressar Marvell kortsiktigt.",
+   "updated": "2026-12-07T16:11:07.089802+00:00"
+  },
+  "COHR": {
+   "score": -0.35,
+   "confidence": 0.4,
+   "summary": "Nvidias försenade rapport slår mot AI-optik.",
+   "updated": "2026-12-07T16:11:07.089802+00:00"
+  },
+  "LITE": {
+   "score": -0.3,
+   "confidence": 0.4,
+   "summary": "AI-optikaktier faller med Nvidia.",
+   "updated": "2026-12-07T16:11:07.089802+00:00"
+  },
+  "INTC": {
+   "score": -0.15,
+   "confidence": 0.3,
+   "summary": "Intel följer chipsektorn ned.",
+   "updated": "2026-12-07T16:11:07.089802+00:00"
+  },
+  "GEV": {
+   "score": -0.25,
+   "confidence": 0.5,
+   "summary": "Flera nedgraderingar pressar GE Vernova.",
+   "updated": "2026-12-07T16:11:07.089802+00:00"
+  },
+  "KLAC": {
+   "score": 0.05,
+   "confidence": 0.2,
+   "summary": "Positiva tillväxtutsikter men sektorsvaghet.",
+   "updated": "2026-12-07T16:11:07.089802+00:00"
+  },
+  "NOVN.SW": {
+   "score": 0.2,
+   "confidence": 0.4,
+   "summary": "Positiva fas III-resultat.",
+   "updated": "2026-12-07T16:11:07.089802+00:00"
   }
  },
  "items": [
+  {
+   "id": "b834e8270d2aa880",
+   "ticker": "MBG.DE",
+   "title": "Mercedes staff agree to work more without extra pay to keep German factories open",
+   "publisher": "CNBC Top News",
+   "link": "https://www.cnbc.com/2026/12/07/mercedes-mbg-deal-autos-germany-volkswagen.html",
+   "published": "2026-12-07T15:55:38+00:00",
+   "score": 0.1,
+   "summary": "Mercedes-personal går med på obetald merarbete för att behålla tyska fabriker."
+  },
+  {
+   "id": "332be9461f33bdce",
+   "ticker": null,
+   "title": "Buy any dip following the Fed meeting: The market has already done the central bank’s job, analyst says",
+   "publisher": "MarketWatch",
+   "link": "https://www.marketwatch.com/story/buy-any-dip-following-the-fed-meeting-the-market-has-already-done-the-central-banks-job-analyst-says-1104d813?mod=mw_rss_topstories",
+   "published": "2026-12-07T15:51:00+00:00",
+   "score": 0.05,
+   "summary": "Morgan Stanley: marknaden har redan stramats åt inför Fed, köp dippar."
+  },
+  {
+   "id": "4c1fe9604101448e",
+   "ticker": null,
+   "title": "SA analyst upgrades/downgrades: TSLA, COST, CRWV, ASAN",
+   "publisher": "Seeking Alpha",
+   "link": "https://seekingalpha.com/news/4679943-sa-analyst-upgradesdowngrades-tsla-cost-crwv-asan?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+   "published": "2026-12-07T15:50:32+00:00",
+   "score": 0.0,
+   "summary": "Analytikeruppgraderingar och nedgraderingar för Tesla, Costco, CoreWeave och Asana."
+  },
+  {
+   "id": "b9bbad21d62f1ecb",
+   "ticker": "NVDA",
+   "title": "CoreWeave, Nebius, and Iren stocks sink as analyst cuts neocloud spending forecast",
+   "publisher": "Yahoo Finance",
+   "link": "https://finance.yahoo.com/markets/article/coreweave-nebius-and-iren-stocks-sink-as-analyst-cuts-neocloud-spending-forecast-155017936.html",
+   "published": "2026-12-07T15:50:17+00:00",
+   "score": -0.2,
+   "summary": "Neocloud-aktier faller då analytiker sänker prognosen för neocloud-investeringar."
+  },
+  {
+   "id": "921d8fd421d8514a",
+   "ticker": "MU",
+   "title": "Everyone Screams ‘Memory Peak’ While Jim Simons’ Fund Makes Micron Its #1 Holding—Why I Can’t Stop Buying at $727",
+   "publisher": "24/7 Wall St.",
+   "link": "https://247wallst.com/investing/2026/12/07/everyone-screams-memory-peak-while-jim-simons-fund-makes-micron-its-1-holding-why-i-cant-stop-buying-at-727/",
+   "published": "2026-12-07T15:45:36+00:00",
+   "score": 0.05,
+   "summary": "Simons fond gör Micron till största innehav trots oro för minnestopp."
+  },
+  {
+   "id": "4d33ea6b963554c2",
+   "ticker": "NVDA",
+   "title": "Nvidia Stock Falls Again. Jensen Huang’s Return Could Prove Costly.",
+   "publisher": "Barrons.com",
+   "link": "https://www.barrons.com/articles/nvidia-stock-price-jensen-huang-88a20837?siteid=yhoof2&yptr=yahoo",
+   "published": "2026-12-07T15:42:00+00:00",
+   "score": -0.3,
+   "summary": "Nvidia faller igen efter att Jensen Huang återinsatts som vd."
+  },
+  {
+   "id": "409abca7d9e5ba18",
+   "ticker": "VRT",
+   "title": "Bloom Energy, Quanta, Vertiv: How They Fit Together In The AI Stack",
+   "publisher": "Investor's Business Daily",
+   "link": "https://www.investors.com/news/bloom-energy-quanta-vertiv-soared-fit-together-ai-stack/?src=A00220&yptr=yahoo",
+   "published": "2026-12-07T15:40:14+00:00",
+   "score": 0.05,
+   "summary": "AI-elbolag som Vertiv och Quanta hade stora veckovinster."
+  },
+  {
+   "id": "8749b2c69b6d231e",
+   "ticker": "NVDA",
+   "title": "Nvidia’s stock drops as 10-Q delay raises fresh questions for investors",
+   "publisher": "MarketWatch",
+   "link": "https://www.marketwatch.com/story/nvidias-stock-drops-as-10-q-delay-raises-fresh-questions-for-investors-8c674d36?mod=mw_rss_topstories",
+   "published": "2026-12-07T15:39:00+00:00",
+   "score": -0.4,
+   "summary": "Nvidias försenade 10-Q väcker frågor om risker och redovisning."
+  },
+  {
+   "id": "85dcb3c523169c41",
+   "ticker": null,
+   "title": "ECB’s next boss de Cos backs ’measured’ tightening",
+   "publisher": "Investing.com Economy",
+   "link": "https://www.investing.com/news/economy-news/ecbs-next-boss-de-cos-backs-measured-tightening-5071394",
+   "published": "2026-12-07T15:36:18+00:00",
+   "score": -0.1,
+   "summary": "Blivande ECB-chefen de Cos stöder måttlig åtstramning."
+  },
+  {
+   "id": "0ca00a9daf5d1939",
+   "ticker": "TSLA",
+   "title": "Tesla, AMD among market cap stock movers on Monday",
+   "publisher": "Investing.com Stocks",
+   "link": "https://www.investing.com/news/stock-market-news/tesla-amd-among-market-cap-stock-movers-on-monday-93CH-5071393",
+   "published": "2026-12-07T15:36:03+00:00",
+   "score": -0.2,
+   "summary": "Tesla och AMD bland börsens största rörelser på måndagen."
+  },
+  {
+   "id": "242c886c67aa6116",
+   "ticker": "MSTR",
+   "title": "Bitcoin's $1.6 trillion rout shows how its two greatest strengths became its biggest weaknesses",
+   "publisher": "Yahoo Finance",
+   "link": "https://finance.yahoo.com/markets/article/bitcoins-16-trillion-rout-shows-how-its-two-greatest-strengths-became-its-biggest-weaknesses-153456892.html",
+   "published": "2026-12-07T15:34:56+00:00",
+   "score": -0.3,
+   "summary": "Bitcoin rasar efter kvantoro, vilket slår mot kryptoexponerade bolag."
+  },
+  {
+   "id": "8c64a6d7ae34d67d",
+   "ticker": "MSFT",
+   "title": "Reason for Microsoft Slump Is Now Clear, Analyst Says. It’s Still a Buy.",
+   "publisher": "Barrons.com",
+   "link": "https://www.barrons.com/articles/microsoft-stock-slump-buy-94f62ff3?siteid=yhoof2&yptr=yahoo",
+   "published": "2026-12-07T15:32:00+00:00",
+   "score": 0.1,
+   "summary": "Analytiker anser att Microsofts nedgång har förklarats och behåller köp."
+  },
+  {
+   "id": "b6429cfcef7db9d5",
+   "ticker": "SNDK",
+   "title": "BC-Most Active Stocks",
+   "publisher": "Associated Press",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153030346.html",
+   "published": "2026-12-07T15:30:30+00:00",
+   "score": 0.0,
+   "summary": "Lista över mest handlade aktier, ingen tydlig nyhet."
+  },
+  {
+   "id": "5a7600f11f002c17",
+   "ticker": "COIN",
+   "title": "How Low Could Coinbase Stock Go In A Sell-Off?",
+   "publisher": "Trefis",
+   "link": "https://www.trefis.com/stock/coin/articles/631744/how-low-could-coinbase-stock-go-in-a-sell-off/2026-12-07",
+   "published": "2026-12-07T15:29:41+00:00",
+   "score": -0.2,
+   "summary": "Coinbase har tappat cirka 40 procent på en månad i kryptoraset."
+  },
+  {
+   "id": "c97b349a9a807261",
+   "ticker": "MSFT",
+   "title": "OpenAI’s Sam Altman, an Accelerationist, Now Backs Limits on AI Improving Itself",
+   "publisher": "24/7 Wall St.",
+   "link": "https://247wallst.com/investing/2026/12/07/openais-sam-altman-an-accelerationist-now-backs-limits-on-ai-improving-itself/",
+   "published": "2026-12-07T15:28:19+00:00",
+   "score": -0.15,
+   "summary": "Altman vill se gränser för AI som förbättrar sig själv, vilket kan bromsa AI-investeringar."
+  },
+  {
+   "id": "c4a5ca9a2ded8b60",
+   "ticker": "VZ",
+   "title": "Verizon strikes $8 billion in deals for Fidium fiber and Array spectrum",
+   "publisher": "Investing.com Stocks",
+   "link": "https://www.investing.com/news/stock-market-news/verizon-strikes-8-billion-in-deals-for-fidium-fiber-and-array-spectrum-5071387",
+   "published": "2026-12-07T15:28:06+00:00",
+   "score": 0.1,
+   "summary": "Verizon gör affärer för 8 miljarder dollar inom fiber och spektrum."
+  },
+  {
+   "id": "926ee827abc942c2",
+   "ticker": "MU",
+   "title": "Intel Falls 4%, Nvidia Down 6% as Micron Downgrade Drags Chip Stocks: Bernstein Sees Memory “Normalization”",
+   "publisher": "TIKR",
+   "link": "https://www.tikr.com/blog/intel-falls-4-nvidia-down-6-as-micron-downgrade-drags-chip-stocks-bernstein-sees-memory-normalization?ref=yahoofinance&tlnk=yf-261207-pvmh3r8c",
+   "published": "2026-12-07T15:27:58+00:00",
+   "score": -0.5,
+   "summary": "Bernstein nedgraderar Micron och drar med sig chipaktier ned."
+  },
+  {
+   "id": "71cefde25bbbaec5",
+   "ticker": "ORCL",
+   "title": "Oracle options signal 13% move ahead of Dec. 14 earnings",
+   "publisher": "Investing.com Stocks",
+   "link": "https://www.investing.com/news/stock-market-news/oracle-options-signal-13-move-ahead-of-dec-14-earnings-93CH-5071385",
+   "published": "2026-12-07T15:27:28+00:00",
+   "score": 0.0,
+   "summary": "Optioner prisar in en rörelse på 13 procent inför Oracles rapport."
+  },
+  {
+   "id": "f509e19c61fa550b",
+   "ticker": null,
+   "title": "Astera Labs retreats 7.5% as chip stocks trade lower",
+   "publisher": "Seeking Alpha",
+   "link": "https://seekingalpha.com/news/4679998-astera-labs-retreats-75-as-chip-stocks-trade-lower?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+   "published": "2026-12-07T15:24:44+00:00",
+   "score": -0.2,
+   "summary": "Astera Labs faller 7,5 procent när chipaktier handlas lägre."
+  },
+  {
+   "id": "b07d4897b7abc255",
+   "ticker": "GEV",
+   "title": "GEV Stock Gets A Downgrade From JPMorgan — Analyst Flags Valuation Concerns",
+   "publisher": "Stocktwits",
+   "link": "https://stocktwits.com/news-articles/markets/equity/gev-stock-gets-a-downgrade-from-jp-morgan-analyst-flags-valuation-concerns/cN5WZF1R9MN",
+   "published": "2026-12-07T15:22:38+00:00",
+   "score": -0.3,
+   "summary": "JPMorgan nedgraderar GE Vernova till neutral på värderingsoro."
+  },
+  {
+   "id": "2a4aea2be9455ab7",
+   "ticker": "ORCL",
+   "title": "Oracle Has Lofty AI Ambitions but a Potential $120 Billion Problem Hanging Over the Stock",
+   "publisher": "Barrons.com",
+   "link": "https://www.barrons.com/articles/oracle-stock-ai-spending-be7d7ac2?siteid=yhoof2&yptr=yahoo",
+   "published": "2026-12-07T15:22:00+00:00",
+   "score": -0.3,
+   "summary": "Analytiker varnar för att Oracles investeringar kan nå 120 miljarder dollar."
+  },
+  {
+   "id": "b817d87be04a6f3d",
+   "ticker": "NFLX",
+   "title": "Why is Netflix stock gaining today?",
+   "publisher": "Investing.com Stocks",
+   "link": "https://www.investing.com/news/stock-market-news/why-is-netflix-stock-gaining-today-93CH-5071382",
+   "published": "2026-12-07T15:20:28+00:00",
+   "score": 0.1,
+   "summary": "Netflix stiger under måndagen."
+  },
+  {
+   "id": "d810abfa1fb60e62",
+   "ticker": "AMD",
+   "title": "AMD Sinks 5% as Chip Selloff Deepens and Analyst Calls It “Overbought”",
+   "publisher": "TIKR",
+   "link": "https://www.tikr.com/blog/amd-sinks-5-as-chip-selloff-deepens-and-analyst-calls-it-overbought?ref=yahoofinance&tlnk=yf-261207-q96692hj",
+   "published": "2026-12-07T15:19:35+00:00",
+   "score": -0.4,
+   "summary": "AMD faller 5 procent när chipförsäljningen fördjupas och analytiker kallar aktien överköpt."
+  },
+  {
+   "id": "f604ca1a9d88111b",
+   "ticker": "MSFT",
+   "title": "Why is Microsoft stock climbing today?",
+   "publisher": "Investing.com Stocks",
+   "link": "https://www.investing.com/news/stock-market-news/why-is-microsoft-stock-climbing-today-93CH-5071379",
+   "published": "2026-12-07T15:18:46+00:00",
+   "score": 0.1,
+   "summary": "Microsoft stiger under måndagen."
+  },
+  {
+   "id": "80e9a7543c5f852d",
+   "ticker": "SNDK",
+   "title": "Sandisk (SNDK) falls 10.5% as gains cool after Wedbush estimate hike",
+   "publisher": "Seeking Alpha",
+   "link": "https://seekingalpha.com/news/4613251-sandisk-sndk-falls-105-as-gains-cool-after-wedbush-estimate-hike?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+   "published": "2026-12-07T15:18:03+00:00",
+   "score": -0.2,
+   "summary": "Sandisk faller 10,5 procent när vinsterna kyls av."
+  },
+  {
+   "id": "656b01491e8d3bc5",
+   "ticker": "GOOGL",
+   "title": "Why is Alphabet stock climbing today?",
+   "publisher": "Investing.com Stocks",
+   "link": "https://www.investing.com/news/stock-market-news/why-is-alphabet-stock-climbing-today-93CH-5071377",
+   "published": "2026-12-07T15:17:20+00:00",
+   "score": 0.1,
+   "summary": "Alphabet stiger under måndagen."
+  },
+  {
+   "id": "e93ef6c018017081",
+   "ticker": "MSTR",
+   "title": "Musk: “Plenty of Time for Bitcoin.” His Fix Is Bigger Keys. Strategy Needs All the Help It Can Get",
+   "publisher": "TIKR",
+   "link": "https://www.tikr.com/blog/musk-plenty-of-time-for-bitcoin-his-fix-is-bigger-keys-strategy-needs-all-the-help-it-can-get?ref=yahoofinance&tlnk=yf-261207-6pjwhw8f",
+   "published": "2026-12-07T15:17:06+00:00",
+   "score": -0.05,
+   "summary": "Musk säger att bitcoin kan klara kvanthot med längre nycklar."
+  },
+  {
+   "id": "4bf4d52b209c8477",
+   "ticker": "CSCO",
+   "title": "Why is Cisco Systems stock surging today?",
+   "publisher": "Investing.com Stocks",
+   "link": "https://www.investing.com/news/stock-market-news/why-is-cisco-systems-stock-surging-today-93CH-5071372",
+   "published": "2026-12-07T15:15:39+00:00",
+   "score": 0.2,
+   "summary": "Cisco stiger kraftigt under måndagen."
+  },
+  {
+   "id": "6835688120639d46",
+   "ticker": null,
+   "title": "Iran: Khamenei avvisar samtal om kärnavtal",
+   "publisher": "Dagens Industri",
+   "link": "https://www.di.se/nyheter/iran-khamenei-avvisar-samtal-om-karnavtal/",
+   "published": "2026-12-07T15:14:33+00:00",
+   "score": -0.1,
+   "summary": "Irans ledare avvisar samtal om kärnavtal, vilket ökar geopolitisk oro."
+  },
+  {
+   "id": "3b936514c2a3bc5f",
+   "ticker": "MRVL",
+   "title": "Marvell Falls 4% as AI Slowdown Fears Extend the Chip Sell-Off",
+   "publisher": "TIKR",
+   "link": "https://www.tikr.com/blog/marvell-falls-4-as-ai-slowdown-fears-extend-the-chip-sell-off?ref=yahoofinance&tlnk=yf-261207-8c6j948q",
+   "published": "2026-12-07T15:13:01+00:00",
+   "score": -0.3,
+   "summary": "Marvell faller 4 procent när AI-oron förlänger chipraset."
+  },
+  {
+   "id": "e5a19bc959794acd",
+   "ticker": "NVDA",
+   "title": "Tesla-SpaceX merger off, more issues for Nvidia, OpenAI slowdown hurts Microsoft",
+   "publisher": "Yahoo Finance Video",
+   "link": "https://finance.yahoo.com/video/tesla-spacex-merger-off-more-issues-for-nvidia-openai-slowdown-hurts-microsoft-151151789.html",
+   "published": "2026-12-07T15:11:51+00:00",
+   "score": -0.3,
+   "summary": "Tesla-SpaceX-fusion avblåst, fler problem för Nvidia och OpenAI-nedgång drabbar Microsoft."
+  },
+  {
+   "id": "afacc1b29acf4c99",
+   "ticker": "AMAT",
+   "title": "Applied Materials (AMAT) Stock Looks Fairly Valued At Current Cash Flow Levels",
+   "publisher": "Simply Wall St.",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/applied-materials-amat-stock-looks-150909521.html",
+   "published": "2026-12-07T15:09:09+00:00",
+   "score": 0.0,
+   "summary": "Applied Materials bedöms skäligt värderad."
+  },
+  {
+   "id": "c2be3e194f99a7fa",
+   "ticker": "SMCI",
+   "title": "Super Micro Falls 4% as Taiwan Probes AI Server Shipments to China: Ministry “Highly Concerned”",
+   "publisher": "TIKR",
+   "link": "https://www.tikr.com/blog/super-micro-falls-4-as-taiwan-probes-ai-server-shipments-to-china-ministry-highly-concerned?ref=yahoofinance&tlnk=yf-261207-cwrvq5gc",
+   "published": "2026-12-07T15:07:54+00:00",
+   "score": -0.35,
+   "summary": "Super Micro faller när Taiwan utreder AI-serverleveranser till Kina."
+  },
+  {
+   "id": "2ba5111f2cc37570",
+   "ticker": "MU",
+   "title": "Micron Stock Is Waiting on Buybacks. What Happens When They Come.",
+   "publisher": "Barrons.com",
+   "link": "https://www.barrons.com/articles/micron-stock-price-buybacks-abb9217e?siteid=yhoof2&yptr=yahoo",
+   "published": "2026-12-07T15:05:00+00:00",
+   "score": 0.05,
+   "summary": "Micron väntas annonsera stor aktieåterköpsplan men aktien reagerar inte."
+  },
+  {
+   "id": "0a0531b1d5ae8fac",
+   "ticker": "ARM",
+   "title": "Arm Stock Could Have Another Big Year After 5 Straight Quarters of 20%+ Growth",
+   "publisher": "24/7 Wall St.",
+   "link": "https://247wallst.com/investing/2026/12/07/arm-stock-could-have-another-big-year-after-5-straight-quarters-of-20-growth/",
+   "published": "2026-12-07T15:04:12+00:00",
+   "score": 0.1,
+   "summary": "Arm har fem kvartal med över 20 procents tillväxt och levererar egen datacenterchip."
+  },
+  {
+   "id": "ecd13854a369025b",
+   "ticker": null,
+   "title": "This tech stock could benefit as bitcoin industry races to upgrade its encryption, says Susquehanna",
+   "publisher": "CNBC Top News",
+   "link": "https://www.cnbc.com/2026/12/07/rambus-to-gain-as-crypto-industry-sweats-encryption-says-susquehanna.html",
+   "published": "2026-12-07T15:03:11+00:00",
+   "score": 0.0,
+   "summary": "Rambus kan gynnas av bitcoinbranschens kryptouppgradering."
+  },
+  {
+   "id": "55335f489e8e648d",
+   "ticker": "MU",
+   "title": "Micron is ‘the canary in the AI coal mine,’ raising the stakes for next week’s earnings",
+   "publisher": "MarketWatch",
+   "link": "https://www.marketwatch.com/story/micron-is-the-canary-in-the-ai-coal-mine-raising-the-stakes-for-next-weeks-earnings-3c619dd3?mod=mw_rss_topstories",
+   "published": "2026-12-07T15:02:00+00:00",
+   "score": -0.3,
+   "summary": "Micron faller och ses som kanariefågel inför nästa veckas rapport."
+  },
+  {
+   "id": "756e7ab3cacf6112",
+   "ticker": null,
+   "title": "Iran conflict lifts US household costs to $2,340, Moody’s analyst says",
+   "publisher": "Investing.com Economy",
+   "link": "https://www.investing.com/news/economy-news/iran-conflict-lifts-us-household-costs-to-2340-moodys-analyst-says-5071339",
+   "published": "2026-12-07T15:00:51+00:00",
+   "score": -0.1,
+   "summary": "Iran-konflikten ökar amerikanska hushållskostnader enligt Moody's."
+  },
+  {
+   "id": "a91ad523296984ed",
+   "ticker": "NVDA",
+   "title": "AI-oro på Wall Street – Tesla och Nvidia rasar",
+   "publisher": "Dagens Industri",
+   "link": "https://www.di.se/live/ai-oro-pa-wall-street-tesla-och-nvidia-rasar/",
+   "published": "2026-12-07T14:58:00+00:00",
+   "score": -0.3,
+   "summary": "AI-oro pressar Wall Street, Tesla och Nvidia rasar."
+  },
+  {
+   "id": "9b4558e79043e46e",
+   "ticker": "TQQQ",
+   "title": "Nasdaq drops more than 1%; U.S. stocks struggle as Tesla-SpaceX merger talks end",
+   "publisher": "Seeking Alpha",
+   "link": "https://seekingalpha.com/news/4679979-sp500-nasdaq-composite-dow-jones-wall-street?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+   "published": "2026-12-07T14:56:08+00:00",
+   "score": -0.4,
+   "summary": "Nasdaq faller över 1 procent när Tesla-SpaceX-samtal avbryts."
+  },
+  {
+   "id": "8567c20089e4844a",
+   "ticker": null,
+   "title": "Sherritt secures C$50M in interim funding to survive Cuba sanctions",
+   "publisher": "Seeking Alpha",
+   "link": "https://seekingalpha.com/news/4679980-sherritt-secures-c-50m-in-interim-funding-to-survive-cuba-sanctions?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+   "published": "2026-12-07T14:53:11+00:00",
+   "score": 0.0,
+   "summary": "Sherritt får finansiering för att klara Kuba-sanktioner."
+  },
+  {
+   "id": "bf8c4b0130317290",
+   "ticker": "TSLA",
+   "title": "Biggest stock movers Monday: TSLA, NVDA, and more",
+   "publisher": "Seeking Alpha",
+   "link": "https://seekingalpha.com/news/4679874-biggest-stock-movers-monday-rgti-bhf-and-more?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+   "published": "2026-12-07T14:51:34+00:00",
+   "score": -0.3,
+   "summary": "Tesla och Nvidia bland måndagens största förlorare."
+  },
+  {
+   "id": "5a8bf14009cf12c5",
+   "ticker": "NVDA",
+   "title": "Nvidia shares fall amid delayed SEC filing",
+   "publisher": "Seeking Alpha",
+   "link": "https://seekingalpha.com/news/4679878-nvidia-shares-fall-amid-delayed-sec-filing?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
+   "published": "2026-12-07T14:46:33+00:00",
+   "score": -0.4,
+   "summary": "Nvidia faller efter försenad SEC-rapport."
+  },
+  {
+   "id": "93b08d6b30995434",
+   "ticker": "MU",
+   "title": "Micron's Enterprise SSD Revenue Nearly Quadruples in 6 Months After AI Pivot",
+   "publisher": "Benzinga Prediction Markets",
+   "link": "https://www.benzinga.com/markets/prediction-markets/26/12/63912549/micron-enterprise-ssd-revenue-growth?utm_source=yahooFinance&utm_campaign=partner_feed&utm_medium=referral",
+   "published": "2026-12-07T14:45:10+00:00",
+   "score": 0.1,
+   "summary": "Microns intäkter från företags-SSD nästan fyrdubblas på sex månader."
+  },
+  {
+   "id": "f58aa04504e81757",
+   "ticker": "GEV",
+   "title": "GE Vernova Secures Contract to Supply Three Gas Turbines for 150 MW Canadian Power Project",
+   "publisher": "InvestorsHub",
+   "link": "https://investorshub.advfn.com/market-news/article/41355/ge-vernova-secures-contract-to-supply-three-gas-turbines-for-150-mw-canadian-power-project",
+   "published": "2026-12-07T14:44:07+00:00",
+   "score": 0.05,
+   "summary": "GE Vernova vinner kontrakt på tre gasturbiner i Kanada."
+  },
+  {
+   "id": "f5928cf255c0e32b",
+   "ticker": "TSLA",
+   "title": "Tesla downgraded, Roblox upgraded: Wall Street's top analyst calls",
+   "publisher": "The Fly",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/tesla-downgraded-roblox-upgraded-wall-144338503.html",
+   "published": "2026-12-07T14:43:38+00:00",
+   "score": -0.3,
+   "summary": "Tesla nedgraderas, Roblox uppgraderas."
+  },
+  {
+   "id": "0d745c1f8bdbbfcf",
+   "ticker": "TSLA",
+   "title": "Factbox-Tesla, SpaceX end merger talks: mapping Musk’s vast business empire",
+   "publisher": "Investing.com Stocks",
+   "link": "https://www.investing.com/news/stock-market-news/factboxtesla-spacex-end-merger-talks-mapping-musks-vast-business-empire-5071283",
+   "published": "2026-12-07T14:42:19+00:00",
+   "score": -0.3,
+   "summary": "Tesla och SpaceX avslutar fusionssamtal."
+  },
+  {
+   "id": "a4e212a1c7c53819",
+   "ticker": null,
+   "title": "Blivande ECB-chefen: Redo agera beslutsamt för prisstabilitet",
+   "publisher": "Dagens Industri",
+   "link": "https://www.di.se/live/blivande-ecb-chefen-redo-agera-beslutsamt-for-prisstabilitet/",
+   "published": "2026-12-07T14:42:05+00:00",
+   "score": -0.1,
+   "summary": "Blivande ECB-chefen redo att agera beslutsamt för prisstabilitet."
+  },
+  {
+   "id": "390fbc6a65f1e6ec",
+   "ticker": "MU",
+   "title": "Micron Sinks 10% as Bernstein Downgrades It, Saying Its Edge Has “Been Priced In”",
+   "publisher": "TIKR",
+   "link": "https://www.tikr.com/blog/micron-sinks-10-as-bernstein-downgrades-it-saying-its-edge-has-been-priced-in?ref=yahoofinance&tlnk=yf-261207-7fpr7mfr",
+   "published": "2026-12-07T14:39:40+00:00",
+   "score": -0.5,
+   "summary": "Micron rasar 10 procent efter Bernsteins nedgradering."
+  },
+  {
+   "id": "0c1d63676eaf5b87",
+   "ticker": "COHR",
+   "title": "Coherent Sinks 9% as Nvidia’s Missed Filing Hits AI Optics: Citi Flags “Governance and Compliance Overhang”",
+   "publisher": "TIKR",
+   "link": "https://www.tikr.com/blog/coherent-sinks-9-as-nvidias-missed-filing-hits-ai-optics-citi-flags-governance-and-compliance-overhang?ref=yahoofinance&tlnk=yf-261207-49993g23",
+   "published": "2026-12-07T14:32:52+00:00",
+   "score": -0.4,
+   "summary": "Coherent faller 9 procent efter Nvidias försenade rapport och Citis varning."
+  },
+  {
+   "id": "758cf9e4c83446c0",
+   "ticker": "SNPS",
+   "title": "Synopsys Stock Is 37% Off Its Record Going Into Earnings. Buy the Dip?",
+   "publisher": "24/7 Wall St.",
+   "link": "https://247wallst.com/investing/2026/12/07/synopsys-stock-is-37-off-its-record-going-into-earnings-buy-the-dip/",
+   "published": "2026-12-07T14:28:28+00:00",
+   "score": 0.1,
+   "summary": "Synopsys är 37 procent under rekord inför rapport, analytiker ser köpläge."
+  },
+  {
+   "id": "254c6be81ae1c769",
+   "ticker": "NVDA",
+   "title": "Dow Jones, Nasdaq, S&P 500 weekly preview: Fed decision looms after AI-led selloff",
+   "publisher": "Investing.com",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/dow-jones-nasdaq-p-500-141634754.html",
+   "published": "2026-12-07T14:16:34+00:00",
+   "score": -0.2,
+   "summary": "Fed-beslut närmar sig efter AI-ledd nedgång."
+  },
+  {
+   "id": "b9ec71d332baac46",
+   "ticker": "ASML.AS",
+   "title": "Dutch trade minister heads to Washington to lobby against U.S. bill targeting ASML",
+   "publisher": "Investing.com",
+   "link": "https://finance.yahoo.com/technology/articles/dutch-trade-minister-heads-washington-141512485.html",
+   "published": "2026-12-07T14:15:12+00:00",
+   "score": -0.25,
+   "summary": "Nederländsk handelsminister lobbar mot amerikansk lag riktad mot ASML."
+  },
+  {
+   "id": "7d19d60edf7d0dd4",
+   "ticker": "MSTR",
+   "title": "Strategy Buys Bitcoin As Unrealized Losses Hit $24 Billion",
+   "publisher": "CryptoProwl",
+   "link": "https://www.cryptoprowl.com/releases/strategy-buys-bitcoin-as-unrealized-losses-hit-24-billion-8255",
+   "published": "2026-12-07T14:12:00+00:00",
+   "score": -0.2,
+   "summary": "Strategy köper bitcoin medan orealiserade förluster når 24 miljarder dollar."
+  },
+  {
+   "id": "a898aaad3b3f4bb8",
+   "ticker": "SI=F",
+   "title": "Arizona Gold & Silver names Evolution Mining executive to board",
+   "publisher": "Proactive",
+   "link": "https://www.proactiveinvestors.com/companies/news/1103069/arizona-gold-silver-names-evolution-mining-executive-to-board-1103069.html",
+   "published": "2026-12-07T14:04:00+00:00",
+   "score": 0.0,
+   "summary": "Litet silverbolag utser ny styrelseledamot."
+  },
+  {
+   "id": "fd74d11910145000",
+   "ticker": "INTC",
+   "title": "Intel Is Falling Despite Reported Tesla Chip Talks. Is the Selloff a Buying Opportunity?",
+   "publisher": "24/7 Wall St.",
+   "link": "https://247wallst.com/investing/2026/12/07/intel-is-falling-despite-reported-tesla-chip-talks-is-the-selloff-a-buying-opportunity/",
+   "published": "2026-12-07T14:03:01+00:00",
+   "score": -0.2,
+   "summary": "Intel faller trots rapporterade chipsamtal med Tesla."
+  },
+  {
+   "id": "5270c83fef5c0ceb",
+   "ticker": "KLAC",
+   "title": "Wall Street Analysts Predict a 50.06% Upside in KLA (KLAC): Here's What You Should Know",
+   "publisher": "Zacks",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/wall-street-analysts-predict-50-135502523.html",
+   "published": "2026-12-07T13:55:02+00:00",
+   "score": 0.05,
+   "summary": "Analytikers snittkursmål ger 50 procents uppsida för KLA."
+  },
+  {
+   "id": "bb46d21b012cc068",
+   "ticker": "MRVL",
+   "title": "Wall Street Analysts Think Marvell (MRVL) Could Surge 88.57%: Read This Before Placing a Bet",
+   "publisher": "Zacks",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/wall-street-analysts-think-marvell-135502467.html",
+   "published": "2026-12-07T13:55:02+00:00",
+   "score": 0.05,
+   "summary": "Analytikers snittkursmål ger stor uppsida för Marvell."
+  },
+  {
+   "id": "baf07186d6204d52",
+   "ticker": "NVDA",
+   "title": "NVIDIA misses filing deadline as investigation widens",
+   "publisher": "Proactive",
+   "link": "https://www.proactiveinvestors.com/companies/news/1103068/nvidia-misses-filing-deadline-as-investigation-widens-1103068.html",
+   "published": "2026-12-07T13:53:00+00:00",
+   "score": -0.4,
+   "summary": "Nvidia missar rapportfrist medan utredning breddas."
+  },
+  {
+   "id": "62911a3410f9748d",
+   "ticker": "MSTR",
+   "title": "Strategy Buys $24M in Bitcoin, Says the 'Fear Is Louder Than the Threat'",
+   "publisher": "decrypt",
+   "link": "https://decrypt.co/384675/strategy-buys-24m-in-bitcoin-says-the-fear-is-louder-than-the-threat",
+   "published": "2026-12-07T13:51:41+00:00",
+   "score": -0.1,
+   "summary": "Strategy köper bitcoin för 24 miljoner och återköper preferensaktier."
+  },
+  {
+   "id": "87598934fbbdac81",
+   "ticker": "TSLA",
+   "title": "Potential SpaceX and Tesla Merger Is Called Off and It’s Real Bad News for EV Maker",
+   "publisher": "Barrons.com",
+   "link": "https://www.barrons.com/articles/spacex-stock-tesla-merger-terminated-cb3cf40d?siteid=yhoof2&yptr=yahoo",
+   "published": "2026-12-07T13:51:00+00:00",
+   "score": -0.4,
+   "summary": "Tesla-SpaceX-fusion avblåst, dåliga nyheter för Tesla."
+  },
+  {
+   "id": "a35590603451c901",
+   "ticker": "MRVL",
+   "title": "Marvell Technology’s 50% 6-Month Downturn Sets Up a 130% Return Opportunity According to This Bank",
+   "publisher": "24/7 Wall St.",
+   "link": "https://247wallst.com/investing/2026/12/07/marvell-technologys-50-6-month-downturn-sets-up-a-130-return-opportunity-according-to-this-bank/",
+   "published": "2026-12-07T13:45:10+00:00",
+   "score": 0.05,
+   "summary": "Bank ser 130 procents uppsida i Marvell efter halvering."
+  },
+  {
+   "id": "1c2886e076624937",
+   "ticker": "NVDA",
+   "title": "Stock Market Today: Dow Flat, Nasdaq Falls As Tesla, SpaceX End Merger Talks; Nvidia Plunges (Live Coverage)",
+   "publisher": "Investor's Business Daily",
+   "link": "https://www.investors.com/market-trend/stock-market-today/dow-jones-sp500-nasdaq-tesla-spacex-end-merger-talks-nvidia/?src=A00220&yptr=yahoo",
+   "published": "2026-12-07T13:41:41+00:00",
+   "score": -0.4,
+   "summary": "Nasdaq faller, Tesla rasar och Nvidia störtar."
+  },
+  {
+   "id": "b4c3110bcd4fe3c8",
+   "ticker": "PLTR",
+   "title": "Stanley Druckenmiller, Cathie Wood and Another Famous Investor Own Palantir. Here’s Who Bought Recently",
+   "publisher": "TIKR",
+   "link": "https://www.tikr.com/blog/palantir-stock-druckenmiller-cathie-wood-13f-buying?ref=yahoofinance&tlnk=yf-261207-29cfgvvc",
+   "published": "2026-12-07T13:40:23+00:00",
+   "score": 0.0,
+   "summary": "Kända investerare äger Palantir."
+  },
+  {
+   "id": "66050feca5a98232",
+   "ticker": "STLAM.MI",
+   "title": "Musk Says the Gas-Car Era Will Look Like “a Strange Time.” That’s a Warning for Ford and GM",
+   "publisher": "TIKR",
+   "link": "https://www.tikr.com/blog/musk-says-the-gas-car-era-will-look-like-a-strange-time-thats-a-warning-for-ford-and-gm?ref=yahoofinance&tlnk=yf-261207-cpp7g6xq",
+   "published": "2026-12-07T13:35:24+00:00",
+   "score": -0.05,
+   "summary": "Musk säger att bensinbilsepoken blir en konstig tid, varning för traditionella biltillverkare."
+  },
+  {
+   "id": "9fcbe61a047ef85b",
+   "ticker": "MRVL",
+   "title": "Marvell (MRVL) Is Considered a Good Investment by Brokers: Is That True?",
+   "publisher": "Zacks",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/marvell-mrvl-considered-good-investment-133003971.html",
+   "published": "2026-12-07T13:30:03+00:00",
+   "score": 0.02,
+   "summary": "Mäklare rekommenderar Marvell som köp."
+  },
+  {
+   "id": "1bc5da00f06230e9",
+   "ticker": "DIS",
+   "title": "Is Disney (DIS) a Buy as Wall Street Analysts Look Optimistic?",
+   "publisher": "Zacks",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/disney-dis-buy-wall-street-133002132.html",
+   "published": "2026-12-07T13:30:02+00:00",
+   "score": 0.02,
+   "summary": "Analytiker är optimistiska om Disney."
+  },
+  {
+   "id": "1d37cc8769f4defd",
+   "ticker": "MRVL",
+   "title": "Investing in Marvell (MRVL)? Don't Miss Assessing Its International Revenue Trends",
+   "publisher": "Zacks",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/investing-marvell-mrvl-dont-miss-131505859.html",
+   "published": "2026-12-07T13:15:05+00:00",
+   "score": 0.0,
+   "summary": "Analys av Marvells internationella intäkter."
+  },
+  {
+   "id": "ab2a4b53603f549b",
+   "ticker": "CIEN",
+   "title": "Unlocking Q4 Potential of Ciena (CIEN): Exploring Wall Street Estimates for Key Metrics",
+   "publisher": "Zacks",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/unlocking-q4-potential-ciena-cien-131504541.html",
+   "published": "2026-12-07T13:15:04+00:00",
+   "score": 0.0,
+   "summary": "Förväntningar inför Ciena-kvartalet."
+  },
+  {
+   "id": "377ff400bb692c0d",
+   "ticker": "STLAM.MI",
+   "title": "Market Chatter: Stellantis to Cut Shift at Italian Plant, Eliminate 330 Temporary Jobs",
+   "publisher": "MT Newswires",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/market-chatter-stellantis-cut-shift-130650865.html",
+   "published": "2026-12-07T13:06:50+00:00",
+   "score": -0.1,
+   "summary": "Stellantis minskar produktion vid Mirafiori i Turin."
+  },
+  {
+   "id": "4a72e701976f54bf",
+   "ticker": "MSTR",
+   "title": "MicroStrategy Buys Bitcoin at Its Lowest Price Since 2024",
+   "publisher": "BeInCrypto",
+   "link": "https://beincrypto.com/microstrategy-bitcoin-lowest-price-since-2024/",
+   "published": "2026-12-07T13:05:53+00:00",
+   "score": -0.15,
+   "summary": "Strategy köper bitcoin till lägsta pris sedan 2024."
+  },
+  {
+   "id": "3348c2b57106cc64",
+   "ticker": "NVDA",
+   "title": "Premarket movers: Tesla drops; Nvidia, Anthropic slides",
+   "publisher": "Investing.com",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/premarket-movers-tesla-drops-nvidia-130405883.html",
+   "published": "2026-12-07T13:04:05+00:00",
+   "score": -0.4,
+   "summary": "Terminer faller när krav på AI-kontroller ökar, Nvidia och Anthropic faller."
+  },
+  {
+   "id": "5c74b790f62fe915",
+   "ticker": "COIN",
+   "title": "Coinbase Global, Inc. (COIN) is Attracting Investor Attention: Here is What You Should Know",
+   "publisher": "Zacks",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/coinbase-global-inc-coin-attracting-130005533.html",
+   "published": "2026-12-07T13:00:05+00:00",
+   "score": -0.05,
+   "summary": "Coinbase får uppmärksamhet från investerare."
+  },
+  {
+   "id": "2dc317d144ec3b5e",
+   "ticker": "NVDA",
+   "title": "23/5 trading's first night: Nvidia's overnight traders won back nearly $80 billion",
+   "publisher": "Yahoo Finance",
+   "link": "https://finance.yahoo.com/markets/article/235-tradings-first-night-nvidias-overnight-traders-won-back-nearly-80-billion-125448042.html",
+   "published": "2026-12-07T12:54:48+00:00",
+   "score": -0.1,
+   "summary": "Nattlig handel i Nvidia vann tillbaka stor del efter filing-nyheten."
+  },
+  {
+   "id": "0fc5663ad426c1ea",
+   "ticker": "SI=F",
+   "title": "Silver prices today, Monday, December 7, 2026: Silver prices rose after Nov. jobs report, but have settled lower",
+   "publisher": "Yahoo Personal Finance",
+   "link": "https://finance.yahoo.com/personal-finance/investing/article/silver-prices-today-monday-december-7-2026-silver-prices-rose-after-nov-jobs-report-but-have-settled-lower-125346664.html",
+   "published": "2026-12-07T12:53:46+00:00",
+   "score": 0.0,
+   "summary": "Silverpriset steg efter jobbrapport men har fallit tillbaka."
+  },
   {
    "id": "5a23b9d69e0c6372",
    "ticker": null,
@@ -385,6 +1177,16 @@
    "summary": "Förmarknaden: Tesla och Nvidia faller, AI-aktier under press."
   },
   {
+   "id": "5e5a40e3d3c101a7",
+   "ticker": "TSLA",
+   "title": "Tesla, SpaceX, Nvidia, Sandisk, Palo Alto, IonQ, and More Stocks That Explain Today’s Market",
+   "publisher": "Barrons.com",
+   "link": "https://www.barrons.com/articles/stock-movers-f82f4495?siteid=yhoof2&yptr=yahoo",
+   "published": "2026-12-07T12:34:00+00:00",
+   "score": -0.3,
+   "summary": "Tesla-SpaceX-samtal avbrutna, Nvidia och Sandisk bland dagens rörelser."
+  },
+  {
    "id": "68caf791f5ad4bed",
    "ticker": null,
    "title": "Morgan Stanley turns bullish on stocks ahead of Fed meeting",
@@ -413,6 +1215,26 @@
    "published": "2026-12-07T12:30:51+00:00",
    "score": 0.0,
    "summary": "Wall Street går mot 23-timmarshandel; strukturell nyhet utan direkt prispåverkan."
+  },
+  {
+   "id": "d01f7f9f4c5d4a6a",
+   "ticker": "GEV",
+   "title": "What Just Happened To GE Vernova Stock?",
+   "publisher": "Trefis",
+   "link": "https://www.trefis.com/stock/gev/articles/631852/what-just-happened-to-ge-vernova-stock-2/2026-12-07",
+   "published": "2026-12-07T12:30:27+00:00",
+   "score": -0.1,
+   "summary": "GE Vernova föll 6,7 procent på fredagen utan nyhet från bolaget."
+  },
+  {
+   "id": "2442117e4478d078",
+   "ticker": "MRVL",
+   "title": "If You Invested $1000 in Marvell Technology a Decade Ago, This is How Much It'd Be Worth Now",
+   "publisher": "Zacks",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/invested-1000-marvell-technology-decade-123002483.html",
+   "published": "2026-12-07T12:30:02+00:00",
+   "score": 0.0,
+   "summary": "Historisk avkastning på Marvell."
   },
   {
    "id": "a7509e10e775483e",
@@ -523,6 +1345,16 @@
    "published": "2026-12-07T12:15:58+00:00",
    "score": 0.05,
    "summary": "Binance satsar 10 miljoner dollar på kvantsäkerhetsbidrag; marginell effekt."
+  },
+  {
+   "id": "c0a3afba595cca96",
+   "ticker": "VRT",
+   "title": "Vertiv Holdings Fell 18% This Month: It Still Has Doubling Potential Followiing Re-Ratings According to This Wall Street Pro",
+   "publisher": "24/7 Wall St.",
+   "link": "https://247wallst.com/investing/2026/12/07/vertiv-holdings-fell-18-this-month-it-still-has-doubling-potential-followiing-re-ratings-according-to-this-wall-street-pro/",
+   "published": "2026-12-07T12:15:52+00:00",
+   "score": 0.1,
+   "summary": "Vertiv har fallit 18 procent, bull ser dubbleringspotential."
   },
   {
    "id": "de8cd9d99db8536b",
@@ -865,6 +1697,16 @@
    "summary": "Lam Research föll 6,8 procent på OpenAI-oro utan bolagsnyhet."
   },
   {
+   "id": "0f01dd8fe51f0c16",
+   "ticker": "SI=F",
+   "title": "Silver Price Today: Silver Falls 2.55% on December 07, 2026",
+   "publisher": "USA TODAY",
+   "link": "https://www.usatoday.com/story/money/investing/2026/12/07/silver-price-on-december-07-2026/93125770007/",
+   "published": "2026-12-07T11:10:00+00:00",
+   "score": -0.1,
+   "summary": "Silverpriset faller 2,55 procent till 45,71 dollar."
+  },
+  {
    "id": "2cb4b5a59750aebf",
    "ticker": null,
    "title": "Wall St futures slide on Anthropic slowdown call; Fed decision looms",
@@ -1055,6 +1897,16 @@
    "summary": "Guld faller 0,7 procent inför Fed-mötet."
   },
   {
+   "id": "b658a202280b2f32",
+   "ticker": "NVDA",
+   "title": "Nvidia stock warning: Citi cuts price target 20% on governance worries and AI chip curbs",
+   "publisher": "Yahoo Finance",
+   "link": "https://finance.yahoo.com/markets/stocks/article/nvidia-stock-warning-citi-cuts-price-target-20-on-governance-worries-and-ai-chip-curbs-095636674.html",
+   "published": "2026-12-07T09:56:12+00:00",
+   "score": -0.3,
+   "summary": "Citi sänker Nvidias kursmål 20 procent på styrningsoro och chipbegränsningar."
+  },
+  {
    "id": "30d6d0dce4cfed1c",
    "ticker": null,
    "title": "Treasury yields hold steady ahead of Fed decision and $119 billion in auctions",
@@ -1145,6 +1997,16 @@
    "summary": "BTIG-strateg ser fortsatt nedsideris för amerikanska aktier."
   },
   {
+   "id": "fa937171177593e9",
+   "ticker": "HOOD",
+   "title": "Musk Promises Kids the First SpaceX Shares “Within a Week or So.” 3 Million Claimed in Seven Days, Gerstner Says",
+   "publisher": "TIKR",
+   "link": "https://www.tikr.com/blog/musk-promises-kids-the-first-spacex-shares-within-a-week-or-so-3-million-claimed-in-seven-days-gerstner-says?ref=yahoofinance&tlnk=yf-261207-qmp7p76w",
+   "published": "2026-12-07T08:52:11+00:00",
+   "score": 0.02,
+   "summary": "Musk lovar SpaceX-aktier till barns Trump-konton."
+  },
+  {
    "id": "10960316159dd08b",
    "ticker": "GC=F",
    "title": "Gold Above $3,800 an Ounce Ahead of Fed Meeting",
@@ -1153,6 +2015,16 @@
    "published": "2026-12-07T08:48:00+00:00",
    "score": 0.05,
    "summary": "Guld över 3 800 dollar inför Fed-mötet."
+  },
+  {
+   "id": "b8674c3d04b8562a",
+   "ticker": null,
+   "title": "Fed Meeting, CPI, Broadcom Earnings: What to Watch This Week",
+   "publisher": "The Wall Street Journal",
+   "link": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-07-2026/card/fed-meeting-cpi-broadcom-earnings-what-to-watch-this-week-JkfxkI8wWZp5PsqEa8uw?siteid=yhoof2&yptr=yahoo",
+   "published": "2026-12-07T08:35:43+00:00",
+   "score": -0.2,
+   "summary": "Fed väntas höja räntan med 0,25 procentenheter på onsdag."
   },
   {
    "id": "293d249990bc41a3",
@@ -1355,6 +2227,16 @@
    "summary": "Guld backar när investerare väger tightare Fed."
   },
   {
+   "id": "850eb00b86b58c0b",
+   "ticker": "INTC",
+   "title": "An AI Hedge Fund Took Profits on Intel (INTC). Is the Comeback Over?",
+   "publisher": "Insider Monkey",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/ai-hedge-fund-took-profits-010502429.html",
+   "published": "2026-12-07T01:05:02+00:00",
+   "score": -0.1,
+   "summary": "AI-hedgefond tog hem vinster i Intel."
+  },
+  {
    "id": "a45b786a21641fdb",
    "ticker": "GOOGL",
    "title": "Waymo’s Robotaxi Rollout Is Losing Momentum",
@@ -1373,6 +2255,16 @@
    "published": "2026-12-07T00:56:35+00:00",
    "score": 0.15,
    "summary": "Bitcoin återhämtar sig till 47,8k efter AI-krypteringsoro."
+  },
+  {
+   "id": "75bebc9719505082",
+   "ticker": "INTC",
+   "title": "$1,000 in AMD 10 Years Ago Is Worth $52,889 Today. $1,000 in the S&P 500? Just $3,329",
+   "publisher": "TIKR",
+   "link": "https://www.tikr.com/blog/1000-in-amd-10-years-ago-is-worth-52889-today-1000-in-the-sp-500-just-3329?ref=yahoofinance&tlnk=yf-261206-c3x2vcvm",
+   "published": "2026-12-07T00:50:16+00:00",
+   "score": 0.0,
+   "summary": "Historisk avkastning på AMD jämfört med S&P 500."
   },
   {
    "id": "609abcc3dfae8fb5",
@@ -1405,6 +2297,16 @@
    "summary": "Hunger Games slår Comcast-bolaget Universals filmer på biokassorna."
   },
   {
+   "id": "3c028fcc504b2884",
+   "ticker": "STX",
+   "title": "Goldman Warns of “Not Enough Data Center Shells” by 2028. Micron Has 75% of 2027 Sold",
+   "publisher": "TIKR",
+   "link": "https://www.tikr.com/blog/goldman-warns-of-not-enough-data-center-shells-by-2028-micron-has-75-of-2027-sold?ref=yahoofinance&tlnk=yf-261206-vgrg594j",
+   "published": "2026-12-06T23:35:15+00:00",
+   "score": 0.0,
+   "summary": "Goldman varnar för brist på datacenterbyggnader 2028, Micron har sålt 75 procent av 2027."
+  },
+  {
    "id": "a4a4a4abae996dd4",
    "ticker": "DIS",
    "title": "Walt Disney (DIS) Locked In A Permanent AI License For $20 Million",
@@ -1413,6 +2315,16 @@
    "published": "2026-12-06T23:14:26+00:00",
    "score": 0.05,
    "summary": "Disney får permanent AI-licens för Character.AI-rättigheter för 20 miljoner dollar."
+  },
+  {
+   "id": "42bc198e6b867502",
+   "ticker": "KLAC",
+   "title": "KLA Sees 2027 Growth Outpacing Chip Equipment Market as Backlog Builds",
+   "publisher": "MarketBeat",
+   "link": "https://www.marketbeat.com/instant-alerts/event-kla-sees-2027-growth-outpacing-chip-equipment-market-as-backlog-builds-2026-12-06/?utm_source=yahoofinance&utm_medium=yahoofinance",
+   "published": "2026-12-06T23:12:12+00:00",
+   "score": 0.15,
+   "summary": "KLA väntar sig tillväxt över marknaden 2027 med växande orderstock."
   },
   {
    "id": "4063f41a09449655",
@@ -1473,6 +2385,16 @@
    "published": "2026-12-06T20:36:38+00:00",
    "score": 0.1,
    "summary": "Teslas robotaxi kan återbetala fordonskostnad på 5–9 månader enligt analys."
+  },
+  {
+   "id": "778ad12fed0b229b",
+   "ticker": "VRT",
+   "title": "Bloom Energy Makes the Power. Vertiv Protects It. Which Part of the AI Data Center Power Stack Has More to Gain?",
+   "publisher": "Motley Fool",
+   "link": "https://www.fool.com/investing/2026/12/06/bloom-energy-makes-the-power-vertiv-protects-it-which-part-of-the-ai-data-center-power-stack-has-more-to-gain/",
+   "published": "2026-12-06T20:13:02+00:00",
+   "score": 0.02,
+   "summary": "Jämförelse mellan Bloom och Vertiv i AI-datacenterkraft."
   },
   {
    "id": "164068435a65fc85",
@@ -1585,6 +2507,26 @@
    "summary": "Applied Digital måste skaffa 10 mdr dollar för Meta/CoreWeave-bygge; AI-finansieringsoro."
   },
   {
+   "id": "44516c2fc0f3410d",
+   "ticker": "GLW",
+   "title": "Is Corning (GLW) Reasonably Priced After A 310% Run?",
+   "publisher": "Simply Wall St.",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/corning-glw-reasonably-priced-310-171121431.html",
+   "published": "2026-12-06T17:11:21+00:00",
+   "score": 0.0,
+   "summary": "Corning stigit 310 procent, frågan om värderingen."
+  },
+  {
+   "id": "6ab70b74acc38511",
+   "ticker": "VRT",
+   "title": "Billionaire Leon Cooperman Added 82% More Ashland and 49% More Capital One in a $3.2 Billion Portfolio",
+   "publisher": "24/7 Wall St.",
+   "link": "https://247wallst.com/investing/2026/12/06/billionaire-leon-cooperman-added-82-more-ashland-and-49-more-capital-one-in-a-3-2-billion-portfolio/",
+   "published": "2026-12-06T16:37:43+00:00",
+   "score": 0.0,
+   "summary": "Cooperman ökade innehav i Ashland och Capital One."
+  },
+  {
    "id": "c058c9ece61e9442",
    "ticker": "NVDA",
    "title": "Nvidia Says It’s Shipping “Over 1,000 Vera Rubin Racks” a Month. At Bernstein’s Price, That’s $90 Billion a Year",
@@ -1623,6 +2565,16 @@
    "published": "2026-12-06T16:35:02+00:00",
    "score": 0.0,
    "summary": "Apple har gått om Nvidia i börsvärde; ETF-artikel utan ny information."
+  },
+  {
+   "id": "153a10a4d7e5ae50",
+   "ticker": "GLW",
+   "title": "Corning’s Next AI Opportunity Goes Beyond the Fiber Jim Cramer Likes",
+   "publisher": "Insider Monkey",
+   "link": "https://finance.yahoo.com/technology/ai/articles/corning-next-ai-opportunity-goes-155648155.html",
+   "published": "2026-12-06T15:56:48+00:00",
+   "score": 0.02,
+   "summary": "Corning lyfts av Cramer som AI-möjlighet."
   },
   {
    "id": "3c8e4dac4e621341",
@@ -1715,6 +2667,16 @@
    "summary": "Tillbakablick på ABB:s år med Intelleqt-motor; ingen ny information."
   },
   {
+   "id": "b9f0d5be158261d4",
+   "ticker": null,
+   "title": "A higher-stakes Fed meeting, chip earnings, and more Nvidia fallout: What to watch this week",
+   "publisher": "Yahoo Finance",
+   "link": "https://finance.yahoo.com/markets/article/a-higher-stakes-fed-meeting-chip-earnings-and-more-nvidia-fallout-what-to-watch-this-week-110800588.html",
+   "published": "2026-12-06T11:08:00+00:00",
+   "score": -0.1,
+   "summary": "Veckan domineras av Broadcom-rapport, Fed-beslut och Nvidia-fallout."
+  },
+  {
    "id": "217ead4f8133a5a7",
    "ticker": "SMCI",
    "title": "Super Micro Has More Riding on Nvidia’s Probe of Its “Ex-Sales Chief” Than Nvidia Does",
@@ -1805,6 +2767,16 @@
    "summary": "Lonza kan handlas till premie efter enhetsförsäljning; värderingsdiskussion."
   },
   {
+   "id": "fd08c902d065a3a4",
+   "ticker": "SI=F",
+   "title": "Why Americas Gold And Silver Fell 54% Even As Sales Rose",
+   "publisher": "Simply Wall St.",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/why-americas-gold-silver-fell-190757884.html",
+   "published": "2026-12-05T19:07:57+00:00",
+   "score": 0.0,
+   "summary": "Americas Gold and Silver föll 54 procent trots högre försäljning."
+  },
+  {
    "id": "49830d8344c0972c",
    "ticker": "ARM",
    "title": "Is Arm Holdings (ARM) Stock Rich Or Reasonable On Sales?",
@@ -1875,6 +2847,16 @@
    "summary": "Micron har bara två DRAM-konkurrenter kvar; strukturellt positivt."
   },
   {
+   "id": "dc80dc10f0bf9a20",
+   "ticker": "MU",
+   "title": "Micron Is Down 11% in a Month. Goldman Sachs Just Upgraded It to Buy With a $1,100 Target. Can MU Get Back to $800?",
+   "publisher": "24/7 Wall St.",
+   "link": "https://247wallst.com/investing/2026/12/05/micron-is-down-11-in-a-month-goldman-sachs-just-upgraded-it-to-buy-with-a-1100-target-can-mu-get-back-to-800/",
+   "published": "2026-12-05T14:42:12+00:00",
+   "score": 0.05,
+   "summary": "Goldman uppgraderar Micron till köp med 1 100 dollar i mål."
+  },
+  {
    "id": "e0b3c78cf37f3b55",
    "ticker": "SMCI",
    "title": "Supermicro Stock Faces Dense Storage Launch And Compliance Questions",
@@ -1923,6 +2905,16 @@
    "published": "2026-12-05T12:57:28+00:00",
    "score": 0.0,
    "summary": "AstraZenecas viktminskningspiller har tolerabilitetsrisk i fas 3."
+  },
+  {
+   "id": "e442b909779710d2",
+   "ticker": "GEV",
+   "title": "Rothschild & Co Redburn Just Cut Its GE Vernova Target From $1,200 to $590",
+   "publisher": "TIKR",
+   "link": "https://www.tikr.com/blog/rothschild-co-redburn-just-cut-its-ge-vernova-target-from-1200-to-590?ref=yahoofinance&tlnk=yf-261205-5mm7hm45",
+   "published": "2026-12-05T12:56:06+00:00",
+   "score": -0.2,
+   "summary": "Redburn sänker GE Vernovas mål kraftigt från 1 200 till 590 dollar."
   },
   {
    "id": "b8173559e59fd35e",
@@ -1975,6 +2967,26 @@
    "summary": "Läkemedelsindustrin går mot alternativ till djurförsök; ingen direkt effekt."
   },
   {
+   "id": "e5b19965402846de",
+   "ticker": "CSCO",
+   "title": "Cisco Stock And AI Infrastructure Names Worth Watching Before the Fed Decision",
+   "publisher": "Simply Wall St.",
+   "link": "https://finance.yahoo.com/technology/ai/articles/cisco-stock-ai-infrastructure-names-091257898.html",
+   "published": "2026-12-05T09:12:57+00:00",
+   "score": 0.0,
+   "summary": "AI-infrastrukturaktier i fokus inför Fed och möjlig räntehöjning."
+  },
+  {
+   "id": "8fc61e03f1ee97e7",
+   "ticker": "NOVN.SW",
+   "title": "Late Stage Trial Wins Could Be A Game Changer For Novartis Stock (SWX:NOVN)",
+   "publisher": "Simply Wall St.",
+   "link": "https://finance.yahoo.com/healthcare/articles/stage-trial-wins-could-game-081406085.html",
+   "published": "2026-12-05T08:14:06+00:00",
+   "score": 0.2,
+   "summary": "Novartis positiva fas III-resultat för remibrutinib och Leqvio."
+  },
+  {
    "id": "b3c5d06ca3c79c50",
    "ticker": "ARM",
    "title": "Arm Is the Real Loser in OpenAI’s Revenue Stall. SoftBank Has Pledged 72% of Arm",
@@ -2013,6 +3025,16 @@
    "published": "2026-12-04T22:52:09+00:00",
    "score": -0.05,
    "summary": "Nvidia föll 7,6% trots Goldman-beröm."
+  },
+  {
+   "id": "6a324988d9036a99",
+   "ticker": "MSTR",
+   "title": "Strategy Sinks 9% as Bitcoin Hits 28-Month Low on Quantum Fears: Saylor Says There’s “No Credible Quantum Computer”",
+   "publisher": "TIKR",
+   "link": "https://www.tikr.com/blog/strategy-sinks-9-as-bitcoin-hits-28-month-low-on-quantum-fears-saylor-says-theres-no-credible-quantum-computer?ref=yahoofinance&tlnk=yf-261204-9gp2mqp9",
+   "published": "2026-12-04T22:50:44+00:00",
+   "score": -0.1,
+   "summary": "Strategy föll 9 procent när bitcoin nådde 28-månaderslägsta på kvantoro."
   },
   {
    "id": "fd9f5e53666a37d7",
@@ -2143,6 +3165,16 @@
    "published": "2026-12-04T18:42:02+00:00",
    "score": 0.05,
    "summary": "Disney värvar före detta Walmart-chef till styrelsen."
+  },
+  {
+   "id": "5c5ea60b30c28678",
+   "ticker": "AVGO",
+   "title": "Earnings Calendar Spotlight On SailPoint As Security Software Stocks Shine",
+   "publisher": "Investor's Business Daily",
+   "link": "https://www.investors.com/research/earnings-preview/broadcom-stock-ciena-freefall-fiscal-q4-earnings-adobe-ciena/?src=A00220&yptr=yahoo",
+   "published": "2026-12-04T17:55:00+00:00",
+   "score": 0.0,
+   "summary": "Broadcom lockar inte köpare inför rapport."
   },
   {
    "id": "9b3de71a9206ba2d",
@@ -2293,996 +3325,6 @@
    "published": "2026-12-04T16:31:43+00:00",
    "score": 0.15,
    "summary": "AI-kryptorisker och bitcoinfall kan stärka guld som trygg hamn."
-  },
-  {
-   "id": "2daefe163b690bec",
-   "ticker": "TSLA",
-   "title": "Tesla rolls out assisted-driving upgrade in China in regulatory breakthrough",
-   "publisher": "Investing.com Stocks",
-   "link": "https://www.investing.com/news/stock-market-news/tesla-to-deliver-assisted-driving-upgrade-in-china-5066884",
-   "published": "2026-12-04T16:31:16+00:00",
-   "score": 0.3,
-   "summary": "Tesla lanserar förarassistansuppgradering i Kina efter regulatoriskt genombrott."
-  },
-  {
-   "id": "965894de756a3927",
-   "ticker": null,
-   "title": "Crypto rout unlikely to fuel unwind of stablecoin Treasury holdings",
-   "publisher": "Investing.com Economy",
-   "link": "https://www.investing.com/news/economy-news/crypto-rout-unlikely-to-fuel-unwind-of-stablecoin-treasury-holdings-5067713",
-   "published": "2026-12-04T16:30:58+00:00",
-   "score": 0.0,
-   "summary": "Kryptoras väntas inte tvinga stablecoin-utfärdare att sälja statspapper."
-  },
-  {
-   "id": "e2797bdf0bf8437d",
-   "ticker": "NKE",
-   "title": "Moody’s downgrades Nike as China sales tumble, reinforcing pressure on CEO Hill",
-   "publisher": "Investing.com Stocks",
-   "link": "https://www.investing.com/news/stock-market-news/moodys-downgrades-nike-to-a3-on-prolonged-turnaround-keeps-negative-outlook-5065994",
-   "published": "2026-12-04T16:30:24+00:00",
-   "score": -0.3,
-   "summary": "Moody's sänker Nike när Kinaförsäljningen rasar; press på VD Hill."
-  },
-  {
-   "id": "82df25acc9783a8f",
-   "ticker": null,
-   "title": "Denmark stocks higher at close of trade; OMX Copenhagen 20 up 0.04%",
-   "publisher": "Investing.com Stocks",
-   "link": "https://www.investing.com/news/stock-market-news/denmark-stocks-higher-at-close-of-trade-omx-copenhagen-20-up-004-5067709",
-   "published": "2026-12-04T16:30:04+00:00",
-   "score": 0.0,
-   "summary": "Köpenhamnsbörsen i stort sett oförändrad vid stängning."
-  },
-  {
-   "id": "722c554b5fbb960d",
-   "ticker": "ASML.AS",
-   "title": "Dutch reject U.S. tweaks to ASML China curbs in Match Act, Bloomberg reports",
-   "publisher": "Investing.com",
-   "link": "https://finance.yahoo.com/economy/policy/articles/dutch-reject-u-tweaks-asml-162839258.html",
-   "published": "2026-12-04T16:28:39+00:00",
-   "score": -0.4,
-   "summary": "Nederländerna avvisar USA:s mildring av ASML-exportrestriktioner mot Kina; risk för hårdare krav."
-  },
-  {
-   "id": "e6c07f2e358d9948",
-   "ticker": null,
-   "title": "Fund manager reveals surprising investment to pair with AI stocks",
-   "publisher": "TheStreet",
-   "link": "https://www.thestreet.com/investing/fund-manager-reveals-surprising-investment-to-pair-with-ai-stocks",
-   "published": "2026-12-04T16:26:03+00:00",
-   "score": 0.0,
-   "summary": "Fondförvaltare ger allmänna placeringstips vid sidan av AI-aktier."
-  },
-  {
-   "id": "9fb4fc59cc3125e5",
-   "ticker": "MSFT",
-   "title": "OpenAI's Revenue Shortfall Exposes Major Risk for AI Stocks",
-   "publisher": "GuruFocus.com",
-   "link": "https://finance.yahoo.com/technology/ai/articles/openais-revenue-shortfall-exposes-major-162504898.html",
-   "published": "2026-12-04T16:25:04+00:00",
-   "score": -0.3,
-   "summary": "OpenAI:s intäktsunderskott lyfter risken för AI-aktier, inklusive Microsoft."
-  },
-  {
-   "id": "b4251d3953974092",
-   "ticker": "HOOD",
-   "title": "US regulator unveils prediction market rules for bets on activities including gaming, war",
-   "publisher": "Investing.com Economy",
-   "link": "https://www.investing.com/news/economy-news/us-regulator-unveils-prediction-market-rules-for-bets-onactivities-including-gaming-war-5067632",
-   "published": "2026-12-04T16:24:28+00:00",
-   "score": 0.1,
-   "summary": "Amerikansk tillsynsmyndighet presenterar regler för prediktionsmarknader; svagt positivt för Robinhood."
-  },
-  {
-   "id": "0df76e4ace21a119",
-   "ticker": "AMZN",
-   "title": "Amazon retail division sees job cuts, again",
-   "publisher": "Retail Dive",
-   "link": "https://www.retaildive.com/news/amazon-hundreds-job-cuts-retail-hr/876352/",
-   "published": "2026-12-04T16:24:00+00:00",
-   "score": 0.0,
-   "summary": "Amazon drar ned hundratals roller i detaljhandel och HR; marginellt."
-  },
-  {
-   "id": "1c9467fa68a834ba",
-   "ticker": "TSLA",
-   "title": "What a combined Tesla and SpaceX would look like in one chart",
-   "publisher": "Yahoo Finance",
-   "link": "https://finance.yahoo.com/technology/article/what-a-combined-tesla-and-spacex-would-look-like-in-one-chart-162156624.html",
-   "published": "2026-12-04T16:21:56+00:00",
-   "score": 0.0,
-   "summary": "Tesla och SpaceX är fortfarande i fusionssamtal; osäkert utfall."
-  },
-  {
-   "id": "134fc342eee621a0",
-   "ticker": "TSLA",
-   "title": "Tesla Falls 3% as Chair Says No SpaceX Merger Yet: “We Cannot Guarantee That We Will”",
-   "publisher": "TIKR",
-   "link": "https://www.tikr.com/blog/tesla-falls-3-as-chair-says-no-spacex-merger-yet-we-cannot-guarantee-that-we-will?ref=yahoofinance&tlnk=yf-261204-hf7fq6qp",
-   "published": "2026-12-04T16:18:21+00:00",
-   "score": -0.3,
-   "summary": "Tesla föll 3 procent efter att styrelseordförande inte kunde garantera SpaceX-fusion."
-  },
-  {
-   "id": "378508e20ff73d3e",
-   "ticker": "SMCI",
-   "title": "Super Micro Sinks 6%, Dell Down 4% as Reported OpenAI Revenue Shortfall Hits AI Server Makers",
-   "publisher": "TIKR",
-   "link": "https://www.tikr.com/blog/super-micro-sinks-6-dell-down-4-as-reported-openai-revenue-shortfall-hits-ai-server-makers?ref=yahoofinance&tlnk=yf-261204-qffgvwpm",
-   "published": "2026-12-04T16:17:47+00:00",
-   "score": -0.4,
-   "summary": "Super Micro föll 6 procent efter rapport om OpenAI:s intäktsstagnation."
-  },
-  {
-   "id": "f464ba87bbf45c06",
-   "ticker": "MSTR",
-   "title": "Strategy’s Saylor Calls Bitcoin Quantum Fears a Marketing Campaign for Anthropic",
-   "publisher": "CryptoProwl",
-   "link": "https://www.cryptoprowl.com/releases/strategys-saylor-calls-bitcoin-quantum-fears-a-marketing-campaign-for-anthropic-8237",
-   "published": "2026-12-04T16:16:00+00:00",
-   "score": -0.05,
-   "summary": "Saylor avfärdar kvantoro kring bitcoin; ingen ny information."
-  },
-  {
-   "id": "1fb1b5d301944e73",
-   "ticker": null,
-   "title": "Treasury yields are falling Friday, but don’t blame the ugly jobs report",
-   "publisher": "MarketWatch",
-   "link": "https://www.marketwatch.com/story/treasury-yields-are-falling-friday-but-dont-blame-the-ugly-jobs-report-c0a06f11?mod=mw_rss_topstories",
-   "published": "2026-12-04T16:16:00+00:00",
-   "score": 0.1,
-   "summary": "Statsräntor faller; aktiesvaghet gör en del av Feds åtstramning."
-  },
-  {
-   "id": "5790eab2bc6b51f8",
-   "ticker": "GC=F",
-   "title": "BG Gold lists in Toronto after C$52.4 million IPO backed by Citadel",
-   "publisher": "Proactive",
-   "link": "https://www.proactiveinvestors.com/companies/news/1103009/bg-gold-lists-in-toronto-after-c-52-4-million-ipo-backed-by-citadel-1103009.html",
-   "published": "2026-12-04T16:15:00+00:00",
-   "score": 0.0,
-   "summary": "BG Gold noteras i Toronto efter IPO; ingen påverkan på guldpriset."
-  },
-  {
-   "id": "9d73e951017e3a0c",
-   "ticker": null,
-   "title": "Fed rate hike seen next week, with two on tap in 2027",
-   "publisher": "Investing.com Economy",
-   "link": "https://www.investing.com/news/economy-news/fed-seen-sticking-to-rate-hike-next-week-5067579",
-   "published": "2026-12-04T16:12:25+00:00",
-   "score": -0.3,
-   "summary": "Fed väntas höja räntan nästa vecka och två gånger 2027; riskavig."
-  },
-  {
-   "id": "5efac5f13002c140",
-   "ticker": "AMD",
-   "title": "What Explains Thursday's Move In AMD Stock?",
-   "publisher": "Trefis",
-   "link": "https://www.trefis.com/stock/amd/articles/631465/what-explains-thursday-s-move-in-amd-stock/2026-12-04",
-   "published": "2026-12-04T16:11:13+00:00",
-   "score": 0.0,
-   "summary": "AMD steg 7 procent på torsdagen utan eget bolagsnytt; vände ned på fredagen."
-  },
-  {
-   "id": "f6ca13ba70620a26",
-   "ticker": "TSLA",
-   "title": "Tesla’s Annual Meeting Proved It Needs a SpaceX Bailout",
-   "publisher": "Barrons.com",
-   "link": "https://www.barrons.com/articles/tesla-stock-price-annual-meeting-spacex-0f4028f8?siteid=yhoof2&yptr=yahoo",
-   "published": "2026-12-04T16:07:00+00:00",
-   "score": -0.1,
-   "summary": "Barron's: Tesla behöver SpaceX-räddning, kursen drivs av stämning."
-  },
-  {
-   "id": "f72950c6793c544b",
-   "ticker": "MSTR",
-   "title": "Bitcoin flirts with breaking $50,000 mark after 'largest capitulation' ever",
-   "publisher": "CNBC Top News",
-   "link": "https://www.cnbc.com/2026/12/04/bitcoin-price-today-quantum-fears.html",
-   "published": "2026-12-04T16:03:54+00:00",
-   "score": -0.3,
-   "summary": "Bitcoin närmar sig 50 000 efter största kapitulationen någonsin; negativt för Strategy."
-  },
-  {
-   "id": "b56c7b578afa5090",
-   "ticker": "MU",
-   "title": "Micron Is Up 126% This Year After a Sharp Rebound. Where’s the Price Target Now?",
-   "publisher": "24/7 Wall St.",
-   "link": "https://247wallst.com/investing/2026/12/04/micron-is-up-158-this-year-after-a-sharp-rebound-wheres-the-price-target-now/",
-   "published": "2026-12-04T16:03:00+00:00",
-   "score": 0.1,
-   "summary": "Micron-VD ser minnesbrist till 2028; rekordstark kursutveckling i år."
-  },
-  {
-   "id": "0c83b7501c060f0d",
-   "ticker": "ORCL",
-   "title": "Why CoreWeave and Oracle Are Most Exposed From OpenAI Worries",
-   "publisher": "Barrons.com",
-   "link": "https://www.barrons.com/articles/coreweave-stock-price-oracle-openai-416630b3?siteid=yhoof2&yptr=yahoo",
-   "published": "2026-12-04T16:01:00+00:00",
-   "score": -0.4,
-   "summary": "CoreWeave och Oracle mest utsatta av OpenAI-oro på grund av skuldsättning."
-  },
-  {
-   "id": "7e0e818958f69d2f",
-   "ticker": "AMZN",
-   "title": "Gemini Considers Moving From Cloudflare to AWS After CEO’s Crypto Warning",
-   "publisher": "CryptoProwl",
-   "link": "https://www.cryptoprowl.com/releases/gemini-considers-moving-from-cloudflare-to-aws-after-ceos-crypto-warning-8236",
-   "published": "2026-12-04T15:59:00+00:00",
-   "score": 0.05,
-   "summary": "Gemini överväger flytt från Cloudflare till AWS; litet plus för Amazon."
-  },
-  {
-   "id": "41db0e02ff63edc7",
-   "ticker": "MU",
-   "title": "Trump Administration ‘Could Not Clear a Path’ for SK Hynix’s $45 Billion New York Chip Plant, Says NY Governor’s Office. The Stock Is Tumbling 8% Now",
-   "publisher": "24/7 Wall St.",
-   "link": "https://247wallst.com/investing/2026/12/04/trump-administration-could-not-clear-a-path-for-sk-hynixs-45-billion-new-york-chip-plant-says-ny-governors-office-the-stock-is-tumbling-8-now/",
-   "published": "2026-12-04T15:58:22+00:00",
-   "score": -0.4,
-   "summary": "SK Hynix 45 miljarder dollar-fabrik i New York skrotas; Micron faller."
-  },
-  {
-   "id": "e48e742ea556382b",
-   "ticker": "MU",
-   "title": "Goldman Sachs makes a bold $1,100 call on Micron stock",
-   "publisher": "GuruFocus.com",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/goldman-sachs-makes-bold-1-155615075.html",
-   "published": "2026-12-04T15:56:15+00:00",
-   "score": 0.2,
-   "summary": "Goldman höjer Micron med målpris 1 100 dollar inför rapporten."
-  },
-  {
-   "id": "1b21685c4c6010d6",
-   "ticker": "MSFT",
-   "title": "Azure Acceleration Validates Microsoft’s (MSFT) AI Capex Strategy",
-   "publisher": "Insider Monkey",
-   "link": "https://finance.yahoo.com/technology/ai/articles/azure-acceleration-validates-microsoft-msft-155532523.html",
-   "published": "2026-12-04T15:55:32+00:00",
-   "score": 0.05,
-   "summary": "Investerarbrev lyfter Azure-tillväxt; ingen ny information."
-  },
-  {
-   "id": "8dcc9ca6dfa1fdb0",
-   "ticker": "NVDA",
-   "title": "Why Goldman's tone on Nvidia just shifted after Jensen's hearing",
-   "publisher": "Yahoo Finance Video",
-   "link": "https://finance.yahoo.com/video/why-goldmans-tone-on-nvidia-just-shifted-after-jensens-hearing-155300468.html",
-   "published": "2026-12-04T15:53:00+00:00",
-   "score": 0.0,
-   "summary": "Goldmans ton om Nvidia skiftar efter Huangs förhör; blandade signaler."
-  },
-  {
-   "id": "df68348023c674d3",
-   "ticker": "COIN",
-   "title": "Before the bell: No rescue for Bitcoin ahead of jobs report",
-   "publisher": "TheStreet",
-   "link": "https://www.thestreet.com/crypto/markets/before-the-bell-no-rescue-for-bitcoin-ahead-of-jobs-report-",
-   "published": "2026-12-04T15:52:20+00:00",
-   "score": -0.3,
-   "summary": "Bitcoin faller vidare med över en miljard dollar i fondutflöden."
-  },
-  {
-   "id": "7e5cac0e4ee6251e",
-   "ticker": "AMD",
-   "title": "AMD Sinks 9% as OpenAI Revenue Slowdown Report Revives AI Spending Fears",
-   "publisher": "TIKR",
-   "link": "https://www.tikr.com/blog/amd-sinks-9-as-openai-revenue-slowdown-report-revives-ai-spending-fears?ref=yahoofinance&tlnk=yf-261204-g697rv8v",
-   "published": "2026-12-04T15:51:24+00:00",
-   "score": -0.4,
-   "summary": "AMD föll 9 procent när OpenAI-rapport väcker AI-investeringsoro."
-  },
-  {
-   "id": "1a6ed2f05fe21d4f",
-   "ticker": "COIN",
-   "title": "Why Coinbase declared a 'code red': CSO talks quantum readiness",
-   "publisher": "Yahoo Finance Video",
-   "link": "https://finance.yahoo.com/video/why-coinbase-declared-a-code-red-cso-talks-quantum-readiness-155054214.html",
-   "published": "2026-12-04T15:50:54+00:00",
-   "score": 0.0,
-   "summary": "Coinbase förbereder sig för kvantrisker; ingen direkt kurspåverkan."
-  },
-  {
-   "id": "628987e198bde330",
-   "ticker": "NVDA",
-   "title": "Stocks slip on Nvidia filing delay",
-   "publisher": "Investing.com Economy",
-   "link": "https://www.investing.com/news/economy-news/asian-shares-rise-on-tech-rally-bitcoin-extends-fall-on-encryption-fear-5065978",
-   "published": "2026-12-04T15:48:37+00:00",
-   "score": -0.2,
-   "summary": "Aktier faller på försenad Nvidia-inlämning."
-  },
-  {
-   "id": "65131faa8a20d8c7",
-   "ticker": "ARM",
-   "title": "Short Seller Hunterbrook Is Betting Against Arm Stock",
-   "publisher": "24/7 Wall St.",
-   "link": "https://247wallst.com/investing/2026/12/04/short-seller-hunterbrook-is-betting-against-arm-stock/",
-   "published": "2026-12-04T15:48:34+00:00",
-   "score": -0.3,
-   "summary": "Blankaren Hunterbrook satsar mot Arm och anklagar SoftBank för intäktsuppblåsning."
-  },
-  {
-   "id": "670d22b6f31c181e",
-   "ticker": "TQQQ",
-   "title": "S&P 500 falls 1%, Nasdaq slides 2% as investors move out of Nvidia and other AI stocks: Live updates",
-   "publisher": "CNBC Top News",
-   "link": "https://www.cnbc.com/2026/12/03/stock-market-today-live-updates.html",
-   "published": "2026-12-04T15:47:29+00:00",
-   "score": -0.4,
-   "summary": "Nasdaq föll 2% när AI-aktier såldes av; negativt för breda techindex på kort sikt."
-  },
-  {
-   "id": "2933d3803bc88e45",
-   "ticker": "ORCL",
-   "title": "Oracle Stock Just Fell Nearly 7%, and Its AI Spending Raises Questions About the Dividend",
-   "publisher": "24/7 Wall St.",
-   "link": "https://247wallst.com/investing/2026/12/04/oracle-stock-just-fell-nearly-7-and-its-ai-spending-raises-questions-about-the-dividend/",
-   "published": "2026-12-04T15:47:07+00:00",
-   "score": -0.3,
-   "summary": "Oracle föll nära 7 procent; AI-utgifter väcker frågor om utdelningen."
-  },
-  {
-   "id": "3e752d5c1f1cff30",
-   "ticker": "TSLA",
-   "title": "Tesla Robotaxi Business Could Help Fund Other Growth Initiatives, Oppenheimer Says",
-   "publisher": "MT Newswires",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/tesla-robotaxi-business-could-help-154705796.html",
-   "published": "2026-12-04T15:47:05+00:00",
-   "score": 0.1,
-   "summary": "Oppenheimer: robotaxi kan finansiera Teslas övriga tillväxtsatsningar."
-  },
-  {
-   "id": "ca175797b967727e",
-   "ticker": "MU",
-   "title": "Micron Sinks 6% as Report of OpenAI Sales Shortfall Revives AI Spending Fears",
-   "publisher": "TIKR",
-   "link": "https://www.tikr.com/blog/micron-sinks-6-as-report-of-openai-sales-shortfall-revives-ai-spending-fears?ref=yahoofinance&tlnk=yf-261204-g3vpxcf8",
-   "published": "2026-12-04T15:45:33+00:00",
-   "score": -0.4,
-   "summary": "Micron föll 6 procent efter rapport om OpenAI:s försäljningsunderskott."
-  },
-  {
-   "id": "b0bd1d9e34eaa2fd",
-   "ticker": "NVDA",
-   "title": "Stocks slip on Nvidia filing delay",
-   "publisher": "Reuters",
-   "link": "https://finance.yahoo.com/markets/articles/asian-shares-rise-tech-rally-022321528.html",
-   "published": "2026-12-04T15:44:11+00:00",
-   "score": -0.4,
-   "summary": "Rapport om att Nvidia försenar kvartalsrapporten pressade aktien och marknaden."
-  },
-  {
-   "id": "b1dbc236e7ba830f",
-   "ticker": null,
-   "title": "Jobs market hits the brakes with 'shocking' 6,000 drop in November, clouding the picture for the Fed",
-   "publisher": "CNBC Top News",
-   "link": "https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html",
-   "published": "2026-12-04T15:43:37+00:00",
-   "score": -0.2,
-   "summary": "Oväntat jobbtapp på 6 000 i november ökar tillväxtoro men komplicerar Fed-bilden."
-  },
-  {
-   "id": "ac48cc3cf473f393",
-   "ticker": "AMD",
-   "title": "AMD declines 9% amid a broad semiconductor and AI-stock selloff",
-   "publisher": "Seeking Alpha",
-   "link": "https://seekingalpha.com/news/4679557-amd-declines-9-percent-amid-a-broad-semiconductor-and-ai-stock-selloff?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
-   "published": "2026-12-04T15:43:19+00:00",
-   "score": -0.4,
-   "summary": "AMD föll 9% i bred halvledar- och AI-försäljning."
-  },
-  {
-   "id": "65688caabe3ea50e",
-   "ticker": "COIN",
-   "title": "Why you don't have to chase every headline of Wall Street's wild week",
-   "publisher": "Yahoo Finance Video",
-   "link": "https://finance.yahoo.com/video/why-you-dont-have-to-chase-every-headline-of-wall-streets-wild-week-154158931.html",
-   "published": "2026-12-04T15:41:58+00:00",
-   "score": -0.05,
-   "summary": "Allmän kommentar om volatil börsvecka; ingen ny information."
-  },
-  {
-   "id": "65df6fb56a97710d",
-   "ticker": null,
-   "title": "November payrolls weakness looks distorted by data quality issues, Pantheon Macro says",
-   "publisher": "Seeking Alpha",
-   "link": "https://seekingalpha.com/news/4679611-november-payrolls-weakness-looks-distorted-by-data-quality-issues-pantheon-macro-says?utm_source=feed_news_all&utm_medium=referral&feed_item_type=news",
-   "published": "2026-12-04T15:41:17+00:00",
-   "score": 0.1,
-   "summary": "Svaga jobbsiffror kan bero på datakvalitet, vilket dämpar oron något."
-  },
-  {
-   "id": "a82a38d0c1e88946",
-   "ticker": "NVDA",
-   "title": "Trump says Huang should remain at Nvidia, but his full-throated defense is softening",
-   "publisher": "Yahoo Finance",
-   "link": "https://finance.yahoo.com/markets/article/trump-says-huang-should-remain-at-nvidia-but-his-full-throated-defense-is-softening-153958511.html",
-   "published": "2026-12-04T15:39:58+00:00",
-   "score": -0.15,
-   "summary": "Trumps stöd för Huang är svalare; fortsatt politisk osäkerhet kring Nvidia."
-  },
-  {
-   "id": "e81cb0e84bab8a3b",
-   "ticker": "AVGO",
-   "title": "Broadcom Sinks 9% as Report Says OpenAI’s Revenue Stalled at $50 Billion",
-   "publisher": "TIKR",
-   "link": "https://www.tikr.com/blog/broadcom-sinks-9-as-report-says-openais-revenue-stalled-at-50-billion?ref=yahoofinance&tlnk=yf-261204-9mrrc2x7",
-   "published": "2026-12-04T15:39:53+00:00",
-   "score": -0.5,
-   "summary": "Broadcom föll 9% efter rapport om att OpenAI:s intäkter stagnerat."
-  },
-  {
-   "id": "8529ac39cb850660",
-   "ticker": "NVDA",
-   "title": "Jensen Huang Admits “The Company That We Became Is Not the Company I Built.” Nvidia’s Compliance Bill Is Coming",
-   "publisher": "TIKR",
-   "link": "https://www.tikr.com/blog/jensen-huang-admits-the-company-that-we-became-is-not-the-company-i-built-nvidias-compliance-bill-is-coming?ref=yahoofinance&tlnk=yf-261204-h4g549mc",
-   "published": "2026-12-04T15:38:46+00:00",
-   "score": -0.2,
-   "summary": "Huang erkänner växande efterlevnadskostnader efter senatsförhöret; regulatorisk risk för Nvidia."
-  },
-  {
-   "id": "1a03cd310ca167e0",
-   "ticker": "MU",
-   "title": "OpenAI Revenue Warning Sends Nvidia, AMD and Micron Stocks Tumbling",
-   "publisher": "GuruFocus.com",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/openai-revenue-warning-sends-nvidia-153700256.html",
-   "published": "2026-12-04T15:37:00+00:00",
-   "score": -0.5,
-   "summary": "OpenAI:s intäktsvarning skickar Nvidia, AMD och Micron ned kraftigt."
-  },
-  {
-   "id": "23727c7eccfda91b",
-   "ticker": "TQQQ",
-   "title": "Nasdaq slides as Nvidia, OpenAI fuel fresh AI jitters",
-   "publisher": "Investing.com Economy",
-   "link": "https://www.investing.com/news/economy-news/wall-st-futures-retreat-as-openai-report-rekindles-ai-concerns-5066825",
-   "published": "2026-12-04T15:36:55+00:00",
-   "score": -0.4,
-   "summary": "Nasdaq faller när Nvidia och OpenAI föder ny AI-oro."
-  },
-  {
-   "id": "c63b95bbc6c131a5",
-   "ticker": "NVDA",
-   "title": "Nvidia investors should watch out for these key dates after Huang's hearing",
-   "publisher": "Yahoo Finance Video",
-   "link": "https://finance.yahoo.com/video/nvidia-investors-should-watch-out-for-these-key-dates-after-huangs-hearing-153631410.html",
-   "published": "2026-12-04T15:36:31+00:00",
-   "score": -0.1,
-   "summary": "Viktiga datum framöver för Nvidia, inklusive möjlig rapportförsening; osäkerhet."
-  },
-  {
-   "id": "0e87da3dddbb97b1",
-   "ticker": null,
-   "title": "Anthropic Gets Fast-Tracked Into The Nasdaq-100 Just Weeks After Its IPO. Elon Musk's SpaceX Got The Same Treatment.",
-   "publisher": "International Business Times",
-   "link": "https://www.ibtimes.com/anthropic-nasdaq-100-index-fund-purchases-3810521",
-   "published": "2026-12-04T15:34:55+00:00",
-   "score": 0.0,
-   "summary": "Anthropic snabbinkluderas i Nasdaq-100 den 21 dec; indexflöden men begränsad bred effekt."
-  },
-  {
-   "id": "e8e0fdd1ae9e656f",
-   "ticker": "SMCI",
-   "title": "How Much Could You Lose In Super Micro Stock?",
-   "publisher": "Trefis",
-   "link": "https://www.trefis.com/stock/smci/articles/631312/how-much-could-you-lose-in-super-micro-stock/2026-12-04",
-   "published": "2026-12-04T15:32:51+00:00",
-   "score": -0.1,
-   "summary": "Super Micro har tappat nästan hälften sedan toppen i juni."
-  },
-  {
-   "id": "02b388962f008563",
-   "ticker": "TTE.PA",
-   "title": "TTE Projects Increase in Electricity Demand: Are Utilities Ready?",
-   "publisher": "Zacks",
-   "link": "https://finance.yahoo.com/energy/articles/tte-projects-increase-electricity-demand-153100314.html",
-   "published": "2026-12-04T15:31:00+00:00",
-   "score": 0.05,
-   "summary": "TotalEnergies ser elbehovet mer än fördubblas till 2060; långsiktigt."
-  },
-  {
-   "id": "62d23011f54845c2",
-   "ticker": "CL=F",
-   "title": "Magnolia Oil & Gas Corp (MGY) Down 3.4% Since Last Earnings Report: Can It Rebound?",
-   "publisher": "Zacks",
-   "link": "https://finance.yahoo.com/energy/articles/magnolia-oil-gas-corp-mgy-153023570.html",
-   "published": "2026-12-04T15:30:23+00:00",
-   "score": 0.0,
-   "summary": "Magnolia Oil & Gas har fallit sedan rapporten; ingen oljeprispåverkan."
-  },
-  {
-   "id": "ca03f90706544738",
-   "ticker": "UBER",
-   "title": "Uber (UBER) Down 5% Since Last Earnings Report: Can It Rebound?",
-   "publisher": "Zacks",
-   "link": "https://finance.yahoo.com/markets/stocks/articles/uber-uber-down-5-since-153014597.html",
-   "published": "2026-12-04T15:30:14+00:00",
-   "score": 0.0,
-   "summary": "Uber har fallit 5 procent sedan senaste rapporten; inget nytt."
-  },
-  {
-   "id": "56b54c41185c3897",
-   "ticker": null,
-   "title": "S&P/TSX Composite Index Higher in Mid-Morning Trade as Telecommunications Shares Jump",
-   "publisher": "MT Newswires",
-   "link": "https://finance.yahoo.com/markets/world-indices/articles/p-tsx-composite-index-higher-152907499.html",
-   "published": "2026-12-04T15:29:07+00:00",
-   "score": 0.0,
-   "summary": "Toronto-börsen steg på telekomaktier; ingen tydlig påverkan på listan."
-  },
-  {
-   "id": "c8a2e9f14786b494",
-   "ticker": "TSLA",
-   "title": "Tesla’s Chair Just Threw Cold Water on a Tesla-SpaceX Merger by Christmas",
-   "publisher": "24/7 Wall St.",
-   "link": "https://247wallst.com/investing/2026/12/04/teslas-chair-just-threw-cold-water-on-a-tesla-spacex-merger-by-christmas/",
-   "published": "2026-12-04T15:28:40+00:00",
-   "score": -0.1,
-   "summary": "Teslas ordförande dämpar förhoppningar om SpaceX-fusion före jul."
-  },
-  {
-   "id": "132eb22ef8a5cc47",
-   "ticker": "META",
-   "title": "How To Protect Meta Stock Gains In Your Savings",
-   "publisher": "Trefis",
-   "link": "https://www.trefis.com/stock/meta/articles/631601/how-to-protect-meta-stock-gains-in-your-savings/2026-12-04",
-   "published": "2026-12-04T15:27:37+00:00",
-   "score": 0.0,
-   "summary": "Allmän artikel om att skydda Meta-vinster; ingen nyhet."
-  },
-  {
-   "id": "358a3af8468751aa",
-   "ticker": "NFLX",
-   "title": "Netflix Stock Is Down 45%. Is It Time to Press Play?",
-   "publisher": "Motley Fool",
-   "link": "https://www.fool.com/investing/2026/12/04/netflix-stock-is-down-45-is-it-time-to-press-play/",
-   "published": "2026-12-04T15:24:02+00:00",
-   "score": 0.0,
-   "summary": "Opinionstext om Netflix efter nedgång; ingen ny information."
-  },
-  {
-   "id": "69825e8e04194ae1",
-   "ticker": "AMD",
-   "title": "Intel shares fall as OpenAI revenue concerns trigger semiconductor sell-off",
-   "publisher": "Proactive",
-   "link": "https://www.proactiveinvestors.com/companies/news/1103005/intel-shares-fall-as-openai-revenue-concerns-trigger-semiconductor-sell-off-1103005.html",
-   "published": "2026-12-04T15:24:00+00:00",
-   "score": -0.4,
-   "summary": "Halvledarsäljet på OpenAI-oro drar ned Intel och sektorn."
-  },
-  {
-   "id": "5aa7f0600e1dd7a7",
-   "ticker": "NVDA",
-   "title": "Friday rundown: Weak jobs report and tech sector getting hit",
-   "publisher": "Yahoo Finance Video",
-   "link": "https://finance.yahoo.com/video/friday-rundown-weak-jobs-report-and-tech-sector-getting-hit-152252543.html",
-   "published": "2026-12-04T15:22:52+00:00",
-   "score": -0.3,
-   "summary": "Svag jobbrapport och techfall pressar Nvidia och AMD."
-  },
-  {
-   "id": "331adcb39cf11fc2",
-   "ticker": "TQQQ",
-   "title": "Wall Street stocks fall after new AI fears spook investors",
-   "publisher": "FT Markets",
-   "link": "https://www.ft.com/content/d4683754-27ca-4f4a-af3c-665924c0580f?syn-25a6b1a6=1",
-   "published": "2026-12-04T15:22:14+00:00",
-   "score": -0.5,
-   "summary": "Nasdaq 100 föll 2,3 procent när chipbolag som Nvidia och AMD gav efter."
-  },
-  {
-   "id": "1034c10819e05eb6",
-   "ticker": "SOXL",
-   "title": "Fears over OpenAI's revenue target weighs on Nasdaq futures",
-   "publisher": "CNBC Tech",
-   "link": "https://www.cnbc.com/2026/12/04/fears-over-openais-revenue-target-weighs-on-nasdaq-futures.html",
-   "published": "2026-12-04T15:19:13+00:00",
-   "score": -0.5,
-   "summary": "OpenAI:s intäktsmål väcker oro; chip- och neocloud-aktier pressas."
-  },
-  {
-   "id": "77ec516edb2bcb9f",
-   "ticker": "TSLA",
-   "title": "'Pretty foolish': Elon Musk's 2026 election donations topped $500 million, FEC filings reveal",
-   "publisher": "CNBC Top News",
-   "link": "https://www.cnbc.com/2026/12/04/elon-musk-election-spending-republicans-texas-talarico.html",
-   "published": "2026-12-04T15:18:57+00:00",
-   "score": 0.0,
-   "summary": "Musk donerade cirka 515 miljoner dollar till valet 2026; ingen direkt kurseffekt."
-  },
-  {
-   "id": "4b346d820f2c9e43",
-   "ticker": null,
-   "title": "Canada’s economy swings back to job growth after three months of losses",
-   "publisher": "Investing.com Economy",
-   "link": "https://www.investing.com/news/economy-news/canadas-economy-swings-back-to-job-growth-after-three-months-of-losses-5067418",
-   "published": "2026-12-04T15:18:37+00:00",
-   "score": 0.0,
-   "summary": "Kanadas ekonomi tillbaka till jobbtillväxt efter tre månaders förluster."
-  },
-  {
-   "id": "a75425d6b82a1c41",
-   "ticker": null,
-   "title": "The US lost 6,000 jobs in November: The Fed will hike anyway",
-   "publisher": "Yahoo Finance Video",
-   "link": "https://finance.yahoo.com/video/the-us-lost-6000-jobs-in-november-the-fed-will-hike-anyway-151728182.html",
-   "published": "2026-12-04T15:17:28+00:00",
-   "score": -0.3,
-   "summary": "Jobbtapp men analytiker tror ändå på Fed-höjning; stagflationsrisk för marknaden."
-  },
-  {
-   "id": "88d4b64649b3faed",
-   "ticker": "PLTR",
-   "title": "Palantir Stock Monitors Multiple Buy Points. Wall Street Watches.",
-   "publisher": "Investor's Business Daily",
-   "link": "https://www.investors.com/research/ibd-stock-analysis/palantir-stock-pltr-monitors-multiple-buy-points-wall-street-watches/?src=A00220&yptr=yahoo",
-   "published": "2026-12-04T15:17:24+00:00",
-   "score": 0.0,
-   "summary": "Palantir närmar sig köpzoner enligt teknisk analys; ingen nyhet."
-  },
-  {
-   "id": "3281ba66b89fdb9f",
-   "ticker": "GOOGL",
-   "title": "TeraWulf Plans $5B Bond Sale to Fund Anthropic Data Center in Kentucky",
-   "publisher": "CryptoProwl",
-   "link": "https://www.cryptoprowl.com/releases/terawulf-plans-5b-bond-sale-to-fund-anthropic-data-center-in-kentucky-8221",
-   "published": "2026-12-04T15:17:00+00:00",
-   "score": 0.05,
-   "summary": "TeraWulf lånar 5 mdr USD för Anthropic-datacenter; marginellt positivt för AI-infrastruktur."
-  },
-  {
-   "id": "f13f16554e6fc0b3",
-   "ticker": "NVDA",
-   "title": "AI-pressen tilltar på Wall Street: ”Inte vad investerare vill se”",
-   "publisher": "Dagens Industri",
-   "link": "https://www.di.se/nyheter/ai-pressen-tilltar-pa-wall-street-inte-vad-investerare-vill-se/",
-   "published": "2026-12-04T15:16:40+00:00",
-   "score": -0.4,
-   "summary": "AI-bolag rasar på bred front på Wall Street när tillväxtoron återvänder."
-  },
-  {
-   "id": "a36c573df04e9186",
-   "ticker": "AVGO",
-   "title": "This AI Chip Company Could Be the Next Big Winner Nobody Is Paying Attention To",
-   "publisher": "24/7 Wall St.",
-   "link": "https://247wallst.com/investing/2026/12/04/this-ai-chip-company-could-be-the-next-big-winner-nobody-is-paying-attention-to/",
-   "published": "2026-12-04T15:15:35+00:00",
-   "score": 0.05,
-   "summary": "Positiv analytikertext om Broadcom, men överskuggas av dagens fall."
-  },
-  {
-   "id": "0e1222fcebe0beaf",
-   "ticker": "MU",
-   "title": "Micron Reports Dec. 17: The Memory-Cycle Number to Watch",
-   "publisher": "Motley Fool",
-   "link": "https://www.fool.com/investing/2026/12/04/micron-reports-dec-17-the-memory-cycle-number-to-watch/",
-   "published": "2026-12-04T15:15:26+00:00",
-   "score": 0.0,
-   "summary": "Förhandstitt på Microns rapport 17 dec; ingen ny information."
-  },
-  {
-   "id": "1d1a56621c322e61",
-   "ticker": "CL=F",
-   "title": "Brian Sullivan: Why oil could fall to $60 a barrel next year",
-   "publisher": "CNBC Top News",
-   "link": "https://www.cnbc.com/2026/12/04/brian-sullivan-why-oil-could-fall-to-60-a-barrel-next-year.html",
-   "published": "2026-12-04T15:15:11+00:00",
-   "score": -0.2,
-   "summary": "Oljan kan falla mot 60 dollar 2027 på rekordproduktion och ökade OPEC-volymer."
-  },
-  {
-   "id": "650ad34a6d576088",
-   "ticker": "COIN",
-   "title": "Musk Says There’s “No Immediate Risk” to Your Crypto. So Why Did Coinbase Declare a Code Red?",
-   "publisher": "TIKR",
-   "link": "https://www.tikr.com/blog/musk-says-theres-no-immediate-risk-to-your-crypto-so-why-did-coinbase-declare-a-code-red?ref=yahoofinance&tlnk=yf-261204-rwwppvvq",
-   "published": "2026-12-04T15:11:01+00:00",
-   "score": -0.2,
-   "summary": "Coinbase föll 11% efter 'code red' kring kvantsäkerhet; kryptoångest består."
-  },
-  {
-   "id": "11a4f5f8e5cc0e70",
-   "ticker": "GOOGL",
-   "title": "Anthropic Credit Problem Triggers a Stunning Move From Google",
-   "publisher": "GuruFocus.com",
-   "link": "https://finance.yahoo.com/technology/ai/articles/anthropic-credit-problem-triggers-stunning-151049490.html",
-   "published": "2026-12-04T15:10:49+00:00",
-   "score": 0.0,
-   "summary": "Google tar 5 mdr USD risk för att stötta Anthropic; blandad effekt."
-  },
-  {
-   "id": "56ce22081fba314a",
-   "ticker": "NOW",
-   "title": "ServiceNow (NOW) Positioned to Benefit from AI Adoption",
-   "publisher": "Insider Monkey",
-   "link": "https://finance.yahoo.com/technology/ai/articles/servicenow-now-positioned-benefit-ai-151000840.html",
-   "published": "2026-12-04T15:10:00+00:00",
-   "score": 0.0,
-   "summary": "Investerarbrev anser ServiceNow gynnas av AI-användning."
-  },
-  {
-   "id": "cdfd252a07920eda",
-   "ticker": "AMAT",
-   "title": "Applied Materials Sinks 6%, Lam Research Down 7% as OpenAI Revenue Shortfall Hits Chip Stocks",
-   "publisher": "TIKR",
-   "link": "https://www.tikr.com/blog/applied-materials-sinks-6-lam-research-down-7-as-openai-revenue-shortfall-hits-chip-stocks?ref=yahoofinance&tlnk=yf-261204-cw3vww9r",
-   "published": "2026-12-04T15:08:54+00:00",
-   "score": -0.1,
-   "summary": "Applied Materials och Lam föll på OpenAI-intäktsmiss."
-  },
-  {
-   "id": "c87f1799be835214",
-   "ticker": "AMD",
-   "title": "Update: Market Chatter: OpenAI Grapples With Internal Q4 Revenue Target",
-   "publisher": "MT Newswires",
-   "link": "https://finance.yahoo.com/technology/ai/articles/market-chatter-openai-grapples-internal-150653170.html",
-   "published": "2026-12-04T15:06:53+00:00",
-   "score": -0.4,
-   "summary": "OpenAI missar internt Q4-intäktsmål, vilket tynger AI-halvledare."
-  },
-  {
-   "id": "66c983cc7f99226a",
-   "ticker": "MU",
-   "title": "Why Did Micron Stock Jump On Thursday?",
-   "publisher": "Trefis",
-   "link": "https://www.trefis.com/stock/mu/articles/631468/why-did-micron-stock-jump-on-thursday/2026-12-04",
-   "published": "2026-12-04T15:06:35+00:00",
-   "score": 0.0,
-   "summary": "Micron steg 5,8% torsdag utan nyhet; överträffad av dagens fall."
-  },
-  {
-   "id": "da14701212ca4ef6",
-   "ticker": null,
-   "title": "Två sätt att tolka tvärniten – här är sanningen",
-   "publisher": "Dagens Industri",
-   "link": "https://www.di.se/analys/tva-satt-att-tolka-tvarniten-har-ar-sanningen/",
-   "published": "2026-12-04T15:06:33+00:00",
-   "score": -0.1,
-   "summary": "Novemberjobben vände tvärt; arbetsmarknadsbilden nyanseras."
-  },
-  {
-   "id": "67d287b0d394b452",
-   "ticker": "MSFT",
-   "title": "Bill Gates warns Congress that AI will start to erase jobs soon",
-   "publisher": "Yahoo Finance Video",
-   "link": "https://finance.yahoo.com/video/bill-gates-warns-congress-that-ai-will-start-to-erase-jobs-soon-150443748.html",
-   "published": "2026-12-04T15:04:43+00:00",
-   "score": -0.05,
-   "summary": "Bill Gates varnar kongressen för AI-jobbförluster; liten direkt effekt."
-  },
-  {
-   "id": "9321b25f108c6604",
-   "ticker": "NVDA",
-   "title": "What Huang's testimony revealed about Nvidia's succession planning",
-   "publisher": "Yahoo Finance Video",
-   "link": "https://finance.yahoo.com/video/what-huangs-testimony-revealed-about-nvidias-succession-planning-150441149.html",
-   "published": "2026-12-04T15:04:41+00:00",
-   "score": 0.0,
-   "summary": "Huangs vittnande avslöjade tankar om Nvidias successionsplanering."
-  },
-  {
-   "id": "895a170c96a0ac70",
-   "ticker": "MU",
-   "title": "Goldman Sachs Says Micron’s Pullback ‘Creates a Tactical Entry Point.’ Today the Stock Is Down 6% as OpenAI’s Revenue Report Hits Memory Stocks",
-   "publisher": "24/7 Wall St.",
-   "link": "https://247wallst.com/investing/2026/12/04/goldman-sachs-says-microns-pullback-creates-a-tactical-entry-point-today-the-stock-is-down-6-as-openais-revenue-report-hits-memory-stocks/",
-   "published": "2026-12-04T15:03:56+00:00",
-   "score": -0.3,
-   "summary": "Micron ned 6% trots Goldman-köprekommendation efter OpenAI-rapport."
-  },
-  {
-   "id": "259bee557d5b6330",
-   "ticker": "NVDA",
-   "title": "Nvidia, Oracle and other AI stocks fall as new questions emerge about OpenAI’s finances",
-   "publisher": "MarketWatch",
-   "link": "https://www.marketwatch.com/story/nvidia-oracle-and-other-ai-stocks-fall-as-new-questions-emerge-about-openais-finances-b83d696a?mod=mw_rss_topstories",
-   "published": "2026-12-04T15:03:00+00:00",
-   "score": -0.4,
-   "summary": "Nvidia och Oracle faller efter WSJ-rapport om OpenAI:s ekonomi."
-  },
-  {
-   "id": "0e9b1d4c1c7625a4",
-   "ticker": "EURUSD=X",
-   "title": "ECB may need to raise rates into restrictive territory, Nagel says",
-   "publisher": "Investing.com Economy",
-   "link": "https://www.investing.com/news/economy-news/ecb-may-need-to-raise-rates-into-restrictive-territory-nagel-says-5067616",
-   "published": "2026-12-04T15:02:32+00:00",
-   "score": 0.15,
-   "summary": "ECB:s Nagel: räntan kan behöva höjas till restriktiv nivå; stärker euron."
-  },
-  {
-   "id": "50ee0d1282a028fe",
-   "ticker": "GC=F",
-   "title": "BC-Gold Futures",
-   "publisher": "Associated Press",
-   "link": "https://finance.yahoo.com/markets/commodities/articles/bc-gold-futures-150026872.html",
-   "published": "2026-12-04T15:00:26+00:00",
-   "score": 0.0,
-   "summary": "Rutinmässig guldterminsprislista; ingen tydlig riktning."
-  },
-  {
-   "id": "55e63d1c27e04a92",
-   "ticker": "HG=F",
-   "title": "BC-Copper Futures",
-   "publisher": "Associated Press",
-   "link": "https://finance.yahoo.com/markets/commodities/articles/bc-copper-futures-150021701.html",
-   "published": "2026-12-04T15:00:21+00:00",
-   "score": 0.0,
-   "summary": "Rutinmässig kopparterminsprislista."
-  },
-  {
-   "id": "22c244444ff9110d",
-   "ticker": "CL=F",
-   "title": "BC-Crude Oil Futures",
-   "publisher": "Associated Press",
-   "link": "https://finance.yahoo.com/markets/commodities/articles/bc-crude-oil-futures-150015508.html",
-   "published": "2026-12-04T15:00:15+00:00",
-   "score": 0.0,
-   "summary": "Rutinmässig råoljeprislista."
-  },
-  {
-   "id": "7047282fd1f40d1f",
-   "ticker": null,
-   "title": "‘You Three Genuinely Alarm Me’: Warren Grills Trump Nominees as SEC Money Ordered for Cheated Investors Falls Nearly 90%",
-   "publisher": "Benzinga",
-   "link": "https://finance.yahoo.com/economy/policy/articles/three-genuinely-alarm-warren-grills-150009128.html",
-   "published": "2026-12-04T15:00:09+00:00",
-   "score": -0.05,
-   "summary": "Warren grillar Trump-nominerade om SEC:s krympande indrivna belopp."
-  },
-  {
-   "id": "7e9d119cf1261cb4",
-   "ticker": "NVDA",
-   "title": "Nvidia stock drops amid renewed AI trade jitters",
-   "publisher": "Yahoo Finance",
-   "link": "https://finance.yahoo.com/technology/article/nvidia-stock-drops-amid-renewed-ai-trade-jitters-145428155.html",
-   "published": "2026-12-04T14:54:28+00:00",
-   "score": -0.5,
-   "summary": "Nvidia föll över 7 procent när AI-handeln darrar."
-  },
-  {
-   "id": "fb8abba99b63ec49",
-   "ticker": "TSLA",
-   "title": "Tesla shareholders are still waiting for answers about a SpaceX merger",
-   "publisher": "Yahoo Finance Video",
-   "link": "https://finance.yahoo.com/video/tesla-shareholders-are-still-waiting-for-answers-about-a-spacex-merger-145030591.html",
-   "published": "2026-12-04T14:50:30+00:00",
-   "score": -0.1,
-   "summary": "Tesla-aktieägare saknar svar om SpaceX-fusion; fortsatt osäkerhet."
-  },
-  {
-   "id": "ef6a8ba467701dbb",
-   "ticker": "GOOGL",
-   "title": "Jim Cramer: Berkshire Beat the S&P 500 Over 25 Years. “That Is a Real Trouncing”",
-   "publisher": "24/7 Wall St.",
-   "link": "https://247wallst.com/investing/2026/12/04/jim-cramer-berkshire-beat-the-sp-500-over-25-years-that-is-a-real-trouncing/",
-   "published": "2026-12-04T14:48:54+00:00",
-   "score": 0.0,
-   "summary": "Cramer-kommentar om Berkshire mot index; irrelevant för Alphabet."
-  },
-  {
-   "id": "402791e45f839d0c",
-   "ticker": "NVDA",
-   "title": "Trump: Huang faced 'toughest questions that I've seen in a long time'",
-   "publisher": "Yahoo Finance Video",
-   "link": "https://finance.yahoo.com/video/trump-huang-faced-toughest-questions-that-ive-seen-in-a-long-time-143917389.html",
-   "published": "2026-12-04T14:39:17+00:00",
-   "score": 0.0,
-   "summary": "Trump: Huang fick de tuffaste frågorna på länge; hearingen ger blandat intryck."
-  },
-  {
-   "id": "658db5e928698f5d",
-   "ticker": "CL=F",
-   "title": "Mach Natural Resources: high yield, high risk in U.S. energy",
-   "publisher": "Investing.com",
-   "link": "https://finance.yahoo.com/energy/articles/mach-natural-resources-high-yield-143813403.html",
-   "published": "2026-12-04T14:38:13+00:00",
-   "score": 0.0,
-   "summary": "Artikel om oljebolaget Mach Natural Resources; ingen oljeprispåverkan."
-  },
-  {
-   "id": "e49496f9f9fd2409",
-   "ticker": "MSTR",
-   "title": "Bitcoin tumbles to $51,000 as AI security fears wipe billions from crypto market",
-   "publisher": "Proactive",
-   "link": "https://www.proactiveinvestors.com/companies/news/1102997/bitcoin-tumbles-to-51-000-as-ai-security-fears-wipe-190-billion-from-crypto-market-1102997.html",
-   "published": "2026-12-04T14:38:00+00:00",
-   "score": -0.5,
-   "summary": "Bitcoin föll till 51 000 USD, lägsta sedan 2024; hårt för Strategy."
-  },
-  {
-   "id": "2c3d1117a1995da3",
-   "ticker": "MU",
-   "title": "SK hynix Sinks 6% as OpenAI Trails Revenue Targets and Kioxia Eyes U.S. Listing",
-   "publisher": "TIKR",
-   "link": "https://www.tikr.com/blog/sk-hynix-sinks-6-as-openai-trails-revenue-targets-and-kioxia-eyes-u-s-listing?ref=yahoofinance&tlnk=yf-261204-2hcjvwwc",
-   "published": "2026-12-04T14:37:04+00:00",
-   "score": -0.4,
-   "summary": "SK hynix föll 6% på OpenAI-oro; negativt för minnesaktier som Micron."
-  },
-  {
-   "id": "805401e4142ea4e0",
-   "ticker": null,
-   "title": "Rivian and Ford upgraded, Coca-Cola downgraded: Wall Street's top analyst calls",
-   "publisher": "The Fly",
-   "link": "https://finance.yahoo.com/news/qualcomm-downgraded-rivian-upgraded-wall-133405953.html",
-   "published": "2026-12-04T14:34:44+00:00",
-   "score": 0.0,
-   "summary": "Analytikeruppgraderingar för Rivian och Ford; ingen relevans för listan."
-  },
-  {
-   "id": "29f57525ee5bd231",
-   "ticker": "SMCI",
-   "title": "Super Micro Burned Cash Over Four Quarters; Dell Didn't",
-   "publisher": "Trefis",
-   "link": "https://www.trefis.com/stock/dell/articles/631292/super-micro-burned-cash-over-four-quarters-dell-didn-t/2026-12-04",
-   "published": "2026-12-04T14:33:22+00:00",
-   "score": -0.05,
-   "summary": "Super Micro brände kassa fyra kvartal i rad medan Dell inte gjorde det."
-  },
-  {
-   "id": "ec02ee51d940b6df",
-   "ticker": "COIN",
-   "title": "Cathie Wood Buys Crypto Stocks As Prices Collapse",
-   "publisher": "CryptoProwl",
-   "link": "https://www.cryptoprowl.com/releases/cathie-wood-buys-crypto-stocks-as-prices-collapse-8218",
-   "published": "2026-12-04T14:32:00+00:00",
-   "score": 0.05,
-   "summary": "Cathie Wood köper kryptoaktier efter kursras; liten stödjande signal."
-  },
-  {
-   "id": "284b599392acd001",
-   "ticker": "AMZN",
-   "title": "No, Amazon didn’t lay off Goodreads’ entire engineering team (just some of them)",
-   "publisher": "TechCrunch",
-   "link": "https://finance.yahoo.com/technology/ai/articles/no-amazon-didn-t-lay-142953150.html",
-   "published": "2026-12-04T14:29:53+00:00",
-   "score": 0.0,
-   "summary": "Amazon avskedade endast delar av Goodreads-teamet; försumbar effekt."
-  },
-  {
-   "id": "84df6e762a0b4874",
-   "ticker": "AMZN",
-   "title": "Amazon reportedly cuts roughly 1,000 corporate roles",
-   "publisher": "Retail Insight Network",
-   "link": "https://www.retail-insight-network.com/news/amazon-cuts-roughly-1000-corporate-roles/",
-   "published": "2026-12-04T14:27:57+00:00",
-   "score": 0.0,
-   "summary": "Amazon drar ned cirka 1 000 tjänster; litet kostnadsmässigt."
-  },
-  {
-   "id": "6d37f8f0621eab88",
-   "ticker": null,
-   "title": "Kraken launches U.S.-regulated single-stock perpetual futures on Kraken Pro",
-   "publisher": "Investing.com",
-   "link": "https://finance.yahoo.com/markets/options/articles/kraken-launches-u-regulated-single-142445937.html",
-   "published": "2026-12-04T14:24:45+00:00",
-   "score": 0.0,
-   "summary": "Kraken lanserar aktieperpetuals; ingen tydlig påverkan på enskilda aktier."
-  },
-  {
-   "id": "aa0fb5765c9f98ee",
-   "ticker": "CL=F",
-   "title": "Crude Oil Prices Today: What’s Driving WTI and What Investors Should Watch Next",
-   "publisher": "24/7 Wall St.",
-   "link": "https://247wallst.com/investing/2026/12/04/crude-oil-prices-today-whats-driving-wti-and-what-investors-should-watch-next/",
-   "published": "2026-12-04T14:24:45+00:00",
-   "score": -0.1,
-   "summary": "Oljan fortsätter falla trots attacker mot Gulfanläggningar."
-  },
-  {
-   "id": "65d17355d7ee1833",
-   "ticker": "GC=F",
-   "title": "Gold Futures Curb Losses Following U.S. Jobs Report",
-   "publisher": "The Wall Street Journal",
-   "link": "https://www.wsj.com/finance/commodities-futures/gold-drops-amid-interest-rate-headwinds-8e78e468?siteid=yhoof2&yptr=yahoo",
-   "published": "2026-12-04T14:20:00+00:00",
-   "score": 0.15,
-   "summary": "Guld återhämtade sig efter jobbtapp och lägre räntor."
   }
  ],
  "analyzed_ids": {
@@ -3419,16 +3461,6 @@
   "7e4dc8b7e200aa04": "2026-12-03T16:24:32+00:00",
   "19878c49ad61c245": "2026-12-03T16:23:36+00:00",
   "2b4bdd37bbc7f1e2": "2026-12-03T16:12:00+00:00",
-  "eba85398fc1f3f59": "2026-12-03T16:00:00+00:00",
-  "aeadcfeea06c6dab": "2026-12-03T15:49:09+00:00",
-  "3e41ca627133ce6e": "2026-12-03T15:30:20+00:00",
-  "a8a53151b859c0f0": "2026-12-03T15:21:00+00:00",
-  "8234916417c1f1b4": "2026-12-03T15:20:25+00:00",
-  "bf268cb5c67901e7": "2026-12-03T15:18:47+00:00",
-  "29844951f779375b": "2026-12-03T14:18:45+00:00",
-  "8bbb5009f143c257": "2026-12-03T13:40:04+00:00",
-  "b83783cd3b2923be": "2026-12-03T13:14:02+00:00",
-  "54f8c6e365345045": "2026-12-03T13:13:08+00:00",
   "670d22b6f31c181e": "2026-12-04T15:47:29+00:00",
   "b0bd1d9e34eaa2fd": "2026-12-04T15:44:11+00:00",
   "b1dbc236e7ba830f": "2026-12-04T15:43:37+00:00",
@@ -3499,10 +3531,6 @@
   "e846254290739df8": "2026-12-03T21:49:00+00:00",
   "57c6e96fab9e0d08": "2026-12-03T21:12:44+00:00",
   "6c096f097513f0b7": "2026-12-03T17:07:00+00:00",
-  "d7631ef8df5e6456": "2026-12-03T16:05:31+00:00",
-  "57c447d034016857": "2026-12-03T16:01:16+00:00",
-  "e055daa63dc4b946": "2026-12-03T15:50:57+00:00",
-  "31fc095c36ad0696": "2026-12-03T14:55:00+00:00",
   "09b9b9f7b7bd318f": "2026-12-04T14:19:05+00:00",
   "0c83f200ce4fa87c": "2026-12-04T14:17:33+00:00",
   "c691871cfa166214": "2026-12-04T13:30:02+00:00",
@@ -3591,11 +3619,6 @@
   "5dae5288ef87ee11": "2026-12-03T17:54:26+00:00",
   "004fd8f2c5b55bf7": "2026-12-03T17:47:20+00:00",
   "ec774f764ab7de01": "2026-12-03T17:22:40+00:00",
-  "a954228947f0363b": "2026-12-03T15:45:32+00:00",
-  "c1419947873fd4f4": "2026-12-03T15:07:00+00:00",
-  "d66a165b7f805d07": "2026-12-03T14:36:00+00:00",
-  "20d4c6713178943f": "2026-12-03T13:32:40+00:00",
-  "342cf87336d16469": "2026-12-03T13:28:12+00:00",
   "30d6d0dce4cfed1c": "2026-12-07T09:54:29+00:00",
   "b5d31f88c89f8c17": "2026-12-07T09:54:25+00:00",
   "6c423cab45659893": "2026-12-07T09:48:49+00:00",
@@ -3795,6 +3818,106 @@
   "cdfd252a07920eda": "2026-12-04T15:08:54+00:00",
   "8566f3d0ec47ed19": "2026-12-04T13:57:48+00:00",
   "ba33a714cb57a9df": "2026-12-04T13:13:00+00:00",
-  "8e1673b307ec3ef9": "2026-12-04T13:00:03+00:00"
+  "8e1673b307ec3ef9": "2026-12-04T13:00:03+00:00",
+  "b834e8270d2aa880": "2026-12-07T15:55:38+00:00",
+  "332be9461f33bdce": "2026-12-07T15:51:00+00:00",
+  "4c1fe9604101448e": "2026-12-07T15:50:32+00:00",
+  "b9bbad21d62f1ecb": "2026-12-07T15:50:17+00:00",
+  "921d8fd421d8514a": "2026-12-07T15:45:36+00:00",
+  "4d33ea6b963554c2": "2026-12-07T15:42:00+00:00",
+  "409abca7d9e5ba18": "2026-12-07T15:40:14+00:00",
+  "8749b2c69b6d231e": "2026-12-07T15:39:00+00:00",
+  "85dcb3c523169c41": "2026-12-07T15:36:18+00:00",
+  "0ca00a9daf5d1939": "2026-12-07T15:36:03+00:00",
+  "242c886c67aa6116": "2026-12-07T15:34:56+00:00",
+  "8c64a6d7ae34d67d": "2026-12-07T15:32:00+00:00",
+  "b6429cfcef7db9d5": "2026-12-07T15:30:30+00:00",
+  "5a7600f11f002c17": "2026-12-07T15:29:41+00:00",
+  "c97b349a9a807261": "2026-12-07T15:28:19+00:00",
+  "c4a5ca9a2ded8b60": "2026-12-07T15:28:06+00:00",
+  "926ee827abc942c2": "2026-12-07T15:27:58+00:00",
+  "71cefde25bbbaec5": "2026-12-07T15:27:28+00:00",
+  "f509e19c61fa550b": "2026-12-07T15:24:44+00:00",
+  "b07d4897b7abc255": "2026-12-07T15:22:38+00:00",
+  "2a4aea2be9455ab7": "2026-12-07T15:22:00+00:00",
+  "b817d87be04a6f3d": "2026-12-07T15:20:28+00:00",
+  "d810abfa1fb60e62": "2026-12-07T15:19:35+00:00",
+  "f604ca1a9d88111b": "2026-12-07T15:18:46+00:00",
+  "80e9a7543c5f852d": "2026-12-07T15:18:03+00:00",
+  "656b01491e8d3bc5": "2026-12-07T15:17:20+00:00",
+  "e93ef6c018017081": "2026-12-07T15:17:06+00:00",
+  "4bf4d52b209c8477": "2026-12-07T15:15:39+00:00",
+  "6835688120639d46": "2026-12-07T15:14:33+00:00",
+  "3b936514c2a3bc5f": "2026-12-07T15:13:01+00:00",
+  "e5a19bc959794acd": "2026-12-07T15:11:51+00:00",
+  "afacc1b29acf4c99": "2026-12-07T15:09:09+00:00",
+  "c2be3e194f99a7fa": "2026-12-07T15:07:54+00:00",
+  "2ba5111f2cc37570": "2026-12-07T15:05:00+00:00",
+  "0a0531b1d5ae8fac": "2026-12-07T15:04:12+00:00",
+  "ecd13854a369025b": "2026-12-07T15:03:11+00:00",
+  "55335f489e8e648d": "2026-12-07T15:02:00+00:00",
+  "756e7ab3cacf6112": "2026-12-07T15:00:51+00:00",
+  "a91ad523296984ed": "2026-12-07T14:58:00+00:00",
+  "9b4558e79043e46e": "2026-12-07T14:56:08+00:00",
+  "8567c20089e4844a": "2026-12-07T14:53:11+00:00",
+  "bf8c4b0130317290": "2026-12-07T14:51:34+00:00",
+  "5a8bf14009cf12c5": "2026-12-07T14:46:33+00:00",
+  "93b08d6b30995434": "2026-12-07T14:45:10+00:00",
+  "f58aa04504e81757": "2026-12-07T14:44:07+00:00",
+  "f5928cf255c0e32b": "2026-12-07T14:43:38+00:00",
+  "0d745c1f8bdbbfcf": "2026-12-07T14:42:19+00:00",
+  "a4e212a1c7c53819": "2026-12-07T14:42:05+00:00",
+  "390fbc6a65f1e6ec": "2026-12-07T14:39:40+00:00",
+  "0c1d63676eaf5b87": "2026-12-07T14:32:52+00:00",
+  "758cf9e4c83446c0": "2026-12-07T14:28:28+00:00",
+  "254c6be81ae1c769": "2026-12-07T14:16:34+00:00",
+  "b9ec71d332baac46": "2026-12-07T14:15:12+00:00",
+  "7d19d60edf7d0dd4": "2026-12-07T14:12:00+00:00",
+  "a898aaad3b3f4bb8": "2026-12-07T14:04:00+00:00",
+  "fd74d11910145000": "2026-12-07T14:03:01+00:00",
+  "5270c83fef5c0ceb": "2026-12-07T13:55:02+00:00",
+  "bb46d21b012cc068": "2026-12-07T13:55:02+00:00",
+  "baf07186d6204d52": "2026-12-07T13:53:00+00:00",
+  "62911a3410f9748d": "2026-12-07T13:51:41+00:00",
+  "87598934fbbdac81": "2026-12-07T13:51:00+00:00",
+  "a35590603451c901": "2026-12-07T13:45:10+00:00",
+  "1c2886e076624937": "2026-12-07T13:41:41+00:00",
+  "b4c3110bcd4fe3c8": "2026-12-07T13:40:23+00:00",
+  "66050feca5a98232": "2026-12-07T13:35:24+00:00",
+  "9fcbe61a047ef85b": "2026-12-07T13:30:03+00:00",
+  "1bc5da00f06230e9": "2026-12-07T13:30:02+00:00",
+  "1d37cc8769f4defd": "2026-12-07T13:15:05+00:00",
+  "ab2a4b53603f549b": "2026-12-07T13:15:04+00:00",
+  "377ff400bb692c0d": "2026-12-07T13:06:50+00:00",
+  "4a72e701976f54bf": "2026-12-07T13:05:53+00:00",
+  "3348c2b57106cc64": "2026-12-07T13:04:05+00:00",
+  "5c74b790f62fe915": "2026-12-07T13:00:05+00:00",
+  "2dc317d144ec3b5e": "2026-12-07T12:54:48+00:00",
+  "0fc5663ad426c1ea": "2026-12-07T12:53:46+00:00",
+  "5e5a40e3d3c101a7": "2026-12-07T12:34:00+00:00",
+  "d01f7f9f4c5d4a6a": "2026-12-07T12:30:27+00:00",
+  "2442117e4478d078": "2026-12-07T12:30:02+00:00",
+  "c0a3afba595cca96": "2026-12-07T12:15:52+00:00",
+  "0f01dd8fe51f0c16": "2026-12-07T11:10:00+00:00",
+  "b658a202280b2f32": "2026-12-07T09:56:12+00:00",
+  "fa937171177593e9": "2026-12-07T08:52:11+00:00",
+  "b8674c3d04b8562a": "2026-12-07T08:35:43+00:00",
+  "850eb00b86b58c0b": "2026-12-07T01:05:02+00:00",
+  "75bebc9719505082": "2026-12-07T00:50:16+00:00",
+  "3c028fcc504b2884": "2026-12-06T23:35:15+00:00",
+  "42bc198e6b867502": "2026-12-06T23:12:12+00:00",
+  "778ad12fed0b229b": "2026-12-06T20:13:02+00:00",
+  "44516c2fc0f3410d": "2026-12-06T17:11:21+00:00",
+  "6ab70b74acc38511": "2026-12-06T16:37:43+00:00",
+  "153a10a4d7e5ae50": "2026-12-06T15:56:48+00:00",
+  "b9f0d5be158261d4": "2026-12-06T11:08:00+00:00",
+  "fd08c902d065a3a4": "2026-12-05T19:07:57+00:00",
+  "dc80dc10f0bf9a20": "2026-12-05T14:42:12+00:00",
+  "e442b909779710d2": "2026-12-05T12:56:06+00:00",
+  "e5b19965402846de": "2026-12-05T09:12:57+00:00",
+  "8fc61e03f1ee97e7": "2026-12-05T08:14:06+00:00",
+  "6a324988d9036a99": "2026-12-04T22:50:44+00:00",
+  "5c5ea60b30c28678": "2026-12-04T17:55:00+00:00",
+  "ea5beeadbb168878": "2026-12-04T16:11:07+00:00"
  }
 }
