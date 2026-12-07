@@ -21,6 +21,7 @@ on:
 permissions:
   contents: write
   issues: write
+  actions: write   # to restart the ticker workflow
 
 # One cycle at a time; never cancel a running cycle (it may be mid-commit).
 concurrency:
@@ -103,3 +104,13 @@ jobs:
         run: |
           bash scripts/gh_issue.sh close "$ALERT_TITLE" \
             "Löst: körning [#${{ github.run_number }}](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}) lyckades $(date -u +'%Y-%m-%d %H:%M') UTC."
+
+      - name: Make sure the ticker is running
+        if: always()
+        run: |
+          n=$(gh run list --workflow ticker.yml --limit 10 --json status \
+                --jq '[.[] | select(.status != "completed")] | length' 2>/dev/null || echo 1)
+          if [ "$n" = "0" ]; then
+            gh workflow run ticker.yml --ref main && echo "Restarted the ticker" \
+              || echo "::warning::could not start the ticker"
+          fi

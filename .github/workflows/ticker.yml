@@ -1,0 +1,48 @@
+name: Ticker
+
+# GitHub's cron scheduler is best effort and for this repo it sometimes fires nothing for
+# days. This workflow is the primary clock instead: one long-running job that dispatches a
+# (gated) trading cycle every 15 min during trading hours, and just before the 6 h job limit
+# dispatches its own successor, so the chain runs indefinitely. The trading workflow (and
+# its cron, and the watchdog) restart the chain if it ever breaks.
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+# Only one ticker at a time; a newly dispatched one waits for the running one.
+concurrency:
+  group: ticker
+  cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - name: Dispatch trading cycles every 15 min
+        run: |
+          end=$(( $(date +%s) + 340 * 60 ))
+          while [ "$(date +%s)" -lt "$end" ]; do
+            dow=$(date -u +%u); hour=$(date -u +%H)
+            if [ "$dow" -le 5 ] && [ "$((10#$hour))" -ge 7 ] && [ "$((10#$hour))" -le 21 ]; then
+              gh workflow run trade.yml --ref main -f gated=true \
+                && echo "$(date -u +%H:%M) dispatched trading cycle" \
+                || echo "::warning::dispatch failed at $(date -u +%H:%M)"
+            fi
+            sleep 900
+          done
+
+      - name: Start the next ticker
+        if: always()
+        run: |
+          for i in 1 2 3 4 5; do
+            gh workflow run ticker.yml --ref main && exit 0
+            sleep 20
+          done
+          echo "::error::could not dispatch the next ticker"; exit 1

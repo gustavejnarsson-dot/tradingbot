@@ -39,6 +39,16 @@ jobs:
         if: steps.h.outputs.kick == 'true'
         run: gh workflow run trade.yml --ref main || echo "::warning::could not dispatch trade.yml"
 
+      - name: Make sure the ticker is running
+        if: always()
+        run: |
+          n=$(gh run list --workflow ticker.yml --limit 10 --json status \
+                --jq '[.[] | select(.status != "completed")] | length' 2>/dev/null || echo 1)
+          if [ "$n" = "0" ]; then
+            gh workflow run ticker.yml --ref main && echo "Restarted the ticker" \
+              || echo "::warning::could not start the ticker"
+          fi
+
       - name: Cycle alert
         run: |
           if [ "${{ steps.h.outputs.cycle_ok }}" = "true" ]; then
