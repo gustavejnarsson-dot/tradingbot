@@ -1,0 +1,70 @@
+{
+ "time": "2026-12-07T08:50:43+00:00",
+ "equity_sek": 99692.98,
+ "cash_sek": 15514.37,
+ "long_sek": 84178.61,
+ "short_sek": 0.0,
+ "positions": [
+  {
+   "ticker": "AMBU-B.CO",
+   "name": "Ambu",
+   "market": "DK",
+   "region": "Norden",
+   "side": "long",
+   "qty": 202,
+   "entry_price": 98.8494,
+   "last_price": 98.8,
+   "currency": "DKK",
+   "value_sek": 29928.42,
+   "pnl_sek": -14.96,
+   "fee_sek": 119.77,
+   "pnl_pct": -0.05,
+   "weight_pct": 30.02,
+   "entry_time": "2026-12-07T08:50:43+00:00",
+   "reason": "Stark upptrend (+0.93), svagt makro (-0.16), positivt momentum (+0.84)"
+  },
+  {
+   "ticker": "CAMX.ST",
+   "name": "Camurus",
+   "market": "SE",
+   "region": "Norden",
+   "side": "long",
+   "qty": 35,
+   "entry_price": 843.9217,
+   "last_price": 843.5,
+   "currency": "SEK",
+   "value_sek": 29522.5,
+   "pnl_sek": -14.76,
+   "fee_sek": 44.31,
+   "pnl_pct": -0.05,
+   "weight_pct": 29.61,
+   "entry_time": "2026-12-07T08:50:43+00:00",
+   "reason": "Stark upptrend (+0.93), svagt makro (-0.16), positivt momentum (+0.95)"
+  },
+  {
+   "ticker": "ARGX.BR",
+   "name": "Argenx",
+   "market": "BE",
+   "region": "Europa",
+   "side": "long",
+   "qty": 2,
+   "entry_price": 1102.551,
+   "last_price": 1102.0,
+   "currency": "EUR",
+   "value_sek": 24727.69,
+   "pnl_sek": -12.36,
+   "fee_sek": 100.85,
+   "pnl_pct": -0.05,
+   "weight_pct": 24.8,
+   "entry_time": "2026-12-07T08:50:43+00:00",
+   "reason": "Stark upptrend (+0.92), svagt makro (-0.16), positivt momentum (+0.16)"
+  }
+ ],
+ "fx": {
+  "USD": 10.336150169372559,
+  "EUR": 11.219459533691406,
+  "NOK": 1.0455700159072876,
+  "DKK": 1.4996000528335571,
+  "CHF": 12.14363956451416
+ }
+}

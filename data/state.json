@@ -1,0 +1,58 @@
+{
+  "started": "2026-12-07T08:50:43+00:00",
+  "starting_capital_sek": 100000.0,
+  "cash_sek": 15514.3734,
+  "last_fee_accrual": "2026-12-07",
+  "fees_paid_sek": 264.9296,
+  "borrow_fees_sek": 0.0,
+  "peak_equity_sek": 100000.0,
+  "recent_exits": {},
+  "margin_interest_sek": 0.0,
+  "positions": {
+    "CAMX.ST": {
+      "qty": 35,
+      "entry_price": 843.92175,
+      "entry_fx": 1.0,
+      "currency": "SEK",
+      "market": "SE",
+      "entry_time": "2026-12-07T08:50:43+00:00",
+      "peak": 843.5,
+      "trough": 843.5,
+      "reason": "Stark upptrend (+0.93), svagt makro (-0.16), positivt momentum (+0.95)",
+      "entry_fee_sek": 44.305891875,
+      "last_price": 843.5,
+      "entry_atr_pct": 0.023263,
+      "stop_price": 755.577067
+    },
+    "AMBU-B.CO": {
+      "qty": 202,
+      "entry_price": 98.84940305328368,
+      "entry_fx": 1.4996000528335571,
+      "currency": "DKK",
+      "market": "DK",
+      "entry_time": "2026-12-07T08:50:43+00:00",
+      "peak": 98.80000305175781,
+      "trough": 98.80000305175781,
+      "reason": "Stark upptrend (+0.93), svagt makro (-0.16), positivt momentum (+0.84)",
+      "entry_fee_sek": 119.77353259334598,
+      "last_price": 98.80000305175781,
+      "entry_atr_pct": 0.02469,
+      "stop_price": 87.86674
+    },
+    "ARGX.BR": {
+      "qty": 2,
+      "entry_price": 1102.551,
+      "entry_fx": 11.219459533691406,
+      "currency": "EUR",
+      "market": "BE",
+      "entry_time": "2026-12-07T08:50:43+00:00",
+      "peak": 1102.0,
+      "trough": 1102.0,
+      "reason": "Stark upptrend (+0.92), svagt makro (-0.16), positivt momentum (+0.16)",
+      "entry_fee_sek": 100.85013164165497,
+      "last_price": 1102.0,
+      "entry_atr_pct": 0.031372,
+      "stop_price": 946.899465
+    }
+  }
+}
