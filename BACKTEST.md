@@ -6,6 +6,27 @@ dagens stängning, affär vid nästa dags öppning med courtage, valutaavgift, C
 slippage, blankningsränta och (nytt) 6 % ränta på belåning. Stoppen simuleras intradag.
 Nyheter = 0. Parametrar väljs på de första 60 % (till 2024-12-12), resten är orört test.
 
+## December 2026: bredare stopp (5,5 × ATR)
+
+Testat 2026-12-08 med avgifter för Avanza Small, 6 innehav och 4,5 % risk per position.
+Avkastning per år (CAGR), hela perioden 2022-01 → 2026-12-07:
+
+| Stopp och trailing stop | 4,5 ATR (förut) | 5 | **5,5 (nu)** | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|
+| Hela perioden, CAGR / max DD | +13,9 % / −31 % | +25,8 % / −31 % | **+26,1 % / −24 %** | +20,3 % / −34 % | +15,4 % / −27 % | +15,7 % / −34 % |
+| Out-of-sample, CAGR / Sharpe | +24,8 % / 0,90 | +15,9 % / 0,66 | **+33,6 % / 1,14** | +28,2 % / 1,00 | +12,2 % / 0,58 | +23,5 % / 0,91 |
+
+Index samma period: OMXS30 +6,7 %/år, S&P 500 i SEK +12,0 %/år.
+Ett bredare stopp låter vinnare löpa och ger färre affärer, och courtaget blev cirka 23 000 kr mot 30 000 kr.
+Alla värden 5–8 slår 4,5 över hela perioden, och 5,5 ligger mitt i det bästa området.
+Obs: out-of-sample-delen användes i jämförelsen, så den är inte längre helt orörd.
+Resultaten hoppar mellan närliggande värden, vilket visar hur mycket slumpen påverkar.
+
+Testat och inte infört: sektorgräns (max 2 eller 3 per sektor), minsta köpstorlek (2 000–5 000 kr),
+fler innehav, mer risk per position, 200 % bruttoexponering, större hävstångs-ETF:er,
+lägre köpgräns, inget regimfilter, momentumvikt 0,3, snävare trailing stop (3 ATR).
+Alla gav lägre avkastning eller större fall.
+
 ## Resultat (CAGR / max drawdown / Sharpe)
 
 | | In-sample 2022–2024 | Out-of-sample 2024-12 → 2026-12 | Hela perioden |

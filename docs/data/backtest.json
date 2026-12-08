@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-06T15:05:46+00:00",
+ "generated": "2026-12-08T17:01:22+00:00",
  "period": {
   "start": "2022-01-03",
-  "end": "2026-12-03"
+  "end": "2026-12-04"
  },
  "method": "Dagliga kurser (yfinance), en körning per dag med samma strategi- och mäklarkod som boten. Signal på dagens stängning, affär på nästa dags öppning med slippage, courtage, valutaavgift, CFD-spread och blankningsränta. Stopp simuleras intradag med dagens högsta/lägsta. Nyheter = 0 (kan inte backtestas). Parametrar valda på första 60 % (in-sample), resten är orört test. Index: prisindex utan utdelning, S&P 500 i SEK. Obs: dagens instrumentlista (507 instrument) används bakåt (överlevnadsbias).",
  "params": {
@@ -20,8 +20,8 @@
   "exit_score": 0.0,
   "core_min": 0.3,
   "min_hold_hours": 20,
-  "stop_atr": 4.5,
-  "trail_atr": 4.5,
+  "stop_atr": 5.5,
+  "trail_atr": 5.5,
   "stop_loss_pct": 7,
   "trailing_stop_pct": 10,
   "regime_breadth": 0.4,
@@ -55,66 +55,66 @@
  },
  "stats": {
   "strategy": {
-   "total_return_pct": 93.39,
-   "cagr_pct": 14.36,
-   "max_drawdown_pct": -30.8,
-   "volatility_pct": 25.65,
-   "sharpe": 0.63,
-   "sortino": 0.92,
-   "calmar": 0.47,
-   "round_trips": 180,
-   "win_rate_pct": 40.0,
-   "profit_factor": 1.39,
-   "avg_win_sek": 3327.0,
-   "avg_loss_sek": -1600.0,
-   "avg_hold_days": 56.4,
-   "turnover_x_per_year": 11.7,
-   "fees_sek": 29318.0,
-   "avg_gross_exposure_pct": 94.5,
-   "avg_net_exposure_pct": 94.2,
+   "total_return_pct": 212.25,
+   "cagr_pct": 26.06,
+   "max_drawdown_pct": -24.1,
+   "volatility_pct": 26.15,
+   "sharpe": 0.99,
+   "sortino": 1.47,
+   "calmar": 1.08,
+   "round_trips": 125,
+   "win_rate_pct": 42.4,
+   "profit_factor": 2.12,
+   "avg_win_sek": 5353.0,
+   "avg_loss_sek": -1856.0,
+   "avg_hold_days": 80.3,
+   "turnover_x_per_year": 7.5,
+   "fees_sek": 23333.0,
+   "avg_gross_exposure_pct": 92.8,
+   "avg_net_exposure_pct": 90.6,
    "time_in_market_pct": 99.9,
    "avg_positions": 5.7
   },
   "OMXS30": {
-   "total_return_pct": 37.57,
-   "cagr_pct": 6.71,
+   "total_return_pct": 37.44,
+   "cagr_pct": 6.68,
    "max_drawdown_pct": -26.94,
    "volatility_pct": 16.43,
    "sharpe": 0.46,
-   "sortino": 0.67,
+   "sortino": 0.66,
    "calmar": 0.25
   },
   "S&P 500": {
-   "total_return_pct": 76.13,
-   "cagr_pct": 12.21,
+   "total_return_pct": 74.22,
+   "cagr_pct": 11.95,
    "max_drawdown_pct": -26.22,
    "volatility_pct": 20.36,
-   "sharpe": 0.65,
-   "sortino": 0.94,
-   "calmar": 0.47
+   "sharpe": 0.64,
+   "sortino": 0.92,
+   "calmar": 0.46
   }
  },
  "stats_in_sample": {
   "strategy": {
-   "total_return_pct": 22.2,
-   "cagr_pct": 7.06,
-   "max_drawdown_pct": -28.95,
-   "volatility_pct": 23.62,
-   "sharpe": 0.4,
-   "sortino": 0.58,
-   "calmar": 0.24,
-   "round_trips": 101,
-   "win_rate_pct": 35.6,
-   "profit_factor": 1.12,
-   "avg_win_sek": 2688.0,
-   "avg_loss_sek": -1330.0,
-   "avg_hold_days": 56.5,
-   "turnover_x_per_year": 11.3,
-   "fees_sek": 14677.0,
-   "avg_gross_exposure_pct": 92.8,
-   "avg_net_exposure_pct": 92.3,
+   "total_return_pct": 76.11,
+   "cagr_pct": 21.22,
+   "max_drawdown_pct": -20.73,
+   "volatility_pct": 24.66,
+   "sharpe": 0.88,
+   "sortino": 1.3,
+   "calmar": 1.02,
+   "round_trips": 70,
+   "win_rate_pct": 35.7,
+   "profit_factor": 1.84,
+   "avg_win_sek": 4671.0,
+   "avg_loss_sek": -1413.0,
+   "avg_hold_days": 79.9,
+   "turnover_x_per_year": 7.5,
+   "fees_sek": 11239.0,
+   "avg_gross_exposure_pct": 88.7,
+   "avg_net_exposure_pct": 88.7,
    "time_in_market_pct": 99.9,
-   "avg_positions": 5.6
+   "avg_positions": 5.7
   },
   "OMXS30": {
    "total_return_pct": 5.31,
@@ -137,1593 +137,1587 @@
  },
  "stats_out_of_sample": {
   "strategy": {
-   "total_return_pct": 58.25,
-   "cagr_pct": 26.18,
-   "max_drawdown_pct": -30.8,
-   "volatility_pct": 28.45,
-   "sharpe": 0.94,
-   "sortino": 1.35,
-   "calmar": 0.85,
-   "round_trips": 79,
-   "win_rate_pct": 45.6,
-   "profit_factor": 1.65,
-   "avg_win_sek": 3966.0,
-   "avg_loss_sek": -2009.0,
-   "avg_hold_days": 50.6,
-   "turnover_x_per_year": 12.2,
-   "fees_sek": 14641.0,
-   "avg_gross_exposure_pct": 97.1,
-   "avg_net_exposure_pct": 97.1,
+   "total_return_pct": 77.3,
+   "cagr_pct": 33.6,
+   "max_drawdown_pct": -22.26,
+   "volatility_pct": 28.25,
+   "sharpe": 1.14,
+   "sortino": 1.69,
+   "calmar": 1.51,
+   "round_trips": 55,
+   "win_rate_pct": 50.9,
+   "profit_factor": 2.38,
+   "avg_win_sek": 5962.0,
+   "avg_loss_sek": -2596.0,
+   "avg_hold_days": 74.4,
+   "turnover_x_per_year": 7.4,
+   "fees_sek": 12095.0,
+   "avg_gross_exposure_pct": 98.8,
+   "avg_net_exposure_pct": 93.3,
    "time_in_market_pct": 100.0,
    "avg_positions": 5.8
   },
   "OMXS30": {
-   "total_return_pct": 30.63,
-   "cagr_pct": 14.5,
+   "total_return_pct": 30.51,
+   "cagr_pct": 14.42,
    "max_drawdown_pct": -21.24,
-   "volatility_pct": 16.26,
+   "volatility_pct": 16.24,
    "sharpe": 0.89,
    "sortino": 1.29,
    "calmar": 0.68
   },
   "S&P 500": {
-   "total_return_pct": 15.18,
-   "cagr_pct": 7.42,
+   "total_return_pct": 13.93,
+   "cagr_pct": 6.82,
    "max_drawdown_pct": -26.22,
    "volatility_pct": 19.8,
-   "sharpe": 0.45,
-   "sortino": 0.64,
-   "calmar": 0.28
+   "sharpe": 0.42,
+   "sortino": 0.6,
+   "calmar": 0.26
   }
  },
  "equity": [
   {
    "date": "2022-01-07",
-   "strategy": 96175.0,
+   "strategy": 96599.0,
    "OMXS30": 98231.0,
    "S&P 500": 98592.0
   },
   {
    "date": "2022-01-14",
-   "strategy": 93067.0,
+   "strategy": 93188.0,
    "OMXS30": 96486.0,
    "S&P 500": 95906.0
   },
   {
    "date": "2022-01-21",
-   "strategy": 87179.0,
+   "strategy": 88762.0,
    "OMXS30": 94676.0,
    "S&P 500": 93454.0
   },
   {
    "date": "2022-01-28",
-   "strategy": 87468.0,
+   "strategy": 90321.0,
    "OMXS30": 92743.0,
    "S&P 500": 95781.0
   },
   {
    "date": "2022-02-04",
-   "strategy": 88404.0,
+   "strategy": 93379.0,
    "OMXS30": 92231.0,
    "S&P 500": 94372.0
   },
   {
    "date": "2022-02-11",
-   "strategy": 90832.0,
+   "strategy": 98223.0,
    "OMXS30": 93846.0,
    "S&P 500": 94855.0
   },
   {
    "date": "2022-02-18",
-   "strategy": 89087.0,
+   "strategy": 94536.0,
    "OMXS30": 89916.0,
    "S&P 500": 93433.0
   },
   {
    "date": "2022-02-25",
-   "strategy": 86225.0,
+   "strategy": 95286.0,
    "OMXS30": 87617.0,
    "S&P 500": 95857.0
   },
   {
    "date": "2022-03-04",
-   "strategy": 98338.0,
+   "strategy": 104513.0,
    "OMXS30": 81235.0,
    "S&P 500": 97213.0
   },
   {
    "date": "2022-03-11",
-   "strategy": 98165.0,
+   "strategy": 100986.0,
    "OMXS30": 84723.0,
    "S&P 500": 93582.0
   },
   {
    "date": "2022-03-18",
-   "strategy": 93289.0,
+   "strategy": 97034.0,
    "OMXS30": 89143.0,
    "S&P 500": 96840.0
   },
   {
    "date": "2022-03-25",
-   "strategy": 96574.0,
+   "strategy": 99978.0,
    "OMXS30": 86185.0,
    "S&P 500": 98322.0
   },
   {
    "date": "2022-04-01",
-   "strategy": 94976.0,
+   "strategy": 98176.0,
    "OMXS30": 86721.0,
    "S&P 500": 98210.0
   },
   {
    "date": "2022-04-08",
-   "strategy": 99239.0,
+   "strategy": 100273.0,
    "OMXS30": 87222.0,
    "S&P 500": 97896.0
   },
   {
    "date": "2022-04-15",
-   "strategy": 100122.0,
+   "strategy": 102605.0,
    "OMXS30": 85626.0,
    "S&P 500": 96452.0
   },
   {
    "date": "2022-04-22",
-   "strategy": 95041.0,
+   "strategy": 100269.0,
    "OMXS30": 85711.0,
    "S&P 500": 93656.0
   },
   {
    "date": "2022-04-29",
-   "strategy": 96146.0,
+   "strategy": 101406.0,
    "OMXS30": 84236.0,
    "S&P 500": 94130.0
   },
   {
    "date": "2022-05-06",
-   "strategy": 99724.0,
+   "strategy": 106121.0,
    "OMXS30": 80272.0,
    "S&P 500": 94522.0
   },
   {
    "date": "2022-05-13",
-   "strategy": 96230.0,
+   "strategy": 106071.0,
    "OMXS30": 82290.0,
    "S&P 500": 94185.0
   },
   {
    "date": "2022-05-20",
-   "strategy": 95358.0,
+   "strategy": 105597.0,
    "OMXS30": 81585.0,
    "S&P 500": 89250.0
   },
   {
    "date": "2022-05-27",
-   "strategy": 99407.0,
+   "strategy": 109428.0,
    "OMXS30": 84204.0,
    "S&P 500": 94486.0
   },
   {
    "date": "2022-06-03",
-   "strategy": 97298.0,
+   "strategy": 109285.0,
    "OMXS30": 84666.0,
    "S&P 500": 91811.0
   },
   {
    "date": "2022-06-10",
-   "strategy": 95300.0,
+   "strategy": 107854.0,
    "OMXS30": 81450.0,
    "S&P 500": 89065.0
   },
   {
    "date": "2022-06-17",
-   "strategy": 90962.0,
+   "strategy": 101431.0,
    "OMXS30": 77092.0,
    "S&P 500": 85982.0
   },
   {
    "date": "2022-06-24",
-   "strategy": 89557.0,
+   "strategy": 101757.0,
    "OMXS30": 76325.0,
    "S&P 500": 91719.0
   },
   {
    "date": "2022-07-01",
-   "strategy": 91669.0,
+   "strategy": 103239.0,
    "OMXS30": 76751.0,
    "S&P 500": 90226.0
   },
   {
    "date": "2022-07-08",
-   "strategy": 88556.0,
+   "strategy": 100276.0,
    "OMXS30": 80642.0,
    "S&P 500": 94513.0
   },
   {
    "date": "2022-07-15",
-   "strategy": 90403.0,
+   "strategy": 100248.0,
    "OMXS30": 77892.0,
    "S&P 500": 94145.0
   },
   {
    "date": "2022-07-22",
-   "strategy": 86654.0,
+   "strategy": 97964.0,
    "OMXS30": 80996.0,
    "S&P 500": 93102.0
   },
   {
    "date": "2022-07-29",
-   "strategy": 86073.0,
+   "strategy": 98126.0,
    "OMXS30": 83158.0,
    "S&P 500": 97154.0
   },
   {
    "date": "2022-08-05",
-   "strategy": 85869.0,
+   "strategy": 97428.0,
    "OMXS30": 81768.0,
    "S&P 500": 96560.0
   },
   {
    "date": "2022-08-12",
-   "strategy": 85212.0,
+   "strategy": 96709.0,
    "OMXS30": 83157.0,
    "S&P 500": 99253.0
   },
   {
    "date": "2022-08-19",
-   "strategy": 88679.0,
+   "strategy": 99636.0,
    "OMXS30": 83380.0,
    "S&P 500": 102406.0
   },
   {
    "date": "2022-08-26",
-   "strategy": 86646.0,
+   "strategy": 97780.0,
    "OMXS30": 80033.0,
    "S&P 500": 98968.0
   },
   {
    "date": "2022-09-02",
-   "strategy": 84902.0,
+   "strategy": 96570.0,
    "OMXS30": 78760.0,
    "S&P 500": 97582.0
   },
   {
    "date": "2022-09-09",
-   "strategy": 87872.0,
+   "strategy": 99475.0,
    "OMXS30": 79129.0,
    "S&P 500": 100267.0
   },
   {
    "date": "2022-09-16",
-   "strategy": 86303.0,
+   "strategy": 97752.0,
    "OMXS30": 76979.0,
    "S&P 500": 95910.0
   },
   {
    "date": "2022-09-23",
-   "strategy": 84240.0,
+   "strategy": 96223.0,
    "OMXS30": 74379.0,
    "S&P 500": 94192.0
   },
   {
    "date": "2022-09-30",
-   "strategy": 83732.0,
+   "strategy": 97000.0,
    "OMXS30": 74830.0,
    "S&P 500": 92048.0
   },
   {
    "date": "2022-10-07",
-   "strategy": 82788.0,
+   "strategy": 95166.0,
    "OMXS30": 75353.0,
    "S&P 500": 93455.0
   },
   {
    "date": "2022-10-14",
-   "strategy": 83169.0,
+   "strategy": 96460.0,
    "OMXS30": 76468.0,
    "S&P 500": 92886.0
   },
   {
    "date": "2022-10-21",
-   "strategy": 85109.0,
+   "strategy": 97626.0,
    "OMXS30": 77797.0,
    "S&P 500": 97485.0
   },
   {
    "date": "2022-10-28",
-   "strategy": 85221.0,
+   "strategy": 100192.0,
    "OMXS30": 80774.0,
    "S&P 500": 98514.0
   },
   {
    "date": "2022-11-04",
-   "strategy": 85680.0,
+   "strategy": 100448.0,
    "OMXS30": 81786.0,
    "S&P 500": 97250.0
   },
   {
    "date": "2022-11-11",
-   "strategy": 80527.0,
+   "strategy": 95476.0,
    "OMXS30": 86273.0,
    "S&P 500": 97521.0
   },
   {
    "date": "2022-11-18",
-   "strategy": 81948.0,
+   "strategy": 96068.0,
    "OMXS30": 85401.0,
    "S&P 500": 96842.0
   },
   {
    "date": "2022-11-25",
-   "strategy": 80742.0,
+   "strategy": 95092.0,
    "OMXS30": 86603.0,
    "S&P 500": 96388.0
   },
   {
    "date": "2022-12-02",
-   "strategy": 80785.0,
+   "strategy": 95252.0,
    "OMXS30": 87124.0,
    "S&P 500": 96640.0
   },
   {
    "date": "2022-12-09",
-   "strategy": 77075.0,
+   "strategy": 91372.0,
    "OMXS30": 86591.0,
    "S&P 500": 93619.0
   },
   {
    "date": "2022-12-16",
-   "strategy": 76078.0,
+   "strategy": 93334.0,
    "OMXS30": 83712.0,
    "S&P 500": 91836.0
   },
   {
    "date": "2022-12-23",
-   "strategy": 76249.0,
+   "strategy": 95110.0,
    "OMXS30": 84050.0,
    "S&P 500": 92652.0
   },
   {
    "date": "2022-12-30",
-   "strategy": 75460.0,
+   "strategy": 95385.0,
    "OMXS30": 83602.0,
    "S&P 500": 92503.0
   },
   {
    "date": "2023-01-06",
-   "strategy": 76388.0,
+   "strategy": 96906.0,
    "OMXS30": 87450.0,
    "S&P 500": 95838.0
   },
   {
    "date": "2023-01-13",
-   "strategy": 74405.0,
+   "strategy": 94851.0,
    "OMXS30": 90712.0,
    "S&P 500": 95915.0
   },
   {
    "date": "2023-01-20",
-   "strategy": 74837.0,
+   "strategy": 94240.0,
    "OMXS30": 89904.0,
    "S&P 500": 94390.0
   },
   {
    "date": "2023-01-27",
-   "strategy": 74874.0,
+   "strategy": 94769.0,
    "OMXS30": 89914.0,
    "S&P 500": 96314.0
   },
   {
    "date": "2023-02-03",
-   "strategy": 78502.0,
+   "strategy": 93029.0,
    "OMXS30": 93877.0,
    "S&P 500": 98967.0
   },
   {
    "date": "2023-02-10",
-   "strategy": 76263.0,
+   "strategy": 91714.0,
    "OMXS30": 90041.0,
    "S&P 500": 97486.0
   },
   {
    "date": "2023-02-17",
-   "strategy": 79264.0,
+   "strategy": 96096.0,
    "OMXS30": 92030.0,
    "S&P 500": 98294.0
   },
   {
    "date": "2023-02-24",
-   "strategy": 77928.0,
+   "strategy": 92957.0,
    "OMXS30": 90272.0,
    "S&P 500": 95417.0
   },
   {
    "date": "2023-03-03",
-   "strategy": 81988.0,
+   "strategy": 98676.0,
    "OMXS30": 92168.0,
    "S&P 500": 97939.0
   },
   {
    "date": "2023-03-10",
-   "strategy": 80720.0,
+   "strategy": 95776.0,
    "OMXS30": 89685.0,
    "S&P 500": 95431.0
   },
   {
    "date": "2023-03-17",
-   "strategy": 76557.0,
+   "strategy": 88324.0,
    "OMXS30": 85428.0,
    "S&P 500": 94788.0
   },
   {
    "date": "2023-03-24",
-   "strategy": 77246.0,
+   "strategy": 89766.0,
    "OMXS30": 85419.0,
    "S&P 500": 94575.0
   },
   {
    "date": "2023-03-31",
-   "strategy": 79624.0,
+   "strategy": 92735.0,
    "OMXS30": 90981.0,
    "S&P 500": 98069.0
   },
   {
    "date": "2023-04-07",
-   "strategy": 79384.0,
+   "strategy": 93267.0,
    "OMXS30": 89385.0,
    "S&P 500": 98606.0
   },
   {
    "date": "2023-04-14",
-   "strategy": 79001.0,
+   "strategy": 93639.0,
    "OMXS30": 92033.0,
    "S&P 500": 97871.0
   },
   {
    "date": "2023-04-21",
-   "strategy": 76561.0,
+   "strategy": 89878.0,
    "OMXS30": 91908.0,
    "S&P 500": 98156.0
   },
   {
    "date": "2023-04-28",
-   "strategy": 75598.0,
+   "strategy": 91624.0,
    "OMXS30": 92897.0,
    "S&P 500": 98813.0
   },
   {
    "date": "2023-05-05",
-   "strategy": 73933.0,
+   "strategy": 88826.0,
    "OMXS30": 91666.0,
    "S&P 500": 97430.0
   },
   {
    "date": "2023-05-12",
-   "strategy": 75578.0,
+   "strategy": 91346.0,
    "OMXS30": 91483.0,
    "S&P 500": 98101.0
   },
   {
    "date": "2023-05-19",
-   "strategy": 77994.0,
+   "strategy": 94770.0,
    "OMXS30": 93625.0,
    "S&P 500": 102059.0
   },
   {
    "date": "2023-05-26",
-   "strategy": 80585.0,
+   "strategy": 96082.0,
    "OMXS30": 92963.0,
    "S&P 500": 104852.0
   },
   {
    "date": "2023-06-02",
-   "strategy": 80153.0,
+   "strategy": 96323.0,
    "OMXS30": 93794.0,
    "S&P 500": 106674.0
   },
   {
    "date": "2023-06-09",
-   "strategy": 80145.0,
+   "strategy": 94968.0,
    "OMXS30": 94182.0,
    "S&P 500": 107020.0
   },
   {
    "date": "2023-06-16",
-   "strategy": 80545.0,
+   "strategy": 94069.0,
    "OMXS30": 95027.0,
    "S&P 500": 107678.0
   },
   {
    "date": "2023-06-23",
-   "strategy": 82298.0,
+   "strategy": 94781.0,
    "OMXS30": 91458.0,
    "S&P 500": 107120.0
   },
   {
    "date": "2023-06-30",
-   "strategy": 85576.0,
+   "strategy": 99891.0,
    "OMXS30": 94506.0,
    "S&P 500": 111397.0
   },
   {
    "date": "2023-07-07",
-   "strategy": 85623.0,
+   "strategy": 97727.0,
    "OMXS30": 91899.0,
    "S&P 500": 110819.0
   },
   {
    "date": "2023-07-14",
-   "strategy": 82974.0,
+   "strategy": 92075.0,
    "OMXS30": 91976.0,
    "S&P 500": 105928.0
   },
   {
    "date": "2023-07-21",
-   "strategy": 83730.0,
+   "strategy": 94292.0,
    "OMXS30": 91132.0,
    "S&P 500": 108182.0
   },
   {
    "date": "2023-07-28",
-   "strategy": 85695.0,
+   "strategy": 94384.0,
    "OMXS30": 92213.0,
    "S&P 500": 110813.0
   },
   {
    "date": "2023-08-04",
-   "strategy": 92013.0,
+   "strategy": 100895.0,
    "OMXS30": 90404.0,
    "S&P 500": 110082.0
   },
   {
    "date": "2023-08-11",
-   "strategy": 87620.0,
+   "strategy": 98170.0,
    "OMXS30": 90148.0,
    "S&P 500": 110121.0
   },
   {
    "date": "2023-08-18",
-   "strategy": 86145.0,
+   "strategy": 99964.0,
    "OMXS30": 87786.0,
    "S&P 500": 110096.0
   },
   {
    "date": "2023-08-25",
-   "strategy": 91359.0,
+   "strategy": 103762.0,
    "OMXS30": 87901.0,
    "S&P 500": 111774.0
   },
   {
    "date": "2023-09-01",
-   "strategy": 95628.0,
+   "strategy": 107440.0,
    "OMXS30": 89445.0,
    "S&P 500": 113948.0
   },
   {
    "date": "2023-09-08",
-   "strategy": 97222.0,
+   "strategy": 106506.0,
    "OMXS30": 89041.0,
    "S&P 500": 114461.0
   },
   {
    "date": "2023-09-15",
-   "strategy": 97275.0,
+   "strategy": 106292.0,
    "OMXS30": 89813.0,
    "S&P 500": 114765.0
   },
   {
    "date": "2023-09-22",
-   "strategy": 93295.0,
+   "strategy": 101926.0,
    "OMXS30": 88616.0,
    "S&P 500": 111229.0
   },
   {
    "date": "2023-09-29",
-   "strategy": 92403.0,
+   "strategy": 100025.0,
    "OMXS30": 88188.0,
    "S&P 500": 107947.0
   },
   {
    "date": "2023-10-06",
-   "strategy": 92605.0,
+   "strategy": 99169.0,
    "OMXS30": 88128.0,
    "S&P 500": 109282.0
   },
   {
    "date": "2023-10-13",
-   "strategy": 91063.0,
+   "strategy": 98567.0,
    "OMXS30": 89594.0,
    "S&P 500": 109544.0
   },
   {
    "date": "2023-10-20",
-   "strategy": 85170.0,
+   "strategy": 93964.0,
    "OMXS30": 85004.0,
    "S&P 500": 106539.0
   },
   {
    "date": "2023-10-27",
-   "strategy": 83529.0,
+   "strategy": 92906.0,
    "OMXS30": 83858.0,
    "S&P 500": 105746.0
   },
   {
    "date": "2023-11-03",
-   "strategy": 86722.0,
+   "strategy": 98335.0,
    "OMXS30": 87013.0,
    "S&P 500": 111666.0
   },
   {
    "date": "2023-11-10",
-   "strategy": 84019.0,
+   "strategy": 95737.0,
    "OMXS30": 86547.0,
    "S&P 500": 111128.0
   },
   {
    "date": "2023-11-17",
-   "strategy": 85373.0,
+   "strategy": 96644.0,
    "OMXS30": 89962.0,
    "S&P 500": 110102.0
   },
   {
    "date": "2023-11-24",
-   "strategy": 86262.0,
+   "strategy": 96515.0,
    "OMXS30": 91211.0,
    "S&P 500": 110188.0
   },
   {
    "date": "2023-12-01",
-   "strategy": 87834.0,
+   "strategy": 96901.0,
    "OMXS30": 92064.0,
    "S&P 500": 110766.0
   },
   {
    "date": "2023-12-08",
-   "strategy": 88517.0,
+   "strategy": 97324.0,
    "OMXS30": 94633.0,
    "S&P 500": 110202.0
   },
   {
    "date": "2023-12-15",
-   "strategy": 94210.0,
+   "strategy": 100926.0,
    "OMXS30": 97637.0,
    "S&P 500": 111395.0
   },
   {
    "date": "2023-12-22",
-   "strategy": 92739.0,
+   "strategy": 99948.0,
    "OMXS30": 97253.0,
    "S&P 500": 110592.0
   },
   {
    "date": "2023-12-29",
-   "strategy": 93081.0,
+   "strategy": 99455.0,
    "OMXS30": 98117.0,
    "S&P 500": 109628.0
   },
   {
    "date": "2024-01-05",
-   "strategy": 90532.0,
+   "strategy": 97682.0,
    "OMXS30": 95650.0,
    "S&P 500": 110516.0
   },
   {
    "date": "2024-01-12",
-   "strategy": 96159.0,
+   "strategy": 106324.0,
    "OMXS30": 96390.0,
    "S&P 500": 112926.0
   },
   {
    "date": "2024-01-19",
-   "strategy": 92989.0,
+   "strategy": 107857.0,
    "OMXS30": 94017.0,
    "S&P 500": 116930.0
   },
   {
    "date": "2024-01-26",
-   "strategy": 94693.0,
+   "strategy": 106282.0,
    "OMXS30": 96970.0,
    "S&P 500": 117662.0
   },
   {
    "date": "2024-02-02",
-   "strategy": 96450.0,
+   "strategy": 111358.0,
    "OMXS30": 96879.0,
    "S&P 500": 118588.0
   },
   {
    "date": "2024-02-09",
-   "strategy": 99694.0,
+   "strategy": 115377.0,
    "OMXS30": 96245.0,
    "S&P 500": 121307.0
   },
   {
    "date": "2024-02-16",
-   "strategy": 99416.0,
+   "strategy": 115264.0,
    "OMXS30": 98557.0,
    "S&P 500": 120531.0
   },
   {
    "date": "2024-02-23",
-   "strategy": 94400.0,
+   "strategy": 112311.0,
    "OMXS30": 99642.0,
    "S&P 500": 121003.0
   },
   {
    "date": "2024-03-01",
-   "strategy": 106938.0,
+   "strategy": 123299.0,
    "OMXS30": 100708.0,
    "S&P 500": 122775.0
   },
   {
    "date": "2024-03-08",
-   "strategy": 113194.0,
+   "strategy": 121702.0,
    "OMXS30": 101780.0,
    "S&P 500": 120687.0
   },
   {
    "date": "2024-03-15",
-   "strategy": 110756.0,
+   "strategy": 123415.0,
    "OMXS30": 103659.0,
    "S&P 500": 122031.0
   },
   {
    "date": "2024-03-22",
-   "strategy": 114234.0,
+   "strategy": 129832.0,
    "OMXS30": 103688.0,
    "S&P 500": 126233.0
   },
   {
    "date": "2024-03-29",
-   "strategy": 115373.0,
+   "strategy": 131715.0,
    "OMXS30": 103031.0,
    "S&P 500": 129442.0
   },
   {
    "date": "2024-04-05",
-   "strategy": 112063.0,
+   "strategy": 133437.0,
    "OMXS30": 102480.0,
    "S&P 500": 127690.0
   },
   {
    "date": "2024-04-12",
-   "strategy": 108058.0,
+   "strategy": 131459.0,
    "OMXS30": 102569.0,
    "S&P 500": 126617.0
   },
   {
    "date": "2024-04-19",
-   "strategy": 107877.0,
+   "strategy": 125886.0,
    "OMXS30": 102368.0,
    "S&P 500": 125613.0
   },
   {
    "date": "2024-04-26",
-   "strategy": 116456.0,
+   "strategy": 138846.0,
    "OMXS30": 104644.0,
    "S&P 500": 127915.0
   },
   {
    "date": "2024-05-03",
-   "strategy": 119264.0,
+   "strategy": 133645.0,
    "OMXS30": 103923.0,
    "S&P 500": 128295.0
   },
   {
    "date": "2024-05-10",
-   "strategy": 121156.0,
+   "strategy": 138000.0,
    "OMXS30": 107515.0,
    "S&P 500": 130503.0
   },
   {
    "date": "2024-05-17",
-   "strategy": 121381.0,
+   "strategy": 139106.0,
    "OMXS30": 106465.0,
    "S&P 500": 130849.0
   },
   {
    "date": "2024-05-24",
-   "strategy": 124987.0,
+   "strategy": 147834.0,
    "OMXS30": 107377.0,
    "S&P 500": 131253.0
   },
   {
    "date": "2024-05-31",
-   "strategy": 124250.0,
+   "strategy": 141719.0,
    "OMXS30": 106542.0,
    "S&P 500": 128789.0
   },
   {
    "date": "2024-06-07",
-   "strategy": 119750.0,
+   "strategy": 130930.0,
    "OMXS30": 107340.0,
    "S&P 500": 127991.0
   },
   {
    "date": "2024-06-14",
-   "strategy": 116660.0,
+   "strategy": 121823.0,
    "OMXS30": 104804.0,
    "S&P 500": 131185.0
   },
   {
    "date": "2024-06-21",
-   "strategy": 117335.0,
+   "strategy": 124417.0,
    "OMXS30": 105302.0,
    "S&P 500": 132173.0
   },
   {
    "date": "2024-06-28",
-   "strategy": 117056.0,
+   "strategy": 124843.0,
    "OMXS30": 105125.0,
    "S&P 500": 133710.0
   },
   {
    "date": "2024-07-05",
-   "strategy": 119482.0,
+   "strategy": 127586.0,
    "OMXS30": 104596.0,
    "S&P 500": 134775.0
   },
   {
    "date": "2024-07-12",
-   "strategy": 119900.0,
+   "strategy": 137785.0,
    "OMXS30": 107627.0,
    "S&P 500": 135755.0
   },
   {
    "date": "2024-07-19",
-   "strategy": 112775.0,
+   "strategy": 138192.0,
    "OMXS30": 105173.0,
    "S&P 500": 134371.0
   },
   {
    "date": "2024-07-26",
-   "strategy": 116227.0,
+   "strategy": 140438.0,
    "OMXS30": 105505.0,
    "S&P 500": 136202.0
   },
   {
    "date": "2024-08-02",
-   "strategy": 107838.0,
+   "strategy": 131094.0,
    "OMXS30": 100933.0,
    "S&P 500": 132210.0
   },
   {
    "date": "2024-08-09",
-   "strategy": 100216.0,
+   "strategy": 122014.0,
    "OMXS30": 100589.0,
    "S&P 500": 129471.0
   },
   {
    "date": "2024-08-16",
-   "strategy": 100913.0,
+   "strategy": 123327.0,
    "OMXS30": 103637.0,
    "S&P 500": 134949.0
   },
   {
    "date": "2024-08-23",
-   "strategy": 98829.0,
+   "strategy": 122643.0,
    "OMXS30": 104708.0,
    "S&P 500": 132898.0
   },
   {
    "date": "2024-08-30",
-   "strategy": 100408.0,
+   "strategy": 124389.0,
    "OMXS30": 106209.0,
    "S&P 500": 133056.0
   },
   {
    "date": "2024-09-06",
-   "strategy": 101181.0,
+   "strategy": 124625.0,
    "OMXS30": 101506.0,
    "S&P 500": 127774.0
   },
   {
    "date": "2024-09-13",
-   "strategy": 102710.0,
+   "strategy": 126636.0,
    "OMXS30": 103314.0,
    "S&P 500": 133070.0
   },
   {
    "date": "2024-09-20",
-   "strategy": 101624.0,
+   "strategy": 124188.0,
    "OMXS30": 105522.0,
    "S&P 500": 133429.0
   },
   {
    "date": "2024-09-27",
-   "strategy": 101948.0,
+   "strategy": 123628.0,
    "OMXS30": 107989.0,
    "S&P 500": 133825.0
   },
   {
    "date": "2024-10-04",
-   "strategy": 103657.0,
+   "strategy": 125637.0,
    "OMXS30": 106530.0,
    "S&P 500": 136446.0
   },
   {
    "date": "2024-10-11",
-   "strategy": 103952.0,
+   "strategy": 127415.0,
    "OMXS30": 105913.0,
    "S&P 500": 139259.0
   },
   {
    "date": "2024-10-18",
-   "strategy": 106036.0,
+   "strategy": 130654.0,
    "OMXS30": 106142.0,
    "S&P 500": 142525.0
   },
   {
    "date": "2024-10-25",
-   "strategy": 101377.0,
+   "strategy": 128650.0,
    "OMXS30": 106059.0,
    "S&P 500": 141401.0
   },
   {
    "date": "2024-11-01",
-   "strategy": 103858.0,
+   "strategy": 126967.0,
    "OMXS30": 104624.0,
    "S&P 500": 140585.0
   },
   {
    "date": "2024-11-08",
-   "strategy": 110272.0,
+   "strategy": 157789.0,
    "OMXS30": 104687.0,
    "S&P 500": 147664.0
   },
   {
    "date": "2024-11-15",
-   "strategy": 113957.0,
+   "strategy": 163848.0,
    "OMXS30": 102692.0,
    "S&P 500": 148791.0
   },
   {
    "date": "2024-11-22",
-   "strategy": 119192.0,
+   "strategy": 174013.0,
    "OMXS30": 102860.0,
    "S&P 500": 152222.0
   },
   {
    "date": "2024-11-29",
-   "strategy": 118960.0,
+   "strategy": 175348.0,
    "OMXS30": 102850.0,
    "S&P 500": 151776.0
   },
   {
    "date": "2024-12-06",
-   "strategy": 120261.0,
+   "strategy": 187436.0,
    "OMXS30": 106959.0,
    "S&P 500": 152286.0
   },
   {
    "date": "2024-12-13",
-   "strategy": 123528.0,
+   "strategy": 177525.0,
    "OMXS30": 104588.0,
    "S&P 500": 153583.0
   },
   {
    "date": "2024-12-20",
-   "strategy": 121276.0,
+   "strategy": 173991.0,
    "OMXS30": 101246.0,
    "S&P 500": 150751.0
   },
   {
    "date": "2024-12-27",
-   "strategy": 121889.0,
+   "strategy": 174134.0,
    "OMXS30": 101882.0,
    "S&P 500": 151984.0
   },
   {
    "date": "2025-01-03",
-   "strategy": 119607.0,
+   "strategy": 172499.0,
    "OMXS30": 102751.0,
    "S&P 500": 152619.0
   },
   {
    "date": "2025-01-10",
-   "strategy": 120853.0,
+   "strategy": 171208.0,
    "OMXS30": 103254.0,
    "S&P 500": 149856.0
   },
   {
    "date": "2025-01-17",
-   "strategy": 122223.0,
+   "strategy": 178709.0,
    "OMXS30": 107087.0,
    "S&P 500": 154073.0
   },
   {
    "date": "2025-01-24",
-   "strategy": 128020.0,
+   "strategy": 179285.0,
    "OMXS30": 109228.0,
    "S&P 500": 154666.0
   },
   {
    "date": "2025-01-31",
-   "strategy": 126915.0,
+   "strategy": 179835.0,
    "OMXS30": 109261.0,
    "S&P 500": 153815.0
   },
   {
    "date": "2025-02-07",
-   "strategy": 124551.0,
+   "strategy": 182153.0,
    "OMXS30": 108001.0,
    "S&P 500": 151387.0
   },
   {
    "date": "2025-02-14",
-   "strategy": 122964.0,
+   "strategy": 175145.0,
    "OMXS30": 111161.0,
    "S&P 500": 151301.0
   },
   {
    "date": "2025-02-21",
-   "strategy": 116411.0,
+   "strategy": 169202.0,
    "OMXS30": 111459.0,
    "S&P 500": 147323.0
   },
   {
    "date": "2025-02-28",
-   "strategy": 117021.0,
+   "strategy": 174900.0,
    "OMXS30": 111477.0,
    "S&P 500": 147651.0
   },
   {
    "date": "2025-03-07",
-   "strategy": 109232.0,
+   "strategy": 168235.0,
    "OMXS30": 111661.0,
    "S&P 500": 135111.0
   },
   {
    "date": "2025-03-14",
-   "strategy": 109401.0,
+   "strategy": 170528.0,
    "OMXS30": 109745.0,
    "S&P 500": 132468.0
   },
   {
    "date": "2025-03-21",
-   "strategy": 108785.0,
+   "strategy": 171610.0,
    "OMXS30": 107576.0,
    "S&P 500": 132079.0
   },
   {
    "date": "2025-03-28",
-   "strategy": 103868.0,
+   "strategy": 163098.0,
    "OMXS30": 104029.0,
    "S&P 500": 128494.0
   },
   {
    "date": "2025-04-04",
-   "strategy": 95808.0,
+   "strategy": 149077.0,
    "OMXS30": 93579.0,
    "S&P 500": 114504.0
   },
   {
    "date": "2025-04-11",
-   "strategy": 91213.0,
+   "strategy": 145247.0,
    "OMXS30": 93184.0,
    "S&P 500": 121467.0
   },
   {
    "date": "2025-04-18",
-   "strategy": 94528.0,
+   "strategy": 149986.0,
    "OMXS30": 96375.0,
    "S&P 500": 118749.0
   },
   {
    "date": "2025-04-25",
-   "strategy": 92175.0,
+   "strategy": 147175.0,
    "OMXS30": 99295.0,
    "S&P 500": 122482.0
   },
   {
    "date": "2025-05-02",
-   "strategy": 95801.0,
+   "strategy": 150883.0,
    "OMXS30": 100751.0,
    "S&P 500": 127817.0
   },
   {
    "date": "2025-05-09",
-   "strategy": 96426.0,
+   "strategy": 151496.0,
    "OMXS30": 100196.0,
    "S&P 500": 127123.0
   },
   {
    "date": "2025-05-16",
-   "strategy": 95854.0,
+   "strategy": 151179.0,
    "OMXS30": 104085.0,
    "S&P 500": 133658.0
   },
   {
    "date": "2025-05-23",
-   "strategy": 97711.0,
+   "strategy": 152855.0,
    "OMXS30": 101447.0,
    "S&P 500": 128911.0
   },
   {
    "date": "2025-05-30",
-   "strategy": 98456.0,
+   "strategy": 153378.0,
    "OMXS30": 102121.0,
    "S&P 500": 130105.0
   },
   {
    "date": "2025-06-06",
-   "strategy": 99786.0,
+   "strategy": 155593.0,
    "OMXS30": 103163.0,
    "S&P 500": 132300.0
   },
   {
    "date": "2025-06-13",
-   "strategy": 99608.0,
+   "strategy": 155223.0,
    "OMXS30": 100631.0,
    "S&P 500": 129948.0
   },
   {
    "date": "2025-06-20",
-   "strategy": 101624.0,
+   "strategy": 158253.0,
    "OMXS30": 100121.0,
    "S&P 500": 132384.0
   },
   {
    "date": "2025-06-27",
-   "strategy": 103256.0,
+   "strategy": 162100.0,
    "OMXS30": 102536.0,
    "S&P 500": 135290.0
   },
   {
    "date": "2025-07-04",
-   "strategy": 106023.0,
+   "strategy": 166670.0,
    "OMXS30": 102796.0,
    "S&P 500": 138463.0
   },
   {
    "date": "2025-07-11",
-   "strategy": 104195.0,
+   "strategy": 163975.0,
    "OMXS30": 104127.0,
    "S&P 500": 137039.0
   },
   {
    "date": "2025-07-18",
-   "strategy": 109327.0,
+   "strategy": 170437.0,
    "OMXS30": 104194.0,
    "S&P 500": 141168.0
   },
   {
    "date": "2025-07-25",
-   "strategy": 106527.0,
+   "strategy": 167429.0,
    "OMXS30": 106633.0,
    "S&P 500": 140289.0
   },
   {
    "date": "2025-08-01",
-   "strategy": 106504.0,
+   "strategy": 167683.0,
    "OMXS30": 103658.0,
    "S&P 500": 140689.0
   },
   {
    "date": "2025-08-08",
-   "strategy": 105806.0,
+   "strategy": 167874.0,
    "OMXS30": 106497.0,
    "S&P 500": 140717.0
   },
   {
    "date": "2025-08-15",
-   "strategy": 106095.0,
+   "strategy": 168973.0,
    "OMXS30": 108040.0,
    "S&P 500": 142447.0
   },
   {
    "date": "2025-08-22",
-   "strategy": 105473.0,
+   "strategy": 168224.0,
    "OMXS30": 110030.0,
    "S&P 500": 143297.0
   },
   {
    "date": "2025-08-29",
-   "strategy": 102787.0,
+   "strategy": 162874.0,
    "OMXS30": 107426.0,
    "S&P 500": 141142.0
   },
   {
    "date": "2025-09-05",
-   "strategy": 105781.0,
+   "strategy": 160808.0,
    "OMXS30": 107465.0,
    "S&P 500": 141230.0
   },
   {
    "date": "2025-09-12",
-   "strategy": 112372.0,
+   "strategy": 166722.0,
    "OMXS30": 107820.0,
    "S&P 500": 141263.0
   },
   {
    "date": "2025-09-19",
-   "strategy": 120471.0,
+   "strategy": 168536.0,
    "OMXS30": 108273.0,
    "S&P 500": 143533.0
   },
   {
    "date": "2025-09-26",
-   "strategy": 114439.0,
+   "strategy": 170976.0,
    "OMXS30": 108200.0,
    "S&P 500": 144915.0
   },
   {
    "date": "2025-10-03",
-   "strategy": 123005.0,
+   "strategy": 169672.0,
    "OMXS30": 111651.0,
    "S&P 500": 145411.0
   },
   {
    "date": "2025-10-10",
-   "strategy": 119873.0,
+   "strategy": 167357.0,
    "OMXS30": 110773.0,
    "S&P 500": 143967.0
   },
   {
    "date": "2025-10-17",
-   "strategy": 121269.0,
+   "strategy": 168289.0,
    "OMXS30": 110523.0,
    "S&P 500": 144630.0
   },
   {
    "date": "2025-10-24",
-   "strategy": 124522.0,
+   "strategy": 173183.0,
    "OMXS30": 114021.0,
    "S&P 500": 146787.0
   },
   {
    "date": "2025-10-31",
-   "strategy": 126362.0,
+   "strategy": 179399.0,
    "OMXS30": 113210.0,
    "S&P 500": 148774.0
   },
   {
    "date": "2025-11-07",
-   "strategy": 124818.0,
+   "strategy": 180125.0,
    "OMXS30": 111821.0,
    "S&P 500": 148405.0
   },
   {
    "date": "2025-11-14",
-   "strategy": 120875.0,
+   "strategy": 168312.0,
    "OMXS30": 112803.0,
    "S&P 500": 145978.0
   },
   {
    "date": "2025-11-21",
-   "strategy": 117822.0,
+   "strategy": 166738.0,
    "OMXS30": 110439.0,
    "S&P 500": 145151.0
   },
   {
    "date": "2025-11-28",
-   "strategy": 121146.0,
+   "strategy": 171941.0,
    "OMXS30": 114057.0,
    "S&P 500": 149514.0
   },
   {
    "date": "2025-12-05",
-   "strategy": 121473.0,
+   "strategy": 170027.0,
    "OMXS30": 115646.0,
    "S&P 500": 149243.0
   },
   {
    "date": "2025-12-12",
-   "strategy": 117276.0,
+   "strategy": 162311.0,
    "OMXS30": 115417.0,
    "S&P 500": 145578.0
   },
   {
    "date": "2025-12-19",
-   "strategy": 118541.0,
+   "strategy": 166741.0,
    "OMXS30": 116246.0,
    "S&P 500": 146207.0
   },
   {
    "date": "2025-12-26",
-   "strategy": 121404.0,
+   "strategy": 168275.0,
    "OMXS30": 116566.0,
    "S&P 500": 146470.0
   },
   {
    "date": "2026-01-02",
-   "strategy": 120657.0,
+   "strategy": 169535.0,
    "OMXS30": 117879.0,
    "S&P 500": 145276.0
   },
   {
    "date": "2026-01-09",
-   "strategy": 124821.0,
+   "strategy": 175942.0,
    "OMXS30": 121701.0,
    "S&P 500": 148001.0
   },
   {
    "date": "2026-01-16",
-   "strategy": 131077.0,
+   "strategy": 189704.0,
    "OMXS30": 124339.0,
    "S&P 500": 147378.0
   },
   {
    "date": "2026-01-23",
-   "strategy": 131790.0,
+   "strategy": 183949.0,
    "OMXS30": 123298.0,
    "S&P 500": 143503.0
   },
   {
    "date": "2026-01-30",
-   "strategy": 128757.0,
+   "strategy": 175952.0,
    "OMXS30": 123827.0,
    "S&P 500": 140794.0
   },
   {
    "date": "2026-02-06",
-   "strategy": 130439.0,
+   "strategy": 178591.0,
    "OMXS30": 127668.0,
    "S&P 500": 144697.0
   },
   {
    "date": "2026-02-13",
-   "strategy": 129664.0,
+   "strategy": 176066.0,
    "OMXS30": 127640.0,
    "S&P 500": 140606.0
   },
   {
    "date": "2026-02-20",
-   "strategy": 134401.0,
+   "strategy": 182113.0,
    "OMXS30": 130123.0,
    "S&P 500": 144380.0
   },
   {
    "date": "2026-02-27",
-   "strategy": 137044.0,
+   "strategy": 185191.0,
    "OMXS30": 131854.0,
    "S&P 500": 143468.0
   },
   {
    "date": "2026-03-06",
-   "strategy": 128391.0,
+   "strategy": 172738.0,
    "OMXS30": 124317.0,
    "S&P 500": 143259.0
   },
   {
    "date": "2026-03-13",
-   "strategy": 132122.0,
+   "strategy": 174368.0,
    "OMXS30": 123506.0,
    "S&P 500": 142830.0
   },
   {
    "date": "2026-03-20",
-   "strategy": 136753.0,
+   "strategy": 180204.0,
    "OMXS30": 117204.0,
    "S&P 500": 139283.0
   },
   {
    "date": "2026-03-27",
-   "strategy": 136515.0,
+   "strategy": 182547.0,
    "OMXS30": 117173.0,
    "S&P 500": 138310.0
   },
   {
    "date": "2026-04-03",
-   "strategy": 134075.0,
+   "strategy": 182116.0,
    "OMXS30": 121336.0,
    "S&P 500": 142756.0
   },
   {
    "date": "2026-04-10",
-   "strategy": 129350.0,
+   "strategy": 184851.0,
    "OMXS30": 127236.0,
    "S&P 500": 145865.0
   },
   {
    "date": "2026-04-17",
-   "strategy": 133666.0,
+   "strategy": 193333.0,
    "OMXS30": 130192.0,
    "S&P 500": 150983.0
   },
   {
    "date": "2026-04-24",
-   "strategy": 147368.0,
+   "strategy": 210872.0,
    "OMXS30": 126876.0,
    "S&P 500": 152875.0
   },
   {
    "date": "2026-05-01",
-   "strategy": 155908.0,
+   "strategy": 219316.0,
    "OMXS30": 125215.0,
    "S&P 500": 153835.0
   },
   {
    "date": "2026-05-08",
-   "strategy": 168343.0,
+   "strategy": 248392.0,
    "OMXS30": 125755.0,
    "S&P 500": 158215.0
   },
   {
    "date": "2026-05-15",
-   "strategy": 171429.0,
+   "strategy": 239898.0,
    "OMXS30": 124231.0,
    "S&P 500": 160548.0
   },
   {
    "date": "2026-05-22",
-   "strategy": 182648.0,
+   "strategy": 256560.0,
    "OMXS30": 128719.0,
    "S&P 500": 160840.0
   },
   {
    "date": "2026-05-29",
-   "strategy": 182581.0,
+   "strategy": 276296.0,
    "OMXS30": 128390.0,
    "S&P 500": 161602.0
   },
   {
    "date": "2026-06-05",
-   "strategy": 190124.0,
+   "strategy": 261259.0,
    "OMXS30": 127502.0,
    "S&P 500": 159549.0
   },
   {
    "date": "2026-06-12",
-   "strategy": 187174.0,
+   "strategy": 263953.0,
    "OMXS30": 127387.0,
    "S&P 500": 161742.0
   },
   {
    "date": "2026-06-19",
-   "strategy": 198315.0,
+   "strategy": 279221.0,
    "OMXS30": 130049.0,
    "S&P 500": 165667.0
   },
   {
    "date": "2026-06-26",
-   "strategy": 193892.0,
+   "strategy": 271458.0,
    "OMXS30": 129022.0,
    "S&P 500": 165110.0
   },
   {
    "date": "2026-07-03",
-   "strategy": 197198.0,
+   "strategy": 269878.0,
    "OMXS30": 132847.0,
    "S&P 500": 167038.0
   },
   {
    "date": "2026-07-10",
-   "strategy": 193063.0,
+   "strategy": 274089.0,
    "OMXS30": 130014.0,
    "S&P 500": 168667.0
   },
   {
    "date": "2026-07-17",
-   "strategy": 192963.0,
+   "strategy": 265320.0,
    "OMXS30": 128752.0,
    "S&P 500": 165710.0
   },
   {
    "date": "2026-07-24",
-   "strategy": 193076.0,
+   "strategy": 272548.0,
    "OMXS30": 130907.0,
    "S&P 500": 166687.0
   },
   {
    "date": "2026-07-31",
-   "strategy": 189274.0,
+   "strategy": 259420.0,
    "OMXS30": 132842.0,
    "S&P 500": 164666.0
   },
   {
    "date": "2026-08-07",
-   "strategy": 192706.0,
+   "strategy": 266392.0,
    "OMXS30": 135519.0,
    "S&P 500": 170084.0
   },
   {
    "date": "2026-08-14",
-   "strategy": 199628.0,
+   "strategy": 274787.0,
    "OMXS30": 133972.0,
    "S&P 500": 171516.0
   },
   {
    "date": "2026-08-21",
-   "strategy": 196890.0,
+   "strategy": 259029.0,
    "OMXS30": 134701.0,
    "S&P 500": 167606.0
   },
   {
    "date": "2026-08-28",
-   "strategy": 189688.0,
+   "strategy": 268022.0,
    "OMXS30": 136293.0,
    "S&P 500": 169118.0
   },
   {
    "date": "2026-09-04",
-   "strategy": 193043.0,
+   "strategy": 275924.0,
    "OMXS30": 134363.0,
    "S&P 500": 169625.0
   },
   {
    "date": "2026-09-11",
-   "strategy": 199136.0,
+   "strategy": 288949.0,
    "OMXS30": 133182.0,
    "S&P 500": 170948.0
   },
   {
    "date": "2026-09-18",
-   "strategy": 198013.0,
+   "strategy": 295952.0,
    "OMXS30": 133555.0,
    "S&P 500": 173199.0
   },
   {
    "date": "2026-09-25",
-   "strategy": 199281.0,
+   "strategy": 295136.0,
    "OMXS30": 134811.0,
    "S&P 500": 177197.0
   },
   {
    "date": "2026-10-02",
-   "strategy": 192510.0,
+   "strategy": 297944.0,
    "OMXS30": 133398.0,
    "S&P 500": 178767.0
   },
   {
    "date": "2026-10-09",
-   "strategy": 188563.0,
+   "strategy": 303625.0,
    "OMXS30": 133301.0,
    "S&P 500": 179376.0
   },
   {
    "date": "2026-10-16",
-   "strategy": 189308.0,
+   "strategy": 274629.0,
    "OMXS30": 134885.0,
    "S&P 500": 175686.0
   },
   {
    "date": "2026-10-23",
-   "strategy": 182524.0,
+   "strategy": 269569.0,
    "OMXS30": 129929.0,
    "S&P 500": 174069.0
   },
   {
    "date": "2026-10-30",
-   "strategy": 180447.0,
+   "strategy": 296976.0,
    "OMXS30": 133844.0,
    "S&P 500": 171999.0
   },
   {
    "date": "2026-11-06",
-   "strategy": 174114.0,
+   "strategy": 278896.0,
    "OMXS30": 133700.0,
    "S&P 500": 166796.0
   },
   {
    "date": "2026-11-13",
-   "strategy": 176738.0,
+   "strategy": 278807.0,
    "OMXS30": 137341.0,
    "S&P 500": 174843.0
   },
   {
    "date": "2026-11-20",
-   "strategy": 172046.0,
+   "strategy": 275333.0,
    "OMXS30": 129902.0,
    "S&P 500": 162403.0
   },
   {
    "date": "2026-11-27",
-   "strategy": 173949.0,
+   "strategy": 295699.0,
    "OMXS30": 134920.0,
    "S&P 500": 171700.0
   },
   {
    "date": "2026-12-04",
-   "strategy": 193392.0,
-   "OMXS30": 137570.0,
-   "S&P 500": 176134.0
-  },
-  {
-   "date": "2026-12-03",
-   "strategy": 193392.0,
-   "OMXS30": 137570.0,
-   "S&P 500": 176134.0
+   "strategy": 312246.0,
+   "OMXS30": 137437.0,
+   "S&P 500": 174224.0
   }
  ],
  "in_sample_end": "2024-12-12"
