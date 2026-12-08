@@ -1,10 +1,10 @@
 {
   "started": "2026-12-07T08:50:43+00:00",
   "starting_capital_sek": 100000.0,
-  "cash_sek": 29795.6917,
-  "last_fee_accrual": "2026-12-07",
+  "cash_sek": 29793.2675,
+  "last_fee_accrual": "2026-12-08",
   "fees_paid_sek": 395.5222,
-  "borrow_fees_sek": 0.0,
+  "borrow_fees_sek": 2.4242,
   "peak_equity_sek": 100000.0,
   "recent_exits": {},
   "margin_interest_sek": 0.0,
@@ -92,12 +92,12 @@
       "market": "FX",
       "entry_time": "2026-12-07T20:59:53+00:00",
       "peak": 0.6585012674331665,
-      "trough": 0.65845787525177,
+      "trough": 0.6575918793678284,
       "reason": "Nedtrend (-0.40), negativt momentum (-0.93)",
       "entry_fee_sek": 14.770388828854209,
-      "last_price": 0.65845787525177,
+      "last_price": 0.6575918793678284,
       "entry_atr_pct": 0.008805,
-      "stop_price": 0.68425
+      "stop_price": 0.683647
     }
   }
 }
