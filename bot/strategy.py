@@ -82,6 +82,8 @@ DEFAULTS = {
     # scoring
     "mom_skip_days": 0, "rsi_dampen": True, "xs_rank_weight": 0.3,
     "xs_mom_6m_share": 0.0, "max_per_sector": None, "max_per_industry": None,
+    # skip stock/ETF buys smaller than this (SEK): the minimum courtage makes them a loss
+    "min_trade_sek": None,
     # portfolio volatility targeting (None = off): gross exposure so that the estimated
     # portfolio vol ~ vol_target_pct, between vol_target_min_gross_pct and max_gross_exposure_pct
     "vol_target_pct": None, "vol_target_corr": 0.5, "vol_target_min_gross_pct": 30,
@@ -588,6 +590,8 @@ def run_cycle(pf, ind: pd.DataFrame, scores: pd.DataFrame, fx: dict, open_mkts: 
         qty = round(budget / unit, 4) if inst["type"] == "cfd" else int(budget // unit)
         if qty <= 0 or (inst["type"] != "cfd" and qty < 1):
             continue
+        if inst["type"] != "cfd" and s.get("min_trade_sek") and qty * unit < s["min_trade_sek"]:
+            continue  # too small: the minimum courtage would eat the edge
         reason = str(reasons.get(t, "")) if t in reasons else ""
         trades.append(pf.trade(side, t, qty, p, fx, now, reason))
         n_new += 1

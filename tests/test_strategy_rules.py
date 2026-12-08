@@ -184,6 +184,17 @@ def test_group_limit_and_no_opposite_exposure():
     assert [t["ticker"] for t in tr] == ["NVDA"]  # long SOXS = short semis, conflicts with NVDA
 
 
+def test_min_trade_size_skips_small_stock_buys_but_not_cfds():
+    i = ind({"AAPL": 10.0, "EURUSD=X": 1.1})
+    sc = scores({"AAPL": 0.9, "EURUSD=X": 0.9})
+    c = cfg(position_size_pct=3, min_trade_sek=5000)  # ~3 000 SEK per position
+    tr = strategy.run_cycle(Portfolio(c), i, sc, FX, {"US", "FX"}, c, NOW)
+    assert [t["ticker"] for t in tr] == ["EURUSD=X"]
+    c = cfg(position_size_pct=3, min_trade_sek=2000)
+    tr = strategy.run_cycle(Portfolio(c), i, sc, FX, {"US", "FX"}, c, NOW)
+    assert sorted(t["ticker"] for t in tr) == ["AAPL", "EURUSD=X"]
+
+
 def test_cooldown_blocks_reentry_after_exit():
     c = cfg(cooldown_hours=72, stop_atr=None)
     pf = Portfolio(c)
