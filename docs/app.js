@@ -915,6 +915,99 @@
     renderBtStats(colorOf, nameOf);
   }
 
+
+  // ------------------------------------------------------------ month odds
+  // Percentile tables from the backtest (bt.month_odds.quantiles[h] = 1st..99th percentile of
+  // the h-trading-day return in %) combined with the live result so far.
+  function qAt(q, p) { // value at percentile p (1..99), linear between table points
+    const x = Math.min(99, Math.max(1, p)) - 1, i = Math.floor(x), f = x - i;
+    return i >= 98 ? q[98] : q[i] + (q[i + 1] - q[i]) * f;
+  }
+  function cdf(q, v) { // share (0..100) of outcomes below v
+    if (v <= q[0]) return 0.5;
+    if (v >= q[98]) return 99.5;
+    for (let i = 0; i < 98; i++) if (v < q[i + 1]) return i + 1 + (q[i + 1] - q[i] > 0 ? (v - q[i]) / (q[i + 1] - q[i]) : 0);
+    return 99;
+  }
+  const p1 = (v) => (isNum(v) ? new Intl.NumberFormat("sv-SE", { minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: "exceptZero" }).format(v) : "–");
+  const pctW = (v) => (isNum(v) ? `${Math.round(v)}${NBSP}%` : "–");
+
+  function renderOdds() {
+    const card = $("odds-card");
+    const o = bt && bt.month_odds;
+    const Q = o && Array.isArray(o.quantiles) ? o.quantiles : null;
+    if (!data || !Q || Q.length < 2) { card.hidden = true; if (charts.odds) { charts.odds.destroy(); delete charts.odds; } return; }
+    card.hidden = false;
+    const H = Q.length - 1;
+    const start = data.starting_capital || 100000;
+    const daily = (data.daily || []).filter((r) => r && isNum(r.equity));
+    const eqNow = data.kpi && isNum(data.kpi.equity) ? data.kpi.equity : (daily.length ? daily[daily.length - 1].equity : start);
+    const d = Math.min(H, daily.length);
+    const r = (eqNow / start - 1) * 100;
+    const rem = H - d;
+    const qr = Q[rem];
+    const fin = (p) => ((1 + r / 100) * (1 + qAt(qr, p) / 100) - 1) * 100;
+    const need = (1 / (1 + r / 100) - 1) * 100;          // return needed over the rest to finish at 0
+    const pPos = rem ? 100 - cdf(qr, need) : (r > 0 ? 100 : 0);
+    const rank = d ? cdf(Q[d], r) : null;                // where today's result sits among d-day periods
+
+    const done = d >= H;
+    $("odds-sub").textContent = done
+      ? `Månaden (${H} handelsdagar) är slut · jämfört med strategins historik`
+      : `Dag ${d} av ${H} handelsdagar · utifrån ${nf0.format(o.n_windows || 0)} historiska månader i testet`;
+    const rankTxt = rank == null ? "–" : rank < 50 ? `Sämre än ${pctW(100 - rank)}` : `Bättre än ${pctW(rank)}`;
+    $("odds-tiles").replaceChildren(
+      tile(done ? "Slutade på plus" : "Chans att sluta på plus", done ? (r > 0 ? "Ja" : "Nej") : pctW(pPos),
+        done ? cls(r) : (pPos >= 50 ? "up" : "down"),
+        h("span", null, "Från start: ", h("b", null, pctW(o.p_positive)))),
+      tile("Troligt slut för månaden", `${p1(fin(25))} till ${p1(fin(75))}${NBSP}%`, "",
+        h("span", null, "Mittersta hälften av utfallen · mitten ", h("b", null, pct(fin(50))))),
+      tile("Läget hittills", pct(r), cls(r),
+        h("span", null, rank == null ? "Ingen handelsdag än" : `${rankTxt} av alla ${d}-dagarsperioder`)),
+      tile("Slår OMXS30 på en månad", pctW(o.p_beat_bench), "",
+        h("span", null, "Andel historiska månader")));
+
+    // chart: live path (solid) up to day d, then the range of outcomes from today's level
+    const labels = Array.from({ length: H + 1 }, (_, i) => (i === 0 ? "Start" : `Dag ${i}`));
+    const live = labels.map((_, i) => (i === 0 ? 0 : i < d ? (daily[i - 1].equity / start - 1) * 100 : i === d ? r : null));
+    const band = (p) => labels.map((_, i) => (i < d ? null : ((1 + r / 100) * (1 + qAt(Q[i - d], p) / 100) - 1) * 100));
+    const c1 = css("--s1"), mute = css("--muted");
+    const ds = [
+      { label: "5 %", data: band(5), borderWidth: 0, pointRadius: 0, fill: false },
+      { label: "95 %", data: band(95), borderWidth: 0, pointRadius: 0, fill: "-1", backgroundColor: hexA(c1, 0.10) },
+      { label: "25 %", data: band(25), borderWidth: 0, pointRadius: 0, fill: false },
+      { label: "75 %", data: band(75), borderWidth: 0, pointRadius: 0, fill: "-1", backgroundColor: hexA(c1, 0.20) },
+      { label: "Mitten", data: band(50), borderColor: c1, borderDash: [5, 4], borderWidth: 1.5, pointRadius: 0, fill: false },
+      { label: "Portföljen", data: live, borderColor: c1, backgroundColor: c1, borderWidth: 2.5, pointRadius: (c) => (c.dataIndex === d ? 4 : 0), pointBackgroundColor: c1, fill: false, spanGaps: true },
+    ];
+    $("odds-legend").replaceChildren(
+      h("li", { class: "main" }, h("span", { class: "linekey", style: `background:${c1}` }), "Portföljen"),
+      h("li", null, h("span", { class: "linekey", style: `background:${hexA(c1, 0.35)};height:10px` }), "Hälften av utfallen"),
+      h("li", null, h("span", { class: "linekey", style: `background:${hexA(c1, 0.14)};height:10px` }), "9 av 10 utfall"));
+    const opts = baseOptions();
+    opts.scales.y.ticks.callback = pctTicks();
+    opts.scales.y.grid.color = (c) => (c.tick && c.tick.value === 0 ? css("--axis") : css("--grid"));
+    opts.plugins.tooltip.filter = (it) => ["Portföljen", "Mitten", "25 %", "75 %", "5 %", "95 %"].includes(it.dataset.label) && it.parsed.y != null;
+    opts.plugins.tooltip.itemSort = (a, b) => b.parsed.y - a.parsed.y;
+    opts.plugins.tooltip.callbacks = {
+      label: (c) => {
+        const L = c.dataset.label;
+        const name = L === "Portföljen" ? "Portföljen" : L === "Mitten" ? "Mitten av utfallen" : `${L === "5 %" || L === "25 %" ? "Sämre" : "Bättre"} än ${L === "5 %" ? "5" : L === "25 %" ? "25" : L === "75 %" ? "75" : "95"} %`;
+        return ` ${pct(c.parsed.y)}  ${name}`;
+      },
+      labelColor: (c) => ({ borderColor: "transparent", backgroundColor: c.dataset.label === "Portföljen" ? c1 : hexA(c1, 0.4), borderWidth: 0 }),
+    };
+    putChart("odds", "odds-box", { type: "line", data: { labels, datasets: ds }, options: opts, plugins: [crosshair] });
+
+    const pd = o.period || {};
+    $("odds-note").replaceChildren(
+      h("b", null, "Inte en prognos. "),
+      `Spannet bygger på hur strategin rörde sig över ${H} handelsdagar i det historiska testet (${String(pd.start || "").slice(0, 4)}–${String(pd.end || "").slice(0, 4)}), räknat från dagens läge. ` +
+      `Från start slutade ${pctW(o.p_positive)} av månaderna på plus (OMXS30: ${pctW(o.bench_p_positive)}), ` +
+      `var tionde var sämre än ${pct(qAt(Q[H], 10))} och var tionde bättre än ${pct(qAt(Q[H], 90))}. ` +
+      "Testet saknar nyheter och kan inte förutse händelser som historiken inte innehåller.");
+  }
+
   // stats table: rows = metrics, columns = strategy + indices; toggle full / in-sample / out-of-sample
   function renderBtStats(colorOf, nameOf) {
     const sets = BT_SETS.filter(([k]) => bt[k] && typeof bt[k] === "object" && Object.keys(bt[k]).length);
@@ -946,6 +1039,7 @@
       bt = r.ok ? await r.json() : null;
     } catch (e) { bt = null; }
     renderBacktest();
+    renderOdds();
   }
 
   // ------------------------------------------------------------ trades
@@ -1063,7 +1157,7 @@
     renderTrades();
     renderNews();
     renderSignals();
-    if (bt) renderBacktest();
+    if (bt) { renderBacktest(); renderOdds(); }
   }
 
   async function load() {

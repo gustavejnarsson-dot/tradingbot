@@ -366,6 +366,48 @@ def benchmark_curves(hist: dict, index, sek: bool = True) -> dict[str, pd.Series
     return out
 
 
+def month_odds(eq: pd.Series, bench: pd.Series | None = None, horizon: int = 21) -> dict:
+    """Odds for a one-month (``horizon`` trading days) run, from every rolling window of the
+    backtest's daily equity curve (each start day is one historical "month").
+
+    ``quantiles[h]`` holds the 1st..99th percentile of the h-day return (in %), h = 0..horizon,
+    so the dashboard can draw the range of outcomes per day and condition on the live result
+    so far (remaining days = horizon - elapsed)."""
+    eq = eq.dropna()
+    v = eq.to_numpy(dtype=float)
+    ps = np.arange(1, 100)
+    quant = []
+    for h in range(horizon + 1):
+        r = (v[h:] / v[: len(v) - h] - 1) * 100 if h else np.zeros(1)
+        quant.append([round(float(x), 2) for x in np.percentile(r, ps)])
+    m = (v[horizon:] / v[:-horizon] - 1) * 100
+    out = {
+        "horizon_days": horizon,
+        "n_windows": int(len(m)),
+        "period": {"start": str(eq.index[0].date()), "end": str(eq.index[-1].date())},
+        "p_positive": round(float((m > 0).mean() * 100), 1),
+        "p_below_minus10": round(float((m < -10).mean() * 100), 1),
+        "p_above_plus10": round(float((m > 10).mean() * 100), 1),
+        "median_pct": round(float(np.median(m)), 2),
+        "mean_pct": round(float(m.mean()), 2),
+        "p5_pct": round(float(np.percentile(m, 5)), 2),
+        "p95_pct": round(float(np.percentile(m, 95)), 2),
+        "worst_pct": round(float(m.min()), 2),
+        "best_pct": round(float(m.max()), 2),
+        "quantiles": quant,
+    }
+    if bench is not None:
+        b = bench.reindex(eq.index).ffill().to_numpy(dtype=float)
+        bm = (b[horizon:] / b[:-horizon] - 1) * 100
+        ok = ~np.isnan(bm)
+        if ok.any():
+            out["bench_name"] = getattr(bench, "name", None) or "OMXS30"
+            out["p_beat_bench"] = round(float((m[ok] > bm[ok]).mean() * 100), 1)
+            out["bench_p_positive"] = round(float((bm[ok] > 0).mean() * 100), 1)
+            out["bench_median_pct"] = round(float(np.median(bm[ok])), 2)
+    return out
+
+
 def evaluate(res: dict, hist: dict, start=None, end=None) -> dict:
     eq = res["equity"]
     if start is not None:
@@ -452,6 +494,7 @@ def write_json(res, hist, cfg, full, ins, oos, is_end, fill) -> Path:
         "stats_out_of_sample": oos,
         "equity": pts,
         "in_sample_end": str(pd.Timestamp(is_end).date()),
+        "month_odds": month_odds(eq, bench.get("OMXS30").rename("OMXS30") if "OMXS30" in bench else None),
     }
     path = _config.DOCS_DIR / "data" / "backtest.json"
     path.parent.mkdir(parents=True, exist_ok=True)

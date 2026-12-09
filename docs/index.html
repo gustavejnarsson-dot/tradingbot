@@ -68,6 +68,19 @@
       <div class="chart-box dd" id="dd-box" hidden><canvas aria-label="Drawdown: portföljens fall från sitt högsta värde"></canvas></div>
     </section>
 
+    <section class="card" aria-labelledby="h-odds" id="odds-card" hidden>
+      <div class="card-head">
+        <div>
+          <h2 id="h-odds">Månadens utsikter <span class="pill neu" style="vertical-align:2px;margin-left:4px">Sannolikhet</span></h2>
+          <p class="sub" id="odds-sub">Hur månaden kan sluta, utifrån strategins egen historik</p>
+        </div>
+        <ul class="legend" id="odds-legend"></ul>
+      </div>
+      <div class="odds-tiles" id="odds-tiles"></div>
+      <div class="chart-box" id="odds-box"><canvas aria-label="Spann för hur portföljen kan utvecklas resten av månaden"></canvas></div>
+      <p class="bt-note" id="odds-note"></p>
+    </section>
+
     <div class="grid-2">
       <section class="card" aria-labelledby="h-daily">
         <div class="card-head">

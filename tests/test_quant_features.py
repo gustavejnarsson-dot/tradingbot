@@ -217,3 +217,18 @@ def test_latest_prices_only_live_tickers_downloaded(monkeypatch):
     px = data.fetch_latest_prices(["AAPL", "SAP.DE"], NOW, daily_close=daily_close, intraday={"AAPL"})
     assert calls == [(("AAPL",), "2d", "5m")]
     assert px["AAPL"] == 101.0 and px["SAP.DE"] == 200.0
+
+
+def test_month_odds_percentiles_and_probabilities():
+    import numpy as np
+    import pandas as pd
+    from bot.backtest import month_odds
+    idx = pd.bdate_range("2022-01-03", periods=300)
+    eq = pd.Series(100 * 1.001 ** np.arange(300), index=idx)  # steady +0.1 %/day
+    bench = pd.Series(100.0, index=idx, name="OMXS30")        # flat index
+    o = month_odds(eq, bench, horizon=21)
+    assert o["n_windows"] == 300 - 21
+    assert len(o["quantiles"]) == 22 and all(len(q) == 99 for q in o["quantiles"])
+    assert o["quantiles"][0] == [0.0] * 99
+    assert o["quantiles"][21][49] == pytest.approx((1.001 ** 21 - 1) * 100, abs=0.01)
+    assert o["p_positive"] == 100.0 and o["p_beat_bench"] == 100.0 and o["bench_p_positive"] == 0.0

@@ -433,3 +433,9 @@ table.bt th .linekey { height: 2px; width: 12px; }
   .chart-box.dd { height: 80px; }
   table.bt { font-size: 13px; }
 }
+
+/* month odds */
+.odds-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+.odds-tiles .tile { box-shadow: none; background: var(--neutral-bg); border: 0; }
+.odds-tiles .tile .value { font-size: 22px; }
+@media (max-width: 760px) { .odds-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
