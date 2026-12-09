@@ -36,6 +36,8 @@ Testat och inte infört (inget vann i båda perioderna):
   Valutaavgiften är ungefär halva courtaget. Detta är en verklig åtgärd hos Avanza, inte en
   strategiinställning, så kostnadsmodellen är oförändrad.
 
+- Kryptotrackers (BTC, ETH, SOL i SEK, 2,5 % årsavgift): +0,1–0,3 2015–21, −1,3 2022–26.
+
 Rangordning och rotation finns kvar i koden (`rank_by`, `rotate_margin`) men är avstängda.
 
 ## December 2026: bredare stopp (5,5 × ATR)
