@@ -296,3 +296,32 @@ def test_backtest_no_lookahead_and_runs_real_code(tmp_data):
     assert not (tmp_data / "trades.csv").exists()  # wrote to its own temp dir
     st = backtest.series_stats(e1)
     assert {"cagr_pct", "max_drawdown_pct", "sharpe", "sortino"} <= set(st)
+
+
+def test_rank_by_orders_qualifying_longs_by_key():
+    # equal scores; rank_by picks the one with the best vol-adjusted 12-1 momentum first
+    i = ind({"AAPL": 10.0, "MSFT": 10.0, "NVDA": 10.0}, mom12_1=[0.1, 0.5, 0.3], vol60=0.3,
+            vol20=0.3, mom120=0.2, mom20=0.0, dist_52w_high=[-0.01, -0.2, -0.05])
+    sc = scores({"AAPL": 0.9, "MSFT": 0.9, "NVDA": 0.9})
+    c = cfg(max_positions=1, rank_by="mom12_1_vol")
+    assert [t["ticker"] for t in strategy.run_cycle(Portfolio(c), i, sc, FX, {"US"}, c, NOW)] == ["MSFT"]
+    c = cfg(max_positions=1, rank_by="near_high")
+    assert [t["ticker"] for t in strategy.run_cycle(Portfolio(c), i, sc, FX, {"US"}, c, NOW)] == ["AAPL"]
+    c = cfg(max_positions=1, rank_by="mom12_1_vol", entry_score=0.95)  # rank never bypasses the entry rule
+    assert strategy.run_cycle(Portfolio(c), i, sc, FX, {"US"}, c, NOW) == []
+
+
+def test_rotation_swaps_weakest_for_clearly_stronger():
+    c = cfg(max_positions=1, rotate_margin=0.5, rotate_min_hold_days=10)
+    pf = Portfolio(c)
+    i = ind({"AAPL": 10.0, "MSFT": 10.0})
+    strategy.run_cycle(pf, i, scores({"AAPL": 0.9}), FX, {"US"}, c, NOW)
+    assert list(pf.positions) == ["AAPL"]
+    later = NOW + timedelta(days=5)  # too early to rotate
+    tr = strategy.run_cycle(pf, i, scores({"AAPL": 0.3, "MSFT": 0.9}), FX, {"US"}, c, later)
+    assert tr == [] and list(pf.positions) == ["AAPL"]
+    later = NOW + timedelta(days=11)
+    tr = strategy.run_cycle(pf, i, scores({"AAPL": 0.5, "MSFT": 0.9}), FX, {"US"}, c, later)
+    assert tr == []  # margin 0.4 < 0.5
+    tr = strategy.run_cycle(pf, i, scores({"AAPL": 0.3, "MSFT": 0.9}), FX, {"US"}, c, later)
+    assert [t["side"] for t in tr] == ["SELL", "BUY"] and list(pf.positions) == ["MSFT"]

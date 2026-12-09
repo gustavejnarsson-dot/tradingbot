@@ -84,6 +84,12 @@ DEFAULTS = {
     "xs_mom_6m_share": 0.0, "max_per_sector": None, "max_per_industry": None,
     # skip stock/ETF buys smaller than this (SEK): the minimum courtage makes them a loss
     "min_trade_sek": None,
+    # order of qualifying long candidates (entry still needs entry_score/core_min):
+    # "score" (default) or a cross-sectional key, see _rank_key
+    "rank_by": "score",
+    # rotation when full: sell the weakest long (held >= rotate_min_hold_days) if a qualifying
+    # candidate scores at least rotate_margin higher; None = off
+    "rotate_margin": None, "rotate_min_hold_days": 10,
     # portfolio volatility targeting (None = off): gross exposure so that the estimated
     # portfolio vol ~ vol_target_pct, between vol_target_min_gross_pct and max_gross_exposure_pct
     "vol_target_pct": None, "vol_target_corr": 0.5, "vol_target_min_gross_pct": 30,
@@ -427,6 +433,29 @@ LAST_RISK: dict = {}
 
 # ---------------------------------------------------------------------- trading cycle
 
+def _rank_key(ind: pd.DataFrame, how: str) -> pd.Series:
+    """Cross-sectional ordering key for long candidates (higher = better)."""
+    def col(c):
+        return pd.to_numeric(ind[c], errors="coerce") if c in ind else pd.Series(np.nan, index=ind.index)
+    vol = col("vol60").fillna(col("vol20")).clip(lower=0.05)
+    m12 = col("mom12_1") / vol
+    m6 = ((1 + col("mom120")) / (1 + col("mom20")) - 1) / vol
+    near = col("dist_52w_high")
+    if how == "mom12_1_vol":
+        k = m12
+    elif how == "mom6_vol":
+        k = m6
+    elif how == "near_high":
+        k = near
+    elif how == "low_vol":
+        k = -vol
+    elif how == "blend":  # average rank of 12-1 momentum and closeness to the 52-week high
+        k = m12.rank(pct=True).add(near.rank(pct=True), fill_value=0) / 2
+    else:
+        raise ValueError(f"unknown rank_by {how!r}")
+    return k.replace([np.inf, -np.inf], np.nan)
+
+
 def run_cycle(pf, ind: pd.DataFrame, scores: pd.DataFrame, fx: dict, open_mkts: set[str],
               cfg: dict, now: datetime) -> list[dict]:
     """Exits (stops, score flip, max hold) then entries. Returns executed trade dicts."""
@@ -469,6 +498,36 @@ def run_cycle(pf, ind: pd.DataFrame, scores: pd.DataFrame, fx: dict, open_mkts: 
             note_exit(pf, t, now)
     for t, pos in pf.positions.items():  # visible stop for the dashboard
         pos["stop_price"] = round(stop_level(pos, s, atr(t))[0], 6)
+
+    # ---- rotation: when full, swap the weakest long for a clearly stronger candidate
+    if s.get("rotate_margin") and len(pf.positions) >= s["max_positions"] and not score_s.empty:
+        held = []
+        for t, pos in pf.positions.items():
+            if pos["qty"] <= 0 or pos["market"] not in open_mkts or math.isnan(px(t)):
+                continue
+            if _hours_since(pos.get("entry_time"), now) < float(s.get("rotate_min_hold_days") or 0) * 24:
+                continue
+            held.append((_f(score_s.get(t)) if t in score_s else math.nan, t))
+        held = [h for h in held if not math.isnan(h[0])]
+        recent = getattr(pf, "recent_exits", None) or {}
+        best = math.nan
+        for t, sc in score_s.dropna().sort_values(ascending=False).items():
+            inst = INSTRUMENTS.get(t)
+            if (inst is None or t in pf.positions or t in exited or inst["market"] not in open_mkts
+                    or (t in recent and s.get("cooldown_hours")) or inst["type"] == "cfd"):
+                continue
+            core = _f(core_s.get(t)) if t in core_s else sc
+            if sc >= s["entry_score"] and core >= s["core_min"]:
+                best = sc
+                break
+        if held and not math.isnan(best):
+            w_sc, w_t = min(held)
+            if best - w_sc >= float(s["rotate_margin"]):
+                pos = pf.positions[w_t]
+                trades.append(pf.trade("SELL", w_t, abs(pos["qty"]), px(w_t), fx, now,
+                                       f"Byter mot starkare kandidat (score {w_sc:+.2f} mot {best:+.2f})"))
+                exited.add(w_t)
+                note_exit(pf, w_t, now)
 
     # ---- entries
     equity = pf.equity_sek(prices, fx)
@@ -534,6 +593,13 @@ def run_cycle(pf, ind: pd.DataFrame, scores: pd.DataFrame, fx: dict, open_mkts: 
 
     cands = score_s.dropna()
     cands = cands.reindex(cands.abs().sort_values(ascending=False, kind="mergesort").index)
+    rank_by = s.get("rank_by") or "score"
+    if rank_by != "score" and ind is not None and not ind.empty:
+        key = _rank_key(ind, rank_by).reindex(cands.index)
+        longs = cands[(cands >= s["entry_score"])]
+        longs = longs.reindex(key.reindex(longs.index).fillna(-np.inf)
+                              .sort_values(ascending=False, kind="mergesort").index)
+        cands = pd.concat([longs, cands.drop(longs.index)])
     for t, sc in cands.items():
         if len(pf.positions) >= s["max_positions"]:
             break

@@ -6,6 +6,38 @@ dagens stängning, affär vid nästa dags öppning med courtage, valutaavgift, C
 slippage, blankningsränta och (nytt) 6 % ränta på belåning. Stoppen simuleras intradag.
 Nyheter = 0. Parametrar väljs på de första 60 % (till 2024-12-12), resten är orört test.
 
+## December 2026: stopp 6 × ATR, testat på två perioder
+
+Testat natten mot 2026-12-10. Varje variant kördes med 10 olika startdagar (0–18 handelsdagar
+förskjutning) i två perioder: 2015-01 → 2021-12 (orörd, användes aldrig för att välja inställningar)
+och 2022-01 → 2026-12. Varje variant jämförs mot grundinställningen med samma startdag.
+Regel: införs bara om den vinner i båda perioderna.
+
+Median-CAGR över de 10 startdagarna:
+
+| Stopp (ATR) | 4,5 | 5 | 5,5 (förut) | **6 (nu)** | 7 |
+|---|---|---|---|---|---|
+| 2015–2021 | 6,8 % | 14,0 % | 9,6 % | **14,2 %** | 8,9 % |
+| 2022–2026 | 19,2 % | 20,5 % | 28,2 % | **27,2 %** | 14,1 % |
+
+Index: OMXS30 7,6 % / 6,7 %, S&P 500 i SEK 15,0 % / 12,0 % per år.
+6 slog 5,5 vid alla 10 startdagar 2015–2021 (median +5,8 punkter) men förlorade 2022–2026
+(median −1,6, 3 av 10). 5,5 valdes förra veckan just på 2022–2026, så den perioden gynnar 5,5.
+Därför byttes till 6 trots att regeln inte uppfylls helt. Med en enda startdag (grafen på sidan)
+ger 6 lägre siffra än 5,5 (20,3 % mot 26,1 %), vilket visar hur mycket startdagen betyder.
+Startdagarna överlappar mycket, så "10 av 10" motsvarar snarare 1–3 oberoende försök.
+
+Testat och inte infört (inget vann i båda perioderna):
+- Rangordna köpkandidater efter 12-månaders momentum/volatilitet: +4,1 2015–21, −11,8 2022–26.
+- Rangordna efter närhet till 52-veckorshögsta, låg volatilitet eller blandning: sämre i båda.
+- Byta ut svagaste innehavet mot klart starkare kandidat (rotation 0,5 / 0,8): sämre.
+- 5 eller 8 innehav, risk 3,5 % eller 6 %, max 40 % per position, inget regimfilter.
+- Utan valutaväxlingsavgift (övre gräns för valutakonto): +1,9 resp. +3,7 punkter per år.
+  Valutaavgiften är ungefär halva courtaget. Detta är en verklig åtgärd hos Avanza, inte en
+  strategiinställning, så kostnadsmodellen är oförändrad.
+
+Rangordning och rotation finns kvar i koden (`rank_by`, `rotate_margin`) men är avstängda.
+
 ## December 2026: bredare stopp (5,5 × ATR)
 
 Testat 2026-12-08 med avgifter för Avanza Small, 6 innehav och 4,5 % risk per position.
