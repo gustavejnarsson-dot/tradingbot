@@ -9,7 +9,7 @@ Nyheter = 0. Parametrar väljs på de första 60 % (till 2024-12-12), resten är
 ## December 2026: stopp 6 × ATR, testat på två perioder
 
 Testat natten mot 2026-12-10. Varje variant kördes med 10 olika startdagar (0–18 handelsdagar
-förskjutning) i två perioder: 2015-01 → 2021-12 (orörd, användes aldrig för att välja inställningar)
+förskjutning) i två perioder: 2015-01 → 2021-12 (orörd fram till nu; valet av 6 ATR byggde delvis på den, så ingen helt orörd period finns kvar)
 och 2022-01 → 2026-12. Varje variant jämförs mot grundinställningen med samma startdag.
 Regel: införs bara om den vinner i båda perioderna.
 
