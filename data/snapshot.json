@@ -1,9 +1,9 @@
 {
- "time": "2026-12-10T18:36:14+00:00",
- "equity_sek": 95290.96,
+ "time": "2026-12-10T19:06:06+00:00",
+ "equity_sek": 95293.21,
  "cash_sek": 29788.39,
- "long_sek": 95161.97,
- "short_sek": 29659.4,
+ "long_sek": 95165.53,
+ "short_sek": 29660.71,
  "positions": [
   {
    "ticker": "AUDUSD=X",
@@ -13,12 +13,12 @@
    "side": "short",
    "qty": -4348.397,
    "entry_price": 0.6582,
-   "last_price": 0.6518,
+   "last_price": 0.6515,
    "currency": "USD",
-   "value_sek": -29659.4,
-   "pnl_sek": -118.62,
+   "value_sek": -29660.71,
+   "pnl_sek": -119.94,
    "fee_sek": 14.77,
-   "pnl_pct": -0.4,
+   "pnl_pct": -0.41,
    "weight_pct": 31.13,
    "entry_time": "2026-12-07T20:59:53+00:00",
    "reason": "Nedtrend (-0.40), negativt momentum (-0.93)"
@@ -51,10 +51,10 @@
    "entry_price": 98.8494,
    "last_price": 89.75,
    "currency": "DKK",
-   "value_sek": 27337.47,
-   "pnl_sek": -2605.91,
+   "value_sek": 27341.1,
+   "pnl_sek": -2602.28,
    "fee_sek": 119.77,
-   "pnl_pct": -8.7,
+   "pnl_pct": -8.69,
    "weight_pct": 28.69,
    "entry_time": "2026-12-07T08:50:43+00:00",
    "reason": "Stark upptrend (+0.93), svagt makro (-0.16), positivt momentum (+0.84)"
@@ -69,8 +69,8 @@
    "entry_price": 1102.551,
    "last_price": 1077.5,
    "currency": "EUR",
-   "value_sek": 24328.98,
-   "pnl_sek": -411.07,
+   "value_sek": 24328.94,
+   "pnl_sek": -411.12,
    "fee_sek": 100.85,
    "pnl_pct": -1.66,
    "weight_pct": 25.53,
@@ -87,8 +87,8 @@
    "entry_price": 310.6552,
    "last_price": 302.0,
    "currency": "EUR",
-   "value_sek": 13637.78,
-   "pnl_sek": -290.07,
+   "value_sek": 13637.75,
+   "pnl_sek": -290.09,
    "fee_sek": 73.82,
    "pnl_pct": -2.08,
    "weight_pct": 14.31,
@@ -115,10 +115,10 @@
   }
  ],
  "fx": {
-  "USD": 10.464420318603516,
-  "EUR": 11.289549827575684,
-  "NOK": 1.0547499656677246,
-  "DKK": 1.5078999996185303,
-  "CHF": 12.11104965209961
+  "USD": 10.47033977508545,
+  "EUR": 11.289529800415039,
+  "NOK": 1.0547399520874023,
+  "DKK": 1.5081000328063965,
+  "CHF": 12.10824966430664
  }
 }
