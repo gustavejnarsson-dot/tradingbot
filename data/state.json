@@ -1,10 +1,10 @@
 {
   "started": "2026-12-07T08:50:43+00:00",
   "starting_capital_sek": 100000.0,
-  "cash_sek": 29790.8288,
-  "last_fee_accrual": "2026-12-09",
+  "cash_sek": 29788.3931,
+  "last_fee_accrual": "2026-12-10",
   "fees_paid_sek": 395.5222,
-  "borrow_fees_sek": 4.8629,
+  "borrow_fees_sek": 7.2986,
   "peak_equity_sek": 100000.0,
   "recent_exits": {},
   "margin_interest_sek": 0.0,
@@ -22,7 +22,7 @@
       "entry_fee_sek": 44.305891875,
       "last_price": 824.5,
       "entry_atr_pct": 0.023263,
-      "stop_price": 735.944916
+      "stop_price": 726.12884
     },
     "AMBU-B.CO": {
       "qty": 202,
@@ -37,7 +37,7 @@
       "entry_fee_sek": 119.77353259334598,
       "last_price": 91.5,
       "entry_atr_pct": 0.02469,
-      "stop_price": 85.815559
+      "stop_price": 84.589701
     },
     "ARGX.BR": {
       "qty": 2,
@@ -52,7 +52,7 @@
       "entry_fee_sek": 100.85013164165497,
       "last_price": 1100.5,
       "entry_atr_pct": 0.031372,
-      "stop_price": 920.542575
+      "stop_price": 903.0919
     },
     "UCB.BR": {
       "qty": 4,
@@ -67,7 +67,7 @@
       "entry_fee_sek": 73.81960676555872,
       "last_price": 308.8999938964844,
       "entry_atr_pct": 0.025548,
-      "stop_price": 268.33154
+      "stop_price": 264.343497
     },
     "ORNBV.HE": {
       "qty": 1,
@@ -82,7 +82,7 @@
       "entry_fee_sek": 42.00256025077362,
       "last_price": 106.5,
       "entry_atr_pct": 0.024819,
-      "stop_price": 93.257514
+      "stop_price": 91.917288
     },
     "AUDUSD=X": {
       "qty": -4348.397,
@@ -95,9 +95,9 @@
       "trough": 0.656469464302063,
       "reason": "Nedtrend (-0.40), negativt momentum (-0.93)",
       "entry_fee_sek": 14.770388828854209,
-      "last_price": 0.6600224375724792,
+      "last_price": 0.6589351296424866,
       "entry_atr_pct": 0.008805,
-      "stop_price": 0.688261
+      "stop_price": 0.691151
     }
   }
 }
