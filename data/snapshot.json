@@ -1,9 +1,9 @@
 {
- "time": "2026-12-11T19:38:34+00:00",
- "equity_sek": 95744.03,
+ "time": "2026-12-11T20:08:27+00:00",
+ "equity_sek": 95764.58,
  "cash_sek": 29785.96,
- "long_sek": 95623.74,
- "short_sek": 29665.68,
+ "long_sek": 95639.68,
+ "short_sek": 29661.06,
  "positions": [
   {
    "ticker": "AUDUSD=X",
@@ -13,13 +13,13 @@
    "side": "short",
    "qty": -4348.397,
    "entry_price": 0.6582,
-   "last_price": 0.6527,
+   "last_price": 0.6523,
    "currency": "USD",
-   "value_sek": -29665.68,
-   "pnl_sek": -124.9,
+   "value_sek": -29661.06,
+   "pnl_sek": -120.28,
    "fee_sek": 14.77,
-   "pnl_pct": -0.42,
-   "weight_pct": 30.98,
+   "pnl_pct": -0.41,
+   "weight_pct": 30.97,
    "entry_time": "2026-12-07T20:59:53+00:00",
    "reason": "Nedtrend (-0.40), negativt momentum (-0.93)"
   },
@@ -37,7 +37,7 @@
    "pnl_sek": -627.26,
    "fee_sek": 44.31,
    "pnl_pct": -2.12,
-   "weight_pct": 30.2,
+   "weight_pct": 30.19,
    "entry_time": "2026-12-07T08:50:43+00:00",
    "reason": "Stark upptrend (+0.93), svagt makro (-0.16), positivt momentum (+0.95)"
   },
@@ -51,10 +51,10 @@
    "entry_price": 98.8494,
    "last_price": 90.7,
    "currency": "DKK",
-   "value_sek": 27586.53,
-   "pnl_sek": -2356.85,
+   "value_sek": 27593.86,
+   "pnl_sek": -2349.52,
    "fee_sek": 119.77,
-   "pnl_pct": -7.87,
+   "pnl_pct": -7.85,
    "weight_pct": 28.81,
    "entry_time": "2026-12-07T08:50:43+00:00",
    "reason": "Stark upptrend (+0.93), svagt makro (-0.16), positivt momentum (+0.84)"
@@ -69,10 +69,10 @@
    "entry_price": 1102.551,
    "last_price": 1082.5,
    "currency": "EUR",
-   "value_sek": 24404.49,
-   "pnl_sek": -335.57,
+   "value_sek": 24409.86,
+   "pnl_sek": -330.2,
    "fee_sek": 100.85,
-   "pnl_pct": -1.36,
+   "pnl_pct": -1.33,
    "weight_pct": 25.49,
    "entry_time": "2026-12-07T08:50:43+00:00",
    "reason": "Stark upptrend (+0.92), svagt makro (-0.16), positivt momentum (+0.16)"
@@ -87,10 +87,10 @@
    "entry_price": 310.6552,
    "last_price": 300.7,
    "currency": "EUR",
-   "value_sek": 13558.3,
-   "pnl_sek": -369.54,
+   "value_sek": 13561.28,
+   "pnl_sek": -366.56,
    "fee_sek": 73.82,
-   "pnl_pct": -2.65,
+   "pnl_pct": -2.63,
    "weight_pct": 14.16,
    "entry_time": "2026-12-07T09:28:12+00:00",
    "reason": "Stark upptrend (+0.92), svagt makro (-0.16), positivt momentum (+0.90)"
@@ -105,20 +105,20 @@
    "entry_price": 107.1535,
    "last_price": 103.3,
    "currency": "EUR",
-   "value_sek": 1164.43,
-   "pnl_sek": -36.6,
+   "value_sek": 1164.68,
+   "pnl_sek": -36.34,
    "fee_sek": 42.0,
-   "pnl_pct": -3.05,
+   "pnl_pct": -3.03,
    "weight_pct": 1.22,
    "entry_time": "2026-12-07T09:28:12+00:00",
    "reason": "Stark upptrend (+0.92), svagt makro (-0.16), positivt momentum (+0.54)"
   }
  ],
  "fx": {
-  "USD": 10.45298957824707,
-  "EUR": 11.272279739379883,
-  "NOK": 1.04721999168396,
-  "DKK": 1.5056999921798706,
-  "CHF": 12.115309715270996
+  "USD": 10.456819534301758,
+  "EUR": 11.274760246276855,
+  "NOK": 1.047320008277893,
+  "DKK": 1.506100058555603,
+  "CHF": 12.116459846496582
  }
 }
