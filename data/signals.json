@@ -1,5 +1,5 @@
 {
- "time": "2026-12-18T21:20:42+00:00",
+ "time": "2026-12-18T21:50:45+00:00",
  "open_markets": [
   "CMD",
   "FX"
@@ -12,9 +12,9 @@
    "score": -1.0,
    "trend": -1.0,
    "momentum": -0.722,
-   "news": -0.176,
+   "news": -0.175,
    "macro": 0.003,
-   "reason": "Nedtrend (-1.00), negativa nyheter (-0.18)"
+   "reason": "Nedtrend (-1.00), negativa nyheter (-0.17)"
   },
   {
    "ticker": "COIN",
@@ -23,7 +23,7 @@
    "score": -1.0,
    "trend": -0.998,
    "momentum": -0.59,
-   "news": -0.095,
+   "news": -0.094,
    "macro": 0.003,
    "reason": "Nedtrend (-1.00)"
   },
@@ -45,7 +45,7 @@
    "score": -1.0,
    "trend": -0.999,
    "momentum": -0.548,
-   "news": -0.252,
+   "news": -0.25,
    "macro": 0.003,
    "reason": "Nedtrend (-1.00), negativa nyheter (-0.25)"
   },
@@ -144,7 +144,7 @@
    "score": -0.973,
    "trend": -0.972,
    "momentum": -0.601,
-   "news": -0.007,
+   "news": -0.006,
    "macro": 0.003,
    "reason": "Nedtrend (-0.97)"
   },
@@ -166,7 +166,7 @@
    "score": -0.967,
    "trend": -0.961,
    "momentum": -0.661,
-   "news": -0.03,
+   "news": -0.029,
    "macro": 0.003,
    "reason": "Nedtrend (-0.96)"
   },
@@ -218,10 +218,10 @@
    "ticker": "UBER",
    "name": "Uber",
    "market": "US",
-   "score": -0.931,
+   "score": -0.932,
    "trend": -0.947,
    "momentum": -0.772,
-   "news": 0.079,
+   "news": 0.078,
    "macro": 0.003,
    "reason": "Nedtrend (-0.95)"
   },
@@ -229,10 +229,10 @@
    "ticker": "PANW",
    "name": "Palo Alto Networks",
    "market": "US",
-   "score": 0.93,
+   "score": 0.929,
    "trend": 0.896,
    "momentum": 0.57,
-   "news": 0.167,
+   "news": 0.166,
    "macro": 0.003,
    "reason": "Stark upptrend (+0.90), positiva nyheter (+0.17)"
   },
@@ -254,7 +254,7 @@
    "score": -0.927,
    "trend": -0.917,
    "momentum": -0.784,
-   "news": -0.048,
+   "news": -0.047,
    "macro": 0.003,
    "reason": "Nedtrend (-0.92)"
   },
@@ -380,24 +380,13 @@
    "reason": "Nedtrend (-0.90), negativt momentum (-0.42)"
   },
   {
-   "ticker": "SI=F",
-   "name": "Silver",
-   "market": "CMD",
-   "score": -0.895,
-   "trend": -0.894,
-   "momentum": -0.498,
-   "news": -0.005,
-   "macro": 0.0,
-   "reason": "Nedtrend (-0.89), negativt momentum (-0.50)"
-  },
-  {
    "ticker": "NKE",
    "name": "Nike",
    "market": "US",
    "score": -0.892,
    "trend": -0.861,
    "momentum": -0.287,
-   "news": -0.159,
+   "news": -0.158,
    "macro": 0.003,
    "reason": "Nedtrend (-0.86), negativa nyheter (-0.16)"
   },
@@ -433,6 +422,17 @@
    "news": 0.0,
    "macro": 0.003,
    "reason": "Nedtrend (-0.89), negativt momentum (-0.17)"
+  },
+  {
+   "ticker": "SI=F",
+   "name": "Silver",
+   "market": "CMD",
+   "score": -0.883,
+   "trend": -0.882,
+   "momentum": -0.499,
+   "news": -0.005,
+   "macro": 0.0,
+   "reason": "Nedtrend (-0.88), negativt momentum (-0.50)"
   },
   {
    "ticker": "SU.PA",
