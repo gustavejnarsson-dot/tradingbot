@@ -1,5 +1,5 @@
 {
- "time": "2026-12-18T07:33:35+00:00",
+ "time": "2026-12-18T08:03:44+00:00",
  "open_markets": [
   "CMD",
   "FX"
@@ -12,7 +12,7 @@
    "score": -1.0,
    "trend": -0.999,
    "momentum": -0.548,
-   "news": -0.197,
+   "news": -0.195,
    "macro": 0.004,
    "reason": "Nedtrend (-1.00), negativa nyheter (-0.20)"
   },
@@ -67,7 +67,7 @@
    "score": -0.995,
    "trend": -0.982,
    "momentum": -0.782,
-   "news": -0.067,
+   "news": -0.066,
    "macro": 0.004,
    "reason": "Nedtrend (-0.98)"
   },
@@ -182,26 +182,26 @@
    "reason": "Nedtrend (-0.96)"
   },
   {
-   "ticker": "UBER",
-   "name": "Uber",
-   "market": "US",
-   "score": -0.957,
-   "trend": -0.947,
-   "momentum": -0.772,
-   "news": -0.052,
-   "macro": 0.004,
-   "reason": "Nedtrend (-0.95)"
-  },
-  {
    "ticker": "BA",
    "name": "Boeing",
    "market": "US",
    "score": -0.957,
    "trend": -0.972,
    "momentum": -0.601,
-   "news": 0.072,
+   "news": 0.071,
    "macro": 0.004,
    "reason": "Nedtrend (-0.97)"
+  },
+  {
+   "ticker": "UBER",
+   "name": "Uber",
+   "market": "US",
+   "score": -0.957,
+   "trend": -0.947,
+   "momentum": -0.772,
+   "news": -0.051,
+   "macro": 0.004,
+   "reason": "Nedtrend (-0.95)"
   },
   {
    "ticker": "RMS.PA",
@@ -276,7 +276,7 @@
    "score": -0.922,
    "trend": -0.904,
    "momentum": -0.228,
-   "news": -0.092,
+   "news": -0.091,
    "macro": 0.004,
    "reason": "Nedtrend (-0.90)"
   },
@@ -328,8 +328,8 @@
    "ticker": "SI=F",
    "name": "Silver",
    "market": "CMD",
-   "score": -0.903,
-   "trend": -0.902,
+   "score": -0.905,
+   "trend": -0.904,
    "momentum": -0.498,
    "news": -0.007,
    "macro": 0.0,
@@ -363,7 +363,7 @@
    "market": "BE",
    "score": -0.898,
    "trend": -0.898,
-   "momentum": -0.625,
+   "momentum": -0.624,
    "news": 0.0,
    "macro": 0.004,
    "reason": "Nedtrend (-0.90), negativt momentum (-0.62)"
